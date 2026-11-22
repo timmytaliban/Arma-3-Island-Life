@@ -1,6 +1,6 @@
 # About
 
-This is an Arma 3 Life mod inspired by Arma 2 Island Life. This framework is a fork of AsYetUntitled's Altis Life 5.0 framework. This mission file includes mods which are not found on GitHub. Please see our [Discord](https://discord.gg/mw6xGAA45p) for more information.
+This is an Arma 3 Life mod inspired by Arma 2 Island Life. This framework is a fork of AsYetUntitled's Altis Life 5.0 framework. This mission file requires mods which are not found on GitHub. Please see our [Discord](https://discord.gg/mw6xGAA45p) for more information.
 
 # Features
 
@@ -20,18 +20,19 @@ This is an Arma 3 Life mod inspired by Arma 2 Island Life. This framework is a f
 ### Roleplay
 - Random Deathmatching is not tolerated.
 - Vehicle Deathmatching is not tolerated. Vehicle vs Vehicle Combat is allowed regarding vehicular pursuits. However, abusing the physics system bugs are still prohibited.
-- Violent Roleplay: any form of random attacking, intimidating, robbing, etc. against another player. Violent Roleplay should be kept reasonable. Excessive or serial robbing/camping will not be tolerated.
+- Violent Roleplay: any form of random attacking, intimidating, robbing, etc. against another player. Violent Roleplay frequency should be kept reasonable. Excessive or serial robbing/camping will not be tolerated.
 - Unarmed players should never be killed except under extreme circumstances, such as failing to comply with orders or trolling/impeding players.
-- Anyone who is within reasonable radius of a violent roleplay situation, or becomes witness to a violent roleplay situation can consider themselves initiated upon.
-- Impersonating the Police or EMS/FD is strictly forbidden. This specifically includes the use of words such as "Stop! Police!" or "Stop! You're under arrest!". It is not forbidden to use stolen police vehicles to perform fake traffic stops, so long as the victim has a reasonable amount of time to realize it's a trap.
+- Anyone who is within reasonable radius of a violent roleplay situation, or becomes witness to a violent roleplay situation, can consider themselves initiated upon.
+- Impersonating the Police or EMS/FD is strictly forbidden. This specifically includes the use of words such as "Stop! Police!" or "Stop! You're under arrest!". 
+- Regarding police impersonation, it is not forbidden to use stolen police vehicles as long as they are used to bait/trap other civilians.
 
 ### New Life Rule (NLR)
 
 **The New Life Rule is the concept where if you die because of a roleplay situation, then you begin a new life once you respawn.**
 
-- NLR applies only to cases where you die as the result of a relevant roleplay scenario. Accidental or unrealted deaths do not nullify all roleplay scenarios, however incidental deaths do apply.
+- **NLR applies only to cases where you die as the result of a relevant roleplay scenario.** Accidental or unrealted deaths do not nullify all roleplay scenarios, however incidental deaths do apply.
 
-- You may not return to your place of death for a minimum of 10 minutes, or until the roleplay scenario you died in is effectively over or has moved on to another location.
+- You may not return to your place of death for a minimum of 10 minutes, or until the roleplay scenario you died in is effectively over.
 
 - NLR does not absolve you of your past life in the following scenarios:
     - Ongoing complex criminal dramas, such as gang wars.
@@ -49,15 +50,34 @@ There are multiple different coloured zones that may be found across the map.
   - Police don't need probable cause for searching and detaining someone they believe has been in the zone. - The threshold for civilian vs civilian violent roleplay is also reduced.
 - Red Zones are kill-on-sight zones. These are usually restricted to events only. Players may enter at their own risk.
 
-### Police
-- All Police players must be members of the Discord. Being present in a Discord voice channel is encouraged.
-- Corruption in any form is not tolerated. This includes accepting bribes, selling/trading police equipment with other players, etc.
-- Police players may only use equipment from police shops.
-- Police players must use all in-game systems alloted to them for enforcing the law.
-- Police shall follow all laws, exceptions only when it interferes with their duties.
-- Police require probable cause or reasonable suspicion to pull over players.
-- Police may only use lethal force when another player's life is reasonably in danger, or as a calculated risk when traditional means of intervention/restraining fail.
-- Police must explain all charges and reasons for arrest before jailing someone.
+## Police Rules
+
+### Police - General
+- All Police players must be members of the Discord. Being present in a Discord voice channel is strongly encouraged.
+- Corruption in any form is not tolerated. This includes accepting bribes, tipping off civilians, selling/trading police equipment with other players, etc.
+- Players must only use equipment that can be purchased from police shops. Players must not mix and match equipment from different departments/agencies.
+- Players must use all in-game systems that exist for enforcing the law.
+- Players shall follow all laws, exceptions only when it reasonably interferes with their duties.
+- Players require probable cause or reasonable suspicion to pull over players.
+- Players may only use lethal force when another player's life is reasonably in danger, or as a calculated risk when traditional means of intervention/restraining fail.
+- Players must explain all charges and reasons for arrest before jailing someone.
+
+### Police - Departments & Agencies
+There are multiple different departments and agencies that players can choose to play as on the Police team. Each department has a unique license/training that you can purchase to get access to it's unique equipment and expanded opportunities to roleplay.
+
+- All Departments and Agencies have equal powers to arrest, enforce the law, and assist other police players. **However, they do not have all have equal investigation/initiation powers.**
+- Departments and Agencies are divided into 2 different categories: normal police and special police.
+- Normal Police agencies have full power to conduct investigations and enforce all laws across the whole map.
+- Special Police agencies may only conduct investigations and enforce laws within their scope, and can only assist normal police agencies upon request. They may also intervene in life-threatening situations if they discover them by chance.
+- The following are normal police: Police Department, Sheriff Department, and Highway Patrol.
+- The following are special police: Game Warden, Military Police, and Homeland Security.
+
+The following are the descriptions/tasks/scopes of each agency.
+
+- Police Department: The default police agency. Can enforce all laws across the whole map. Mostly focuses on the city area.
+- Sheriff Department: Can enforce all laws across the whole map. Mostly focused on the rural country side and city limits.
+- Highway Patrol: Can enforce all laws across the whole map. Mostly focused on traffic law enforcement with specialized equipment.
+- Game Warden: 
 
 ### Crime Scenes and Police Raids
 Police may declare crime scenes or police raids using the in-game systems.

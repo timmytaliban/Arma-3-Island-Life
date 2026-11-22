@@ -7775,9 +7775,6 @@
         <Key ID="STR_License_Police_Patrol">
             <Original>Patrol Officer Training</Original>
         </Key>
-        <Key ID="STR_License_Police_Tactical">
-            <Original>Tactical Weapons Training</Original>
-        </Key>
         <Key ID="STR_License_Police_SWAT">
             <Original>SWAT Training</Original>
         </Key>
@@ -7802,17 +7799,14 @@
         <Key ID="STR_License_FD_Adv">
             <Original>Advanced Fire Dept Training</Original>
         </Key>
-        <Key ID="STR_License_Med_Doc">
-            <Original>Emergency Doctor</Original>
-        </Key>
         <Key ID="STR_License_Emergency_Pilot">
             <Original>PD/EMS Pilot Training</Original>
         </Key>
-        <Key ID="STR_License_Firearm_gun1">
-            <Original>Rifle/Shotgun License</Original>
-        </Key>
-        <Key ID="STR_License_Firearm_gun2">
+        <Key ID="STR_License_Firearm_Assault">
             <Original>Assault Weapons Permit</Original>
+        </Key>
+        <Key ID="STR_License_Firearm_Special">
+            <Original>Special Weapons Permit</Original>
         </Key>
         <Key ID="STR_License_Continental">
             <Original>The Continental Membership</Original>

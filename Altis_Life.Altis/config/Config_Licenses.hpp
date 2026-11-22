@@ -42,7 +42,7 @@ class Licenses {
 
     class gun {
         variable = "gun";
-        displayName = "STR_License_Firearm";
+        displayName = "STR_License_Firearm_Regular";
         price = 10000;
         illegal = false;
         side = "civ";
@@ -50,7 +50,7 @@ class Licenses {
 
     class gun1 {
         variable = "gun1";
-        displayName = "STR_License_Firearm_gun1";
+        displayName = "STR_License_Firearm_Assault";
         price = 10000;
         illegal = false;
         side = "civ";
@@ -58,7 +58,7 @@ class Licenses {
 
     class gun2 {
         variable = "gun2";
-        displayName = "STR_License_Firearm_gun2";
+        displayName = "STR_License_Firearm_Special";
         price = 10000;
         illegal = false;
         side = "civ";
@@ -198,23 +198,15 @@ class Licenses {
     class patrol {
         variable = "patrol";
         displayName = "STR_License_Police_Patrol";
-        price = 15000;
-        illegal = false;
-        side = "cop";
-    };
-
-    class tacpatrol {
-        variable = "tacpatrol";
-        displayName = "STR_License_Police_Tactical";
         price = 50000;
         illegal = false;
         side = "cop";
     };
 
-    class swat {
-        variable = "swat";
-        displayName = "STR_License_Police_SWAT";
-        price = 150000;
+    class hwp {
+        variable = "hwp";
+        displayName = "STR_License_Police_HWP";
+        price = 100000;
         illegal = false;
         side = "cop";
     };
@@ -227,26 +219,10 @@ class Licenses {
         side = "cop";
     };
 
-    class hwp {
-        variable = "hwp";
-        displayName = "STR_License_Police_HWP";
-        price = 150000;
-        illegal = false;
-        side = "cop";
-    };
-
-    class hwp {
-        variable = "hwp";
-        displayName = "STR_License_Police_HWP";
-        price = 150000;
-        illegal = false;
-        side = "cop";
-    };
-
-    class agency {
-        variable = "agency";
-        displayName = "STR_License_Police_Special";
-        price = 150000;
+    class swat {
+        variable = "swat";
+        displayName = "STR_License_Police_SWAT";
+        price = 250000;
         illegal = false;
         side = "cop";
     };
@@ -254,7 +230,7 @@ class Licenses {
     class cAir {
         variable = "cAir";
         displayName = "STR_License_Pilot";
-        price = 15000;
+        price = 200000;
         illegal = false;
         side = "cop";
     };
@@ -262,7 +238,15 @@ class Licenses {
     class cg {
         variable = "cg";
         displayName = "STR_License_CG";
-        price = 8000;
+        price = 100000;
+        illegal = false;
+        side = "cop";
+    };
+
+    class oga {
+        variable = "oga";
+        displayName = "STR_License_Police_Special";
+        price = 500000;
         illegal = false;
         side = "cop";
     };
@@ -278,8 +262,8 @@ class Licenses {
 
     class fBase {
         variable = "fBase";
-        displayName = "Basic Fire Dept Training";
-        price = 5000;
+        displayName = "STR_License_FD_Basic";
+        price = 15000;
         illegal = false;
         side = "med";
     };
@@ -296,14 +280,6 @@ class Licenses {
         variable = "fAdv";
         displayName = "STR_License_FD_Adv";
         price = 100000;
-        illegal = false;
-        side = "med";
-    };
-
-    class mDoc {
-        variable = "mDoc";
-        displayName = "STR_License_Med_Doc";
-        price = 250000;
         illegal = false;
         side = "med";
     };
