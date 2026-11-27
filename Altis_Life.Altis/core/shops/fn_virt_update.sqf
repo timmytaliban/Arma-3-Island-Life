@@ -40,7 +40,13 @@ _shopItems = M_CONFIG(getArray,"VirtualShops",life_shop_type,"items");
     _val = ITEM_VALUE(_x);
 
     if (_val > 0) then {
-        _gear_list lbAdd format ["%2 [x%1]",_val,(localize _name)];
+        //Show the per-unit sell price like the shop list does (items with sellPrice -1 can't be sold, so no price)
+        _price = M_CONFIG(getNumber,"VirtualItems",_x,"sellPrice");
+        if (_price isEqualTo -1) then {
+            _gear_list lbAdd format ["%2 [x%1]",_val,(localize _name)];
+        } else {
+            _gear_list lbAdd format ["%2 [x%1]  ($%3)",_val,(localize _name),[_price] call life_fnc_numberText];
+        };
         _gear_list lbSetData [(lbSize _gear_list)-1,_x];
         _icon = M_CONFIG(getText,"VirtualItems",_x,"icon");
         if (!(_icon isEqualTo "")) then {
@@ -48,3 +54,6 @@ _shopItems = M_CONFIG(getArray,"VirtualShops",life_shop_type,"items");
         };
     };
 } forEach _shopItems;
+
+//Lists were rebuilt, so reset the Item Info panel to match the (cleared) selection
+[_item_list,-1] call life_fnc_itemInfo;

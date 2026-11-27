@@ -23,6 +23,8 @@ life_is_processing = false;
 life_bail_paid = false;
 life_impound_inuse = false;
 life_action_inUse = false;
+life_drop_inUse = false;
+life_drop_lastTime = -1;
 life_spikestrip = objNull;
 life_knockout = false;
 life_interrupted = false;
@@ -87,6 +89,13 @@ life_vehicles = [];
 //Setup variable inv vars.
 {
     missionNamespace setVariable [ITEM_VARNAME(configName _x), 0];
+} forEach ("true" configClasses (missionConfigFile >> "VirtualItems"));
+
+//Every object classname a virtual item can be dropped as (dropModel in Config_vItems.hpp).
+//Used by the pickup key (fn_actionKeyHandler.sqf) and fn_revealObjects.sqf.
+life_vItem_dropModels = [];
+{
+    life_vItem_dropModels pushBackUnique ITEM_DROPMODEL(configName _x);
 } forEach ("true" configClasses (missionConfigFile >> "VirtualItems"));
 
 /* Setup the BLAH! */

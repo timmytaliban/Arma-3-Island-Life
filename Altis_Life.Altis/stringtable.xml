@@ -449,6 +449,12 @@
             <Polish>Usuń</Polish>
 			<Chinesesimp>删除</Chinesesimp>
         </Key>
+        <Key ID="STR_Global_Drop">
+            <Original>Drop</Original>
+        </Key>
+        <Key ID="STR_Global_Destroy">
+            <Original>Destroy</Original>
+        </Key>
         <Key ID="STR_Global_Settings">
             <Original>Settings</Original>
             <Czech>Nastavení</Czech>
@@ -2690,6 +2696,15 @@
             <Polish>Aktualne wyposażenie:</Polish>
 			<Chinesesimp>当前物品</Chinesesimp>
         </Key>
+        <Key ID="STR_PM_ItemInfo">
+            <Original>Item Info</Original>
+        </Key>
+        <Key ID="STR_PM_ItemType">
+            <Original>Item Type:</Original>
+        </Key>
+        <Key ID="STR_PM_ItemInfo_None">
+            <Original>Select an item to view its info.</Original>
+        </Key>
         <Key ID="STR_PM_Licenses">
             <Original>Licenses</Original>
             <Czech>licencí</Czech>
@@ -4842,6 +4857,15 @@
             <German>Du hast erfolgreich %1 %2 aus deinem Inventar entsorgt.</German>
 			<Chinesesimp>你已成功地从库存删除 %1 %2。</Chinesesimp>
         </Key>
+        <Key ID="STR_NOTF_DestroyingItem">
+            <Original>Destroying Item...</Original>
+        </Key>
+        <Key ID="STR_NOTF_ItemDestroyed">
+            <Original>%1x %2 destroyed!</Original>
+        </Key>
+        <Key ID="STR_NOTF_DestroyedItems">
+            <Original>You have destroyed %1x %2.</Original>
+        </Key>
         <Key ID="STR_NOTF_menuWillNotOpen">
             <Original>Something went wrong; the menu will not open?</Original>
             <Czech>Něco se pokazilo; nabídka neotevře?</Czech>
@@ -4937,6 +4961,21 @@
             <Russian>Вы не можете удалить элемент, когда вы находитесь в автомобиле.</Russian>
             <German>Du kannst keinen Gegenstand entsorgen, wenn du in einem Fahrzeug sitzt.</German>
 			<Chinesesimp>当你在车内时，无法扔掉物品。</Chinesesimp>
+        </Key>
+        <Key ID="STR_NOTF_didNotSelectToDrop">
+            <Original>You didn't select an item you wanted to drop.</Original>
+        </Key>
+        <Key ID="STR_NOTF_enterAmountDrop">
+            <Original>You need to enter an actual amount you want to drop.</Original>
+        </Key>
+        <Key ID="STR_NOTF_couldNotDropThatMuch">
+            <Original>Couldn't drop that much of that item, maybe you don't have that amount?</Original>
+        </Key>
+        <Key ID="STR_NOTF_cannotDropInVeh">
+            <Original>You cannot drop an item when you are in a vehicle.</Original>
+        </Key>
+        <Key ID="STR_NOTF_droppedItem">
+            <Original>You dropped %1 %2 on the ground.</Original>
         </Key>
         <Key ID="STR_NOTF_nowSpectating">
             <Original>You are now spectating %1.\n\nPress F10 to stop spectating.</Original>

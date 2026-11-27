@@ -301,8 +301,10 @@ class Life_Client_Core {
     class Player_Menu {
         file = "core\pmenu";
         class cellphone {};
+        class dropItem {};
         class giveItem {};
         class giveMoney {};
+        class itemInfo {};
         class keyDrop {};
         class keyGive {};
         class keyMenu {};

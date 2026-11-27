@@ -10,6 +10,7 @@ private ["_unit","_corpse","_containers"];
 _unit = _this select 0;
 _corpse = _this select 1;
 life_corpse = _corpse;
+life_drop_inUse = false; //Reset drop lock (see fn_dropItem.sqf)
 
 //Set some vars on our new body.
 _unit setVariable ["restrained",false,true];

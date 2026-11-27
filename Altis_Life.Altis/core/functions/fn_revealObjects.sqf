@@ -10,7 +10,8 @@
 */
 if (!life_settings_revealObjects) exitWith {};
 
-private _objects = nearestObjects[visiblePositionASL player, ["Land_CargoBox_V1_F","Land_BottlePlastic_V1_F","Land_TacticalBacon_F","Land_Can_V3_F","Land_CanisterFuel_F","Land_Money_F","Land_Suitcase_F","CAManBase"], 15];
+//Virtual item drop models come from Config_vItems.hpp (life_vItem_dropModels, built in configuration.sqf)
+private _objects = nearestObjects[visiblePositionASL player, ["Land_CargoBox_V1_F","Land_Money_F","CAManBase"] + life_vItem_dropModels, 15];
 {
     player reveal _x;
     (group player) reveal _x;

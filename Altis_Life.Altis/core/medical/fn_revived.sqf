@@ -35,6 +35,7 @@ life_corpse setVariable ["name",nil,true];
 deleteVehicle life_corpse;
 
 life_action_inUse = false;
+life_drop_inUse = false; //Reset drop lock (see fn_dropItem.sqf)
 life_is_alive = true;
 
 player setVariable ["Revive",nil,true];

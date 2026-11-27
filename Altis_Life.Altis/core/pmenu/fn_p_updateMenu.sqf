@@ -71,3 +71,6 @@ _lic ctrlSetStructuredText parseText format ["
 %1
 </t>
 ",_struct];
+
+//Item list was rebuilt, so reset the Item Info panel to match the (cleared) selection
+[_inv,-1] call life_fnc_itemInfo;
