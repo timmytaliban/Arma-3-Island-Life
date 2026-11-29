@@ -1192,7 +1192,7 @@ class VirtualItems {
         dropModel = "Land_Bandage_F";
         itemType = "Medical";
         itemTypeColour = "white";
-        itemDescription = "Use to heal yourself a small amount.";
+        itemDescription = "Use to heal yourself up to 80% of your health. Does not heal arms or legs.";
     };
 
     class painkillers {
@@ -1211,38 +1211,6 @@ class VirtualItems {
         itemDescription = "Use to heal your arms and legs.";
     };
 
-    class vitamins {
-        variable = "vitamins";
-        displayName = "Vitamins";
-        weight = 1;
-        buyPrice = 175;
-        sellPrice = 135;
-        illegal = false;
-        edible = -1;
-        drinkable = -1;
-        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
-        dropModel = "Land_VitaminBottle_F";
-        itemType = "Medical";
-        itemTypeColour = "white";
-        itemDescription = "Use to get a small buff to your sprinting and weapon sway.";
-    };
-
-    class steroids {
-        variable = "steroids";
-        displayName = "Steroids";
-        weight = 1;
-        buyPrice = 175;
-        sellPrice = 135;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
-        dropModel = "Land_Antimalaricum_01_F";
-        itemType = "Drugs";
-        itemTypeColour = "orange";
-        itemDescription = "Use to get a medium buff to your sprinting and weapon sway. Can be used as an ingredient to make meth. Illegal in large quantities.";
-    };
-
     class medkit {
         variable = "medkit";
         displayName = "Medkit";
@@ -1256,7 +1224,7 @@ class VirtualItems {
         dropModel = "Land_FirstAidKit_01_closed_F";
         itemType = "Medical";
         itemTypeColour = "white";
-        itemDescription = "Use to fully heal yourself.";
+        itemDescription = "Use to fully heal yourself. Contains bandages and painkillers.";
     };
 
     class defibrillator {
@@ -1273,5 +1241,37 @@ class VirtualItems {
         itemType = "Medical";
         itemTypeColour = "white";
         itemDescription = "Used to revive players";
+    };
+
+    class vitamins {
+        variable = "vitamins";
+        displayName = "Vitamins";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_VitaminBottle_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Use to get a small buff to sprinting and weapon sway that lasts 10 minutes.";
+    };
+
+    class steroids {
+        variable = "steroids";
+        displayName = "Steroids";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_Antimalaricum_01_F";
+        itemType = "Medical";
+        itemTypeColour = "yellow";
+        itemDescription = "Use to get a moderate buff to sprinting and weapon sway that lasts 5 minutes. Has some health risks. Can also be used to make meth. Illegal in large quantities.";
     };
 };
