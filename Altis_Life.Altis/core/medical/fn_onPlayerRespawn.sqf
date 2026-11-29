@@ -25,3 +25,9 @@ player playMoveNow "AmovPpneMstpSrasWrflDnon";
 [] call life_fnc_setupActions;
 [_unit,life_settings_enableSidechannel,playerSide] remoteExecCall ["TON_fnc_manageSC",RSERV];
 if (LIFE_SETTINGS(getNumber,"enable_fatigue") isEqualTo 0) then {player enableFatigue false;};
+
+//Admin self toggles (fn_adminSelfToggle.sqf) were on the old body, so they're off now
+life_admin_infAmmo = false;
+life_admin_infAmmoEH = -1;
+life_admin_noRecoil = false;
+life_admin_noStamina = false;

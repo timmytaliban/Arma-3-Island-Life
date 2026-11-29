@@ -30,7 +30,7 @@ private _index = -1;
 {
     private "_text";
     _idc = _ui displayCtrl (iconID + _forEachIndex);
-    if (!(lineIntersects [eyePos player, eyePos _x, player, _x]) && alive _x && {!isNil {_x getVariable "realname"}}) then {
+    if (!(lineIntersects [eyePos player, eyePos _x, player, _x]) && alive _x && {!isObjectHidden _x} && {!isNil {_x getVariable "realname"}}) then { //Hidden = invisible admin, no tag
         _pos = switch (typeOf _x) do {
             case "Land_Pallet_MilBoxes_F": {[visiblePosition _x select 0, visiblePosition _x select 1, (getPosATL _x select 2) + 1.5]};
             case "Land_Sink_F": {[visiblePosition _x select 0, visiblePosition _x select 1, (getPosATL _x select 2) + 2]};

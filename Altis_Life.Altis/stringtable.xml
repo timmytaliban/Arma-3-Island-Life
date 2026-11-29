@@ -553,6 +553,321 @@
             <Polish>Admin Menu</Polish>
 			<Chinesesimp>管理菜单</Chinesesimp>
         </Key>
+        <Key ID="STR_Admin_Commands">
+            <Original>Commands</Original>
+        </Key>
+        <Key ID="STR_Admin_Players">
+            <Original>Players</Original>
+        </Key>
+        <Key ID="STR_Admin_PlayerInfo">
+            <Original>Player Info</Original>
+        </Key>
+        <Key ID="STR_Admin_Execute">
+            <Original>Execute</Original>
+        </Key>
+        <Key ID="STR_Admin_NoCommand">
+            <Original>Select a command first.</Original>
+        </Key>
+        <Key ID="STR_Admin_Header_Player">
+            <Original>Player Commands</Original>
+        </Key>
+        <Key ID="STR_Admin_Header_Powers">
+            <Original>Admin Powers</Original>
+        </Key>
+        <Key ID="STR_Admin_HealPlayer">
+            <Original>Heal Player</Original>
+        </Key>
+        <Key ID="STR_Admin_Kill">
+            <Original>Kill</Original>
+        </Key>
+        <Key ID="STR_Admin_HealSelf">
+            <Original>Heal (Self)</Original>
+        </Key>
+        <Key ID="STR_Admin_Invisible">
+            <Original>Invisible</Original>
+        </Key>
+        <Key ID="STR_Admin_TpToPlayer">
+            <Original>TP to Player</Original>
+        </Key>
+        <Key ID="STR_Admin_Arsenal">
+            <Original>Arsenal</Original>
+        </Key>
+        <Key ID="STR_ANOTF_SelectPlayer">
+            <Original>Select a player from the list first.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_PlayerDead">
+            <Original>That player is dead.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Healed">
+            <Original>You healed %1.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_HealedSelf">
+            <Original>You healed yourself.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminHealed">
+            <Original>An admin has healed you.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Killed">
+            <Original>You killed %1.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_InvisibleOn">
+            <Original>You are now invisible.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_InvisibleOff">
+            <Original>You are now visible.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_TpToPlayer">
+            <Original>You teleported to %1.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_TeleportSelect">
+            <Original>Select where you would like to teleport.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_TeleportCancelled">
+            <Original>Teleport cancelled.</Original>
+        </Key>
+        <Key ID="STR_Admin_Environment">
+            <Original>Weather / Time</Original>
+        </Key>
+        <Key ID="STR_Admin_Weather">
+            <Original>Weather</Original>
+        </Key>
+        <Key ID="STR_Admin_Time">
+            <Original>Time</Original>
+        </Key>
+        <Key ID="STR_Admin_Weather_Clear">
+            <Original>Clear</Original>
+        </Key>
+        <Key ID="STR_Admin_Weather_Overcast">
+            <Original>Overcast</Original>
+        </Key>
+        <Key ID="STR_Admin_Weather_Rain">
+            <Original>Rain</Original>
+        </Key>
+        <Key ID="STR_Admin_Weather_Storm">
+            <Original>Thunderstorm</Original>
+        </Key>
+        <Key ID="STR_Admin_SetTime">
+            <Original>Set Time</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Weather_Clear">
+            <Original>Admin %1 changed the weather to Clear.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Weather_Overcast">
+            <Original>Admin %1 changed the weather to Overcast.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Weather_Rain">
+            <Original>Admin %1 changed the weather to Rain.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Weather_Storm">
+            <Original>Admin %1 changed the weather to Thunderstorm.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_TimeChanged">
+            <Original>Admin %1 changed the time to %2.</Original>
+        </Key>
+        <Key ID="STR_Admin_CompSelf">
+            <Original>Self</Original>
+        </Key>
+        <Key ID="STR_Admin_CompCash">
+            <Original>Cash</Original>
+        </Key>
+        <Key ID="STR_Admin_CompBank">
+            <Original>Bank</Original>
+        </Key>
+        <Key ID="STR_Admin_CompSelf_Tip">
+            <Original>Give yourself the amount as cash</Original>
+        </Key>
+        <Key ID="STR_Admin_CompCash_Tip">
+            <Original>Give the selected player the amount as cash</Original>
+        </Key>
+        <Key ID="STR_Admin_CompBank_Tip">
+            <Original>Deposit the amount into the selected player's bank account</Original>
+        </Key>
+        <Key ID="STR_ANOTF_CompWarnCash">
+            <Original>Are you sure you want to give $%1 cash to %2?</Original>
+        </Key>
+        <Key ID="STR_ANOTF_CompWarnBank">
+            <Original>Are you sure you want to deposit $%1 into %2's bank account?</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Compensated">
+            <Original>Admin %1 has compensated %2 an amount of $%3.</Original>
+        </Key>
+        <Key ID="STR_NOTF_CompReceivedCash">
+            <Original>Admin %1 has given you $%2 cash.</Original>
+        </Key>
+        <Key ID="STR_NOTF_CompReceivedBank">
+            <Original>Admin %1 has deposited $%2 into your bank account.</Original>
+        </Key>
+        <Key ID="STR_Admin_Fog">
+            <Original>Fog</Original>
+        </Key>
+        <Key ID="STR_Admin_Set">
+            <Original>Set</Original>
+        </Key>
+        <Key ID="STR_ANOTF_FogChanged">
+            <Original>Admin %1 changed the fog to %2.</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugTitle">
+            <Original>Debug Console</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugCode">
+            <Original>Code</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugResult">
+            <Original>Result</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugLocal">
+            <Original>Local Exec</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugServer">
+            <Original>Server Exec</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugGlobal">
+            <Original>Global Exec</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugClear">
+            <Original>Clear</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugLocal_Tip">
+            <Original>Run the code on your machine only</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugServer_Tip">
+            <Original>Run the code on the server</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugGlobal_Tip">
+            <Original>Run the code on the server and every player's machine</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugWaiting">
+            <Original>Waiting for the server...</Original>
+        </Key>
+        <Key ID="STR_Admin_VItems">
+            <Original>Virtual Items</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsSpawn">
+            <Original>Spawn</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsGive">
+            <Original>Give</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsAmount_Tip">
+            <Original>Amount to spawn or give</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsSpawn_Tip">
+            <Original>Drop the item on the ground in front of you</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsGive_Tip">
+            <Original>Give the item to the player selected on the right (only if it all fits)</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsNoItem">
+            <Original>Select an item from the list first.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_VItemSpawned">
+            <Original>Spawned %1x %2 on the ground.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_VItemGiven">
+            <Original>Gave %1x %2 to %3.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_VItemNoSpace">
+            <Original>%1 doesn't have enough space for %2x %3.</Original>
+        </Key>
+        <Key ID="STR_NOTF_VItemReceived">
+            <Original>Admin %1 gave you %2x %3.</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsClose">
+            <Original>Close vItems List</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsClose_Tip">
+            <Original>Go back to the player info</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminHealedBy">
+            <Original>Admin %1 has healed you.</Original>
+        </Key>
+        <Key ID="STR_Admin_Restrain">
+            <Original>Restrain Player</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Restrained">
+            <Original>You restrained %1.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Unrestrained">
+            <Original>You unrestrained %1.</Original>
+        </Key>
+        <Key ID="STR_Admin_Licenses">
+            <Original>License Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseGive">
+            <Original>Give License</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseRemove">
+            <Original>Remove License</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseClose">
+            <Original>Close License Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseGive_Tip">
+            <Original>Give the selected license to the player</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseRemove_Tip">
+            <Original>Remove the selected license from the player</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseClose_Tip">
+            <Original>Go back to the player info</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseCurrent">
+            <Original>Current Licenses</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseAvailable">
+            <Original>Available Licenses</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseEmpty">
+            <Original>None</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseLoading">
+            <Original>Loading licenses...</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseNone">
+            <Original>Select a license from the list first.</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseAlreadyHas">
+            <Original>The player already has that license.</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseDoesntHave">
+            <Original>The player doesn't have that license.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminLicenseGiven">
+            <Original>Admin %1 has given you the %2 license.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminLicenseRemoved">
+            <Original>Admin %1 has removed your %2 license.</Original>
+        </Key>
+        <Key ID="STR_PM_PoliceMenu">
+            <Original>Police Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_InfAmmo">
+            <Original>Infinite Ammo</Original>
+        </Key>
+        <Key ID="STR_Admin_NoRecoil">
+            <Original>No Recoil</Original>
+        </Key>
+        <Key ID="STR_Admin_NoStamina">
+            <Original>No Stamina</Original>
+        </Key>
+        <Key ID="STR_ANOTF_InfAmmoOn">
+            <Original>Infinite Ammo On</Original>
+        </Key>
+        <Key ID="STR_ANOTF_InfAmmoOff">
+            <Original>Infinite Ammo Off</Original>
+        </Key>
+        <Key ID="STR_ANOTF_NoRecoilOn">
+            <Original>No Recoil On</Original>
+        </Key>
+        <Key ID="STR_ANOTF_NoRecoilOff">
+            <Original>No Recoil Off</Original>
+        </Key>
+        <Key ID="STR_ANOTF_NoStaminaOn">
+            <Original>No Stamina On</Original>
+        </Key>
+        <Key ID="STR_ANOTF_NoStaminaOff">
+            <Original>No Stamina Off</Original>
+        </Key>
         <Key ID="STR_Admin_Amount">
             <Original>Put the amount you want to compensate:</Original>
             <Czech>Vložte částku, kterou chcete kompenzovat:</Czech>
@@ -602,7 +917,7 @@
 			<Chinesesimp>传送</Chinesesimp>
         </Key>
         <Key ID="STR_Admin_TpHere">
-            <Original>TP Here</Original>
+            <Original>TP Player Here</Original>
             <Czech>TP Zde</Czech>
             <Spanish>TP Aquí</Spanish>
             <Italian>TP Qui</Italian>
@@ -10622,7 +10937,7 @@
             <Portuguese>Loja de Caminhões</Portuguese>
             <Polish>Salon ciężarówek</Polish>
             <Italian>Concessionaria Camion</Italian>
-			<Chinesesimp>卡车商店</Origimnal>
+			<Chinesesimp>卡车商店</Chinesesimp>
         </Key>
         <Key ID="STR_MAR_Oil_Processing">
             <Original>Oil Processing</Original>

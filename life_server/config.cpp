@@ -60,6 +60,14 @@ class CfgFunctions {
             class cleanup {};
             class huntingZone {};
             class getID {};
+            class adminInvisible {};
+            class adminCheckLevel {};
+            class adminSetEnvironment {};
+            class adminCompensate {};
+            class adminDebugExec {};
+            class adminGiveItem {};
+            class adminHeal {};
+            class adminLicense {};
             class vehicleCreate {};
             class spawnVehicle {};
             class getVehicles {};

@@ -5,6 +5,14 @@
 #define PMENU_OFFSET_X (-0.145)
 #define PMENU_WIDTH (0.8 + 0.29)
 
+// Bottom button row: 6 equal slots across the full menu width, flush along the bottom.
+// Slot order: Close, Cell Phone, My Gang / Police Menu, Keys, Settings, Sync Data
+// (Admin Menu sits in the title bar, next to "Player Menu")
+#define PMENU_BTN_GAP 0.0025
+#define PMENU_BTN_PITCH ((PMENU_WIDTH + PMENU_BTN_GAP) / 6)
+#define PMENU_BTN_W (PMENU_BTN_PITCH - PMENU_BTN_GAP)
+#define PMENU_BTN_Y (0.8 - (1 / 25))
+
 class playerSettings {
     idd = playersys_DIALOG;
     movingEnable = 1;
@@ -237,9 +245,9 @@ class playerSettings {
             //shortcuts[] = {0x00050000 + 2};
             text = "$STR_Global_Close";
             onButtonClick = "closeDialog 0;";
-            x = PMENU_OFFSET_X + 0.1;
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (0 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -247,9 +255,9 @@ class playerSettings {
             idc = -1;
             text = "$STR_Global_Settings";
             onButtonClick = "[] call life_fnc_settingsMenu;";
-            x = PMENU_OFFSET_X + 0.1 + (6.25 / 40) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (4 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -257,9 +265,9 @@ class playerSettings {
             idc = 2011;
             text = "$STR_PM_MyGang";
             onButtonClick = "if (isNil ""life_action_gangInUse"") then {if (isNil {(group player) getVariable ""gang_owner""}) then {createDialog ""Life_Create_Gang_Diag"";} else {[] spawn life_fnc_gangMenu;};};";
-            x = PMENU_OFFSET_X + 0.1 + (6.25 / 19.8) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (2 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -285,11 +293,11 @@ class playerSettings {
 
         class ButtonGangList: Life_RscButtonMenu {
             idc = 2012;
-            text = "$STR_PM_WantedList";
+            text = "$STR_PM_PoliceMenu";
             onButtonClick = "[] call life_fnc_wantedMenu";
-            x = PMENU_OFFSET_X + 0.1 + (6.25 / 19.8) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (2 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -297,9 +305,9 @@ class playerSettings {
             idc = 2013;
             text = "$STR_PM_KeyChain";
             onButtonClick = "createDialog ""Life_key_management"";";
-            x = PMENU_OFFSET_X + 0.26 + (6.25 / 19.8) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (3 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -307,9 +315,9 @@ class playerSettings {
             idc = 2024;
             text = "$STR_PM_CellPhone";
             onButtonClick = "createDialog ""Life_cell_phone"";";
-            x = PMENU_OFFSET_X + 0.42 + (6.25 / 19.8) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.8 - (1 / 25);
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (1 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
 
@@ -317,10 +325,10 @@ class playerSettings {
             idc = 2021;
             text = "$STR_PM_AdminMenu";
             onButtonClick = "closeDialog 0; createDialog ""life_admin_menu"";";
-            x = PMENU_OFFSET_X + 0.1 + (6.25 / 40) + (1 / 250 / (safezoneW / safezoneH));
-            y = 0.805;
+            x = PMENU_OFFSET_X + 0.1 + 0.2; //Next to the "Player Menu" title (room for longer translations)
+            y = 0.2 + 0.002;
             w = (6.25 / 40);
-            h = (1 / 25);
+            h = (1 / 25) - 0.004;
         };
 
         class ButtonSyncData: Life_RscButtonMenu {
@@ -328,9 +336,9 @@ class playerSettings {
             //shortcuts[] = {0x00050000 + 2};
             text = "$STR_PM_SyncData";
             onButtonClick = "[] call SOCK_fnc_syncData;";
-            x = PMENU_OFFSET_X + 0.1;
-            y = 0.805;
-            w = (6.25 / 40);
+            x = PMENU_OFFSET_X + 0.1 + (5 * PMENU_BTN_PITCH);
+            y = PMENU_BTN_Y;
+            w = PMENU_BTN_W;
             h = (1 / 25);
         };
     };

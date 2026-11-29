@@ -1,0 +1,49 @@
+#include "..\..\script_macros.hpp"
+/*
+    File: fn_adminLicenseClient.sqf
+
+    Description:
+    Runs on the player whose licenses an admin is viewing / changing in the
+    admin menu's License Menu. Sent by TON_fnc_adminLicense on the server
+    (after it checked the admin's level), so it's only accepted from the server.
+    Gives or removes the license (and saves it), then sends this player's
+    licenses back to the admin.
+
+    PARAMETERS:
+        0: OBJECT - The admin
+        1: STRING - "query", "give" or "remove"
+        2: STRING - License class (Config_Licenses.hpp), for give / remove
+*/
+params [
+    ["_admin",objNull,[objNull]],
+    ["_mode","query",[""]],
+    ["_license","",[""]]
+];
+
+if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
+if (isNull _admin) exitWith {};
+
+private _flag = switch (playerSide) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
+
+if (_mode in ["give","remove"]) then {
+    //Only licenses for this player's side
+    if !(isClass (missionConfigFile >> "Licenses" >> _license)) exitWith {};
+    if !(M_CONFIG(getText,"Licenses",_license,"side") isEqualTo _flag) exitWith {};
+
+    private _give = _mode isEqualTo "give";
+    missionNamespace setVariable [LICENSE_VARNAME(_license,_flag),_give];
+    [2] call SOCK_fnc_updatePartial;
+
+    private _name = M_CONFIG(getText,"Licenses",_license,"displayName");
+    if (isLocalized _name) then {_name = localize _name;};
+    private _adminName = _admin getVariable ["realname",name _admin];
+    hint format [localize (["STR_NOTF_AdminLicenseRemoved","STR_NOTF_AdminLicenseGiven"] select _give),_adminName,_name];
+};
+
+//Send this player's licenses back: [[class, has it], ...] for their side
+private _entries = [];
+{
+    _entries pushBack [configName _x, LICENSE_VALUE(configName _x,_flag)];
+} forEach (format ["getText(_x >> 'side') isEqualTo '%1'",_flag] configClasses (missionConfigFile >> "Licenses"));
+
+[player,_entries] remoteExecCall ["life_fnc_adminLicenseList",_admin];

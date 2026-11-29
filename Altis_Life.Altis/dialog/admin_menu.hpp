@@ -1,3 +1,11 @@
+/*
+    Admin menu layout:
+        Left   - Command list (2912), filled by fn_adminMenu.sqf based on admin level.
+                 Double-click a command, or select it and press Execute, to run it.
+        Centre - Selected player's info (2903), filled by fn_adminQuery / fn_adminInfo.
+                 Swapped for the Virtual Items or License panels by fn_adminSetPanel.sqf.
+        Right  - Online player list (2902). Commands act on the player selected here.
+*/
 class life_admin_menu {
     idd = 2900;
     name= "life_admin_menu";
@@ -9,143 +17,208 @@ class life_admin_menu {
         class MainBackground: Life_RscText {
             idc = -1;
             colorBackground[] = {0,0,0,0.7};
-            x = 0.314375 * safezoneW + safezoneX;
-            y = 0.313 * safezoneH + safezoneY;
-            w = 0.37125 * safezoneW;
-            h = 0.396 * safezoneH;
+            x = 0.2675 * safezoneW + safezoneX;
+            y = 0.182 * safezoneH + safezoneY;
+            w = 0.465 * safezoneW;
+            h = 0.658 * safezoneH;
         };
 
         class Life_RscTitleBackground: Life_RscText {
             idc = -1;
             colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", "(profilenamespace getvariable ['GUI_BCG_RGB_A',0.7])"};
             text = "$STR_Admin_Title";
-            x = 0.314375 * safezoneW + safezoneX;
-            y = 0.291 * safezoneH + safezoneY;
-            w = 0.37125 * safezoneW;
+            x = 0.2675 * safezoneW + safezoneX;
+            y = 0.16 * safezoneH + safezoneY;
+            w = 0.465 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        class CommandsHeader: Life_RscText {
+            idc = -1;
+            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
+            text = "$STR_Admin_Commands";
+            x = 0.275 * safezoneW + safezoneX;
+            y = 0.19 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        class InfoHeader: Life_RscText {
+            idc = 2917; //Text switches to "Virtual Items" in item mode (fn_adminVItems.sqf)
+            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
+            text = "$STR_Admin_PlayerInfo";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.19 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        class PlayersHeader: Life_RscText {
+            idc = -1;
+            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
+            text = "$STR_Admin_Players";
+            x = 0.605 * safezoneW + safezoneX;
+            y = 0.19 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
             h = 0.022 * safezoneH;
         };
     };
 
     class controls {
-        class RscButtonMenu_2400: Life_RscButtonMenu {
-            idc = -1;
-            text = "$STR_Global_Close";
-            onButtonClick = "closeDialog 0;";
-            x = 0.324687 * safezoneW + safezoneX;
-            y = 0.643 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        //Left: scrollable command list
+        class CommandList_Admin: Life_RscListBox {
+            idc = 2912;
+            text = "";
+            sizeEx = 0.035;
+            onLBDblClick = "[] call life_fnc_adminExecute;";
+            x = 0.275 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
+            h = 0.58 * safezoneH;
         };
 
-        class RscButtonMenu_2402: Life_RscButtonMenu {
-            idc = -1;
-            text = "$STR_Admin_GetID";
-            onButtonClick = "[] call life_fnc_adminGetID;";
-            x = 0.396875 * safezoneW + safezoneX;
-            y = 0.643 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        //Centre: selected player's info (same as before)
+        class PlayerBInfo: Life_RscStructuredText {
+            idc = 2903;
+            text = "";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.58 * safezoneH;
+            colorBackground[] = {0,0,0,0.7};
         };
 
-        class RscButtonMenu_2403: Life_RscButtonMenu {
-            idc = 2904;
-            text = "$STR_Admin_Compensate";
-            onButtonClick = "createDialog ""Life_Admin_Compensate"";";
-            x = 0.469062 * safezoneW + safezoneX;
-            y = 0.643 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        //Centre (Virtual Items mode): item list, quantity, Spawn / Give.
+        //Hidden until the Virtual Items command is run (fn_adminVItems.sqf)
+        class VItemList_Admin: Life_RscListBox {
+            idc = 2913;
+            text = "";
+            sizeEx = 0.035;
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.46 * safezoneH;
         };
 
-        class RscButtonMenu_2404: Life_RscButtonMenu {
-            idc = 2905;
-            text = "$STR_Admin_Spectate";
-            onButtonClick = "[] call life_fnc_adminSpectate;";
-            x = 0.54125 * safezoneW + safezoneX;
-            y = 0.643 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class VItemAmount_Admin: Life_RscEdit {
+            idc = 2914;
+            text = "1";
+            tooltip = "$STR_Admin_VItemsAmount_Tip";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.682 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.03 * safezoneH;
         };
 
-        class RscButtonMenu_2405: Life_RscButtonMenu {
-            idc = 2906;
-            text = "$STR_Admin_Teleport";
-            onButtonClick = "[] call life_fnc_adminTeleport; hint 'Select where you would like to teleport';";
-            x = 0.613437 * safezoneW + safezoneX;
-            y = 0.643 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class VItemSpawn_Admin: Life_RscButtonMenu {
+            idc = 2915;
+            text = "$STR_Admin_VItemsSpawn";
+            tooltip = "$STR_Admin_VItemsSpawn_Tip";
+            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
+            onButtonClick = "[""spawn""] call life_fnc_adminVItems;";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.72 * safezoneH + safezoneY;
+            w = 0.0975 * safezoneW;
+            h = 0.028 * safezoneH;
         };
 
-        class RscButtonMenu_2401: Life_RscButtonMenu {
-            idc = 2907;
-            text = "$STR_Admin_TpHere";
-            onButtonClick = "[] call life_fnc_adminTpHere;";
-            x = 0.324687 * safezoneW + safezoneX;
-            y = 0.676 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class VItemGive_Admin: VItemSpawn_Admin {
+            idc = 2916;
+            text = "$STR_Admin_VItemsGive";
+            tooltip = "$STR_Admin_VItemsGive_Tip";
+            onButtonClick = "[""give""] call life_fnc_adminVItems;";
+            x = 0.5025 * safezoneW + safezoneX;
         };
 
-        class RscButtonMenu_2406: Life_RscButtonMenu {
-            idc = 2908;
-            text = "$STR_Admin_God";
-            onButtonClick = "[] call life_fnc_adminGodMode;";
-            x = 0.396875 * safezoneW + safezoneX;
-            y = 0.676 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class VItemClose_Admin: VItemSpawn_Admin {
+            idc = 2918;
+            text = "$STR_Admin_VItemsClose";
+            tooltip = "$STR_Admin_VItemsClose_Tip";
+            onButtonClick = "[""info""] call life_fnc_adminSetPanel;";
+            y = 0.755 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
         };
 
-        class RscButtonMenu_2407: Life_RscButtonMenu {
-            idc = 2909;
-            text = "$STR_Admin_Freeze";
-            onButtonClick = "[] call life_fnc_adminFreeze;";
-            x = 0.469062 * safezoneW + safezoneX;
-            y = 0.676 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        //Centre (License mode): selected player's licenses, Give / Remove.
+        //Hidden until the License Menu command is run (fn_adminLicenses.sqf)
+        class LicenseList_Admin: VItemList_Admin {
+            idc = 2919;
+            h = 0.5 * safezoneH;
         };
 
-        class RscButtonMenu_2408: Life_RscButtonMenu {
-            idc = 2910;
-            text = "$STR_Admin_Markers";
-            onButtonClick = "[] spawn life_fnc_adminMarkers;closeDialog 0;";
-            x = 0.54125 * safezoneW + safezoneX;
-            y = 0.676 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class LicenseGive_Admin: VItemSpawn_Admin {
+            idc = 2920;
+            text = "$STR_Admin_LicenseGive";
+            tooltip = "$STR_Admin_LicenseGive_Tip";
+            onButtonClick = "[""give""] call life_fnc_adminLicenses;";
+            y = 0.722 * safezoneH + safezoneY;
         };
 
-        class RscButtonMenu_2409: Life_RscButtonMenu {
-            idc = 2911;
-            text = "$STR_Admin_Debug";
-            onButtonClick = "[] call life_fnc_adminDebugCon;";
-            x = 0.613437 * safezoneW + safezoneX;
-            y = 0.676 * safezoneH + safezoneY;
-            w = 0.061875 * safezoneW;
-            h = 0.022 * safezoneH;
+        class LicenseRemove_Admin: LicenseGive_Admin {
+            idc = 2921;
+            text = "$STR_Admin_LicenseRemove";
+            tooltip = "$STR_Admin_LicenseRemove_Tip";
+            onButtonClick = "[""remove""] call life_fnc_adminLicenses;";
+            x = 0.5025 * safezoneW + safezoneX;
         };
 
+        class LicenseClose_Admin: VItemClose_Admin {
+            idc = 2922;
+            text = "$STR_Admin_LicenseClose";
+            tooltip = "$STR_Admin_LicenseClose_Tip";
+        };
+
+        //Right: scrollable list of online players
         class PlayerList_Admin: Life_RscListBox {
             idc = 2902;
             text = "";
             sizeEx = 0.035;
-            onLBSelChanged = "[_this] spawn life_fnc_adminQuery";
-            x = 0.324687 * safezoneW + safezoneX;
-            y = 0.335 * safezoneH + safezoneY;
-            w = 0.159844 * safezoneW;
-            h = 0.275 * safezoneH;
+            //Also refreshes the license list when License mode is open
+            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;};";
+            x = 0.605 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
+            h = 0.58 * safezoneH;
         };
 
-        class PlayerBInfo: Life_RscStructuredText {
-            idc = 2903;
-            text = "";
-            x = 0.489687 * safezoneW + safezoneX;
-            y = 0.335 * safezoneH + safezoneY;
-            w = 0.185625 * safezoneW;
-            h = 0.275 * safezoneH;
-            colorBackground[] = {0,0,0,0.7};
+        class ButtonExecute: Life_RscButtonMenu {
+            idc = -1;
+            text = "$STR_Admin_Execute";
+            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
+            onButtonClick = "[] call life_fnc_adminExecute;";
+            x = 0.275 * safezoneW + safezoneX;
+            y = 0.81 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        class ButtonClose: Life_RscButtonMenu {
+            idc = -1;
+            text = "$STR_Global_Close";
+            onButtonClick = "closeDialog 0;";
+            x = 0.605 * safezoneW + safezoneX;
+            y = 0.81 * safezoneH + safezoneY;
+            w = 0.12 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        //Small "X" in the top right corner of the title bar
+        class ButtonCloseX: Life_RscButton {
+            idc = -1;
+            text = "X";
+            tooltip = "$STR_Global_Close";
+            onButtonClick = "closeDialog 0;";
+            colorBackground[] = {0, 0, 0, 0};
+            colorBackgroundActive[] = {0.8, 0.15, 0.15, 0.8};
+            colorFocused[] = {0, 0, 0, 0};
+            offsetX = 0;
+            offsetY = 0;
+            offsetPressedX = 0;
+            offsetPressedY = 0;
+            x = 0.7185 * safezoneW + safezoneX;
+            y = 0.16 * safezoneH + safezoneY;
+            w = 0.014 * safezoneW;
+            h = 0.022 * safezoneH;
         };
     };
 };

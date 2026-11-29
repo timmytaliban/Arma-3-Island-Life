@@ -39,7 +39,7 @@ if (_edible > -1 || _drinkable > -1) exitWith {
                     titleText [localize "STR_ISTR_RedGullEffect", "PLAIN"];
                     player enableFatigue false;
                     waitUntil {!alive player || ((time - life_redgull_effect) > (3 * 60))};
-                    player enableFatigue true;
+                    if (!life_admin_noStamina) then {player enableFatigue true;}; //Don't undo the admin No Stamina toggle
                 };
             };
         };

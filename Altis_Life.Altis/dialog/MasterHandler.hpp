@@ -26,5 +26,7 @@
 #include "settings.hpp"
 #include "federalReserve.hpp"
 #include "compensate.hpp"
+#include "admin_environment.hpp"
+#include "admin_debug.hpp"
 #include "FuelStat.hpp"
 #include "newsStation.hpp"

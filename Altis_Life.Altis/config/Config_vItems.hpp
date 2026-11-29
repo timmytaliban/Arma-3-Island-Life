@@ -164,22 +164,6 @@ class VirtualItems {
         itemDescription = "Used to mine resources.";
     };
 
-    class defibrillator {
-        variable = "defibrillator";
-        displayName = "STR_Item_Defibrillator";
-        weight = 4;
-        buyPrice = 900;
-        sellPrice = 450;
-        illegal = false;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_defibrillator.paa";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
-        itemTypeColour = "white";
-        itemDescription = "Used to revive players";
-    };
-
     class toolkit {
         variable = "toolkit";
         displayName = "STR_Item_Toolkit";
@@ -366,7 +350,7 @@ class VirtualItems {
         edible = -1;
         drinkable = -1;
         icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
-        dropModel = "Land_Suitcase_F";
+        dropModel = "Land_MobilePhone_smart_F";
         itemType = "Tool";
         itemTypeColour = "white";
         itemDescription = "Allows you to text other players.";
@@ -722,12 +706,12 @@ class VirtualItems {
         sellPrice = 5;
         illegal = false;
         edible = -1;
-        drinkable = 100;
+        drinkable = 50;
         icon = "icons\ico_coffee.paa";
-        dropModel = "Land_Can_V3_F";
-        itemType = "Item";
+        dropModel = "Land_Tableware_01_cup_F";
+        itemType = "Food";
         itemTypeColour = "white";
-        itemDescription = "Item Description";
+        itemDescription = "Drink to restore some of your thirst";
     };
 
     class waterBottle {
@@ -738,15 +722,15 @@ class VirtualItems {
         sellPrice = 5;
         illegal = false;
         edible = -1;
-        drinkable = 100;
+        drinkable = 75;
         icon = "icons\ico_waterBottle.paa";
-        dropModel = "Land_BottlePlastic_V1_F";
-        itemType = "Item";
+        dropModel = "Land_WaterBottle_01_full_F";
+        itemType = "Food";
         itemTypeColour = "white";
-        itemDescription = "Item Description";
+        itemDescription = "Drink to restore most of your thirst";
     };
 
-    //Food
+//Food
     class apple {
         variable = "apple";
         displayName = "STR_Item_Apple";
@@ -1193,5 +1177,101 @@ class VirtualItems {
         itemType = "Item";
         itemTypeColour = "white";
         itemDescription = "Item Description";
+    };
+// Medical
+    class bandage {
+        variable = "bandage";
+        displayName = "Bandage";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_Bandage_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Use to heal yourself a small amount.";
+    };
+
+    class painkillers {
+        variable = "painkillers";
+        displayName = "Painkillers";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_PainKillers_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Use to heal your arms and legs.";
+    };
+
+    class vitamins {
+        variable = "vitamins";
+        displayName = "Vitamins";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_VitaminBottle_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Use to get a small buff to your sprinting and weapon sway.";
+    };
+
+    class steroids {
+        variable = "steroids";
+        displayName = "Steroids";
+        weight = 1;
+        buyPrice = 175;
+        sellPrice = 135;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_Antimalaricum_01_F";
+        itemType = "Drugs";
+        itemTypeColour = "orange";
+        itemDescription = "Use to get a medium buff to your sprinting and weapon sway. Can be used as an ingredient to make meth. Illegal in large quantities.";
+    };
+
+    class medkit {
+        variable = "medkit";
+        displayName = "Medkit";
+        weight = 2;
+        buyPrice = 350;
+        sellPrice = 270;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
+        dropModel = "Land_FirstAidKit_01_closed_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Use to fully heal yourself.";
+    };
+
+    class defibrillator {
+        variable = "defibrillator";
+        displayName = "STR_Item_Defibrillator";
+        weight = 4;
+        buyPrice = 900;
+        sellPrice = 450;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_defibrillator.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Medical";
+        itemTypeColour = "white";
+        itemDescription = "Used to revive players";
     };
 };

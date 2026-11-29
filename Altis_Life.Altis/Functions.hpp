@@ -77,6 +77,7 @@ class Life_Client_Core {
         file = "core\admin";
         class adminCompensate {};
         class adminDebugCon {};
+        class adminExecute {};
         class adminFreeze {};
         class admingetID {};
         class adminGodMode {};
@@ -88,6 +89,29 @@ class Life_Client_Core {
         class adminSpectate {};
         class adminTeleport {};
         class adminTpHere {};
+        class adminHeal {};
+        class adminHealSelf {};
+        class adminKill {};
+        class adminInvisible {};
+        class adminTpToPlayer {};
+        class adminArsenal {};
+        class adminCommandList {};
+        class adminCompMenu {};
+        class adminCompReceive {};
+        class adminEnvironment {};
+        class adminDebugExec {};
+        class adminDebugResult {};
+        class adminDebugRun {};
+        class adminVItems {};
+        class adminItemReceive {};
+        class adminSetPanel {};
+        class adminHealReceive {};
+        class adminRestrain {};
+        class adminLicenses {};
+        class adminLicenseClient {};
+        class adminLicenseList {};
+        class adminSelfToggle {};
+        class teleport {};
     };
 
     class Civilian {
@@ -215,7 +239,6 @@ class Life_Client_Core {
         class simDisable {};
         class startLoadout {};
         class stripDownPlayer {};
-        class teleport {};
         class whereAmI {};
         class moveIn {};
     };
