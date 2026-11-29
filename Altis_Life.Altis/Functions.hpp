@@ -96,7 +96,6 @@ class Life_Client_Core {
         class adminTpToPlayer {};
         class adminArsenal {};
         class adminCommandList {};
-        class adminCompMenu {};
         class adminCompReceive {};
         class adminEnvironment {};
         class adminDebugExec {};
@@ -118,7 +117,25 @@ class Life_Client_Core {
         class adminWantedResult {};
         class adminSetLevel {};
         class adminLevelInfo {};
+        class adminPlayerItems {};
+        class adminPlayerItemsList {};
+        class adminPlayerItemsClient {};
         class teleport {};
+    };
+
+    class Police {
+        file = "core\police";
+        class policeMenu {};
+        class policeCommandList {};
+        class policePlaceholder {};
+        class policeDatabase {};
+        class policeDbList {};
+        class policeDbInfo {};
+        class policeDbNotes {};
+        class policeSetPanel {};
+        class policeRevoke {};
+        class policeRevokeList {};
+        class policeRevokeClient {};
     };
 
     class Civilian {

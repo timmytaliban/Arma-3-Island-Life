@@ -47,5 +47,32 @@ CONTROL(2900,2927) ctrlSetText (_unit getVariable ["realname",name _unit]);
 CONTROL(2900,2928) ctrlSetText _steamName;
 CONTROL(2900,2929) ctrlSetText (_ret select 5);
 
-CONTROL(2900,2903) ctrlSetStructuredText parseText format ["<t size='.7'>Player Side: %10<br/>Bank: %1<br/>Money: %2<br/>Uniform: %3<br/>Vest: %4<br/>Backpack: %5<br/>Primary: %6<br/>Handgun: %7<br/><t align='center'>Primary Attachments</t><br/>%8<br/><t align='center'>Secondary Attachments</t><br/>%9<br/></t>",
-[(_ret select 0)] call life_fnc_numberText,[(_ret select 1)] call life_fnc_numberText, _uni,_vest,_bp,_prim,_sec,_attach,_secondary,(_ret select 6)];
+//Virtual inventory: weight, then each item (icon, name, quantity) like the Virtual Items list
+_ret params ["","","","","","","",["_carry",0,[0]],["_maxWeight",0,[0]],["_vItems",[],[[]]]];
+private _vText = format ["<t align='center'>Virtual Inventory (%1 / %2)</t><br/>",_carry,_maxWeight];
+private _rows = [];
+{
+    _x params [["_class","",[""]],["_qty",0,[0]]];
+    if (isClass (missionConfigFile >> "VirtualItems" >> _class)) then {
+        private _name = M_CONFIG(getText,"VirtualItems",_class,"displayName");
+        if (isLocalized _name) then {_name = localize _name;};
+        _rows pushBack [toLower _name,_name,_qty,M_CONFIG(getText,"VirtualItems",_class,"icon")];
+    };
+} forEach _vItems;
+_rows sort true;
+if (_rows isEqualTo []) then {_vText = _vText + "None<br/>";};
+{
+    _x params ["","_name","_qty","_icon"];
+    private _img = if (_icon isEqualTo "") then {""} else {format ["<img image='%1'/> ",_icon]};
+    _vText = _vText + format ["%1%2 [x%3]<br/>",_img,_name,_qty];
+} forEach _rows;
+
+private _infoCtrl = CONTROL(2900,2903);
+_infoCtrl ctrlSetStructuredText parseText format ["<t size='.7'>Player Side: %10<br/>Bank: %1<br/>Money: %2<br/>Uniform: %3<br/>Vest: %4<br/>Backpack: %5<br/>Primary: %6<br/>Handgun: %7<br/><t align='center'>Primary Attachments</t><br/>%8<br/><t align='center'>Secondary Attachments</t><br/>%9<br/>%11</t>",
+[(_ret select 0)] call life_fnc_numberText,[(_ret select 1)] call life_fnc_numberText, _uni,_vest,_bp,_prim,_sec,_attach,_secondary,(_ret select 6),_vText];
+
+//Grow the text to fit so the panel can scroll (never smaller than the panel)
+private _pos = ctrlPosition _infoCtrl;
+_pos set [3,(ctrlTextHeight _infoCtrl) max (0.445 * safezoneH)];
+_infoCtrl ctrlSetPosition _pos;
+_infoCtrl ctrlCommit 0;

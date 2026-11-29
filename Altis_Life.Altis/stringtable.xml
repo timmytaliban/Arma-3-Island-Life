@@ -1006,6 +1006,186 @@
         <Key ID="STR_NOTF_AdminSetLevelMed">
             <Original>Admin %1 has set your medic level to %2. It takes effect the next time you join as a medic.</Original>
         </Key>
+        <Key ID="STR_Police_Title">
+            <Original>Police Menu</Original>
+        </Key>
+        <Key ID="STR_Police_Info">
+            <Original>Information</Original>
+        </Key>
+        <Key ID="STR_Police_Header_General">
+            <Original>General</Original>
+        </Key>
+        <Key ID="STR_Police_Header_Command">
+            <Original>Command</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Overview">
+            <Original>Overview</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Wanted">
+            <Original>Wanted List</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Roster">
+            <Original>Officer Roster</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Ticket">
+            <Original>Ticket Book</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Backup">
+            <Original>Request Backup</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Dispatch">
+            <Original>Dispatch</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Evidence">
+            <Original>Evidence Locker</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Promote">
+            <Original>Promotions</Original>
+        </Key>
+        <Key ID="STR_Police_Officer">
+            <Original>Officer:</Original>
+        </Key>
+        <Key ID="STR_Police_Rank">
+            <Original>Rank:</Original>
+        </Key>
+        <Key ID="STR_Police_OnDuty">
+            <Original>Officers on duty:</Original>
+        </Key>
+        <Key ID="STR_Police_OverviewHint">
+            <Original>Select a command on the left, then double-click it or press Execute.</Original>
+        </Key>
+        <Key ID="STR_Police_ComingSoon">
+            <Original>Coming soon.</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Database">
+            <Original>Database</Original>
+        </Key>
+        <Key ID="STR_Police_DbOnline">
+            <Original>Online</Original>
+        </Key>
+        <Key ID="STR_Police_DbWanted">
+            <Original>Wanted</Original>
+        </Key>
+        <Key ID="STR_Police_DbNotes">
+            <Original>Notes</Original>
+        </Key>
+        <Key ID="STR_Police_DbAddNote">
+            <Original>Add Note</Original>
+        </Key>
+        <Key ID="STR_Police_DbNoteEdit_Tip">
+            <Original>Type a note about the selected player (max 300 characters)</Original>
+        </Key>
+        <Key ID="STR_Police_DbNoteEmpty">
+            <Original>Type a note first.</Original>
+        </Key>
+        <Key ID="STR_Police_DbNoNotes">
+            <Original>No notes this session.</Original>
+        </Key>
+        <Key ID="STR_Police_DbWantedLabel">
+            <Original>Wanted:</Original>
+        </Key>
+        <Key ID="STR_Police_DbHomeLabel">
+            <Original>Home Owner:</Original>
+        </Key>
+        <Key ID="STR_Police_DbLicensesLabel">
+            <Original>Licenses:</Original>
+        </Key>
+        <Key ID="STR_Police_DbWarrantsLabel">
+            <Original>Warrants:</Original>
+        </Key>
+        <Key ID="STR_Police_DbBountyLabel">
+            <Original>Bounty:</Original>
+        </Key>
+        <Key ID="STR_Police_DbNA">
+            <Original>N/A</Original>
+        </Key>
+        <Key ID="STR_Police_DbVehiclesLabel">
+            <Original>Vehicles:</Original>
+        </Key>
+        <Key ID="STR_Police_DbPlate">
+            <Original>Plate</Original>
+        </Key>
+        <Key ID="STR_Police_DbVehOut">
+            <Original>(out)</Original>
+        </Key>
+        <Key ID="STR_Police_Cmd_Revoke">
+            <Original>Revoke License</Original>
+        </Key>
+        <Key ID="STR_Police_RvPlayers">
+            <Original>Online Players</Original>
+        </Key>
+        <Key ID="STR_Police_RvJustification">
+            <Original>Justification</Original>
+        </Key>
+        <Key ID="STR_Police_RvJustification_Tip">
+            <Original>Why the license is being revoked (max 200 characters)</Original>
+        </Key>
+        <Key ID="STR_Police_RvButton">
+            <Original>Revoke License</Original>
+        </Key>
+        <Key ID="STR_Police_RvNoneTicked">
+            <Original>Tick at least one license to revoke.</Original>
+        </Key>
+        <Key ID="STR_Police_RvNoJustification">
+            <Original>Type a justification first.</Original>
+        </Key>
+        <Key ID="STR_Police_RvNoLicenses">
+            <Original>This player holds no civilian licenses.</Original>
+        </Key>
+        <Key ID="STR_Police_RvConfirm">
+            <Original>Are you sure you want to revoke %1 from %2 for %3?</Original>
+        </Key>
+        <Key ID="STR_Police_RvBroadcast">
+            <Original>Officer %1 has revoked %3 from %2! Justification: %4</Original>
+        </Key>
+        <Key ID="STR_Global_CloseMenu">
+            <Original>Close Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_CompTarget">
+            <Original>Cash / Bank goes to:</Original>
+        </Key>
+        <Key ID="STR_Police_PanelClose_Tip">
+            <Original>Close this and go back to the Overview</Original>
+        </Key>
+        <Key ID="STR_Admin_PItems">
+            <Original>Player Virtual Items</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsRemove">
+            <Original>Remove</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsRemove_Tip">
+            <Original>Remove the quantity above of each ticked item</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsAmount_Tip">
+            <Original>Quantity to remove of each ticked item</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsJustify_Tip">
+            <Original>Short reason, shown to the player (max 100 characters)</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsNoneTicked">
+            <Original>Double-click at least one item to tick it.</Original>
+        </Key>
+        <Key ID="STR_Admin_PItemsNone">
+            <Original>This player has no virtual items.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminRemovedItems">
+            <Original>Admin %1 has removed %2 from your inventory. Reason: %3</Original>
+        </Key>
+        <Key ID="STR_Admin_Lightning">
+            <Original>Lightning</Original>
+        </Key>
+        <Key ID="STR_Admin_Wind">
+            <Original>Wind</Original>
+        </Key>
+        <Key ID="STR_ANOTF_LightningChanged">
+            <Original>Admin %1 changed the lightning to %2.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_WindChanged">
+            <Original>Admin %1 changed the wind to %2.</Original>
+        </Key>
+        <Key ID="STR_NOTF_PoliceRevokedYou">
+            <Original>Officer %1 has revoked your license(s): %2. Justification: %3</Original>
+        </Key>
         <Key ID="STR_Admin_Amount">
             <Original>Put the amount you want to compensate:</Original>
             <Czech>Vložte částku, kterou chcete kompenzovat:</Czech>

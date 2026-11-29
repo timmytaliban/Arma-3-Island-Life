@@ -72,6 +72,9 @@ class CfgFunctions {
             class adminBlacklist {};
             class adminPlayerWanted {};
             class adminSetLevel {};
+            class policeDatabase {};
+            class policeRevoke {};
+            class adminPlayerItems {};
             class vehicleCreate {};
             class spawnVehicle {};
             class getVehicles {};

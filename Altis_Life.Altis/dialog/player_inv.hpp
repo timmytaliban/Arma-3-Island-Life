@@ -294,7 +294,7 @@ class playerSettings {
         class ButtonGangList: Life_RscButtonMenu {
             idc = 2012;
             text = "$STR_PM_PoliceMenu";
-            onButtonClick = "[] call life_fnc_wantedMenu";
+            onButtonClick = "closeDialog 0; createDialog ""life_police_menu"";"; //Police Menu (core\police); its Wanted List command opens the wanted menu
             x = PMENU_OFFSET_X + 0.1 + (2 * PMENU_BTN_PITCH);
             y = PMENU_BTN_Y;
             w = PMENU_BTN_W;

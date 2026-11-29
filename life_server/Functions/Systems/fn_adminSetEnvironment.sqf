@@ -12,6 +12,8 @@
         1: NUMBER - Weather: 0 Clear, 1 Overcast, 2 Rain, 3 Thunderstorm, -1 = no change
         2: NUMBER - Time of day in minutes (0 - 1439), -1 = no change
         3: NUMBER - Fog density (0 - 1), -1 = no change
+        4: NUMBER - Lightning (0 - 1), -1 = no change
+        5: NUMBER - Wind strength (0 - 1), -1 = no change
 */
 #define MIN_ADMIN_LEVEL 4
 
@@ -19,7 +21,9 @@ params [
     ["_unit",objNull,[objNull]],
     ["_weather",-1,[0]],
     ["_minutes",-1,[0]],
-    ["_fog",-1,[0]]
+    ["_fog",-1,[0]],
+    ["_lightning",-1,[0]],
+    ["_wind",-1,[0]]
 ];
 
 if !([_unit,MIN_ADMIN_LEVEL,"TON_fnc_adminSetEnvironment"] call TON_fnc_adminCheckLevel) exitWith {};
@@ -61,4 +65,16 @@ if (_minutes >= 0 && {_minutes < 1440}) then {
 if (_fog >= 0 && {_fog <= 1}) then {
     0 setFog _fog;
     [0,"STR_ANOTF_FogChanged",true,[_adminName,format ["%1%2",round (_fog * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+};
+
+if (_lightning >= 0 && {_lightning <= 1}) then {
+    0 setLightnings _lightning;
+    [0,"STR_ANOTF_LightningChanged",true,[_adminName,format ["%1%2",round (_lightning * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+};
+
+if (_wind >= 0 && {_wind <= 1}) then {
+    0 setWindStr _wind;
+    0 setWindForce _wind;
+    0 setGusts _wind;
+    [0,"STR_ANOTF_WindChanged",true,[_adminName,format ["%1%2",round (_wind * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };

@@ -25,7 +25,11 @@ compileFinal "
     if (isNull _ret) exitWith {};
     if (isNil ""_ret"") exitWith {};
 
-    [life_atmbank,life_cash,owner player,player,profileNameSteam,getPlayerUID player,playerSide] remoteExecCall [""life_fnc_adminInfo"",_ret];
+    private _vItems = ((""true"" configClasses (missionConfigFile >> ""VirtualItems"")) apply {
+        [configName _x, missionNamespace getVariable [format [""life_inv_%1"",getText (_x >> ""variable"")],0]]
+    }) select {(_x select 1) > 0};
+
+    [life_atmbank,life_cash,owner player,player,profileNameSteam,getPlayerUID player,playerSide,life_carryWeight,life_maxWeight,_vItems] remoteExecCall [""life_fnc_adminInfo"",_ret];
 ";
 publicVariable "TON_fnc_player_query";
 publicVariable "TON_fnc_index";

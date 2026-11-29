@@ -29,12 +29,13 @@ private _sections = [
         ["STR_Admin_Restrain",   3, "[] call life_fnc_adminRestrain;", ""],
         ["STR_Admin_Kill",       4, "[] call life_fnc_adminKill;", ""],
         ["STR_Admin_Licenses",   4, "[""toggle""] call life_fnc_adminLicenses;", "life_admin_licenseMode"],
+        ["STR_Admin_PItems",     4, "[""toggle""] call life_fnc_adminPlayerItems;", "life_admin_pitemsMode"],
         ["STR_Admin_Wanted",     3, "[] call life_fnc_adminWanted;", ""],
         ["STR_Admin_Blacklist",  4, "[""toggle""] call life_fnc_adminBlacklist;", "life_admin_blacklistMode"],
         ["STR_Admin_SetCopLevel", 4, "[""toggle"",""cop""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""cop"""],
         ["STR_Admin_SetMedLevel", 4, "[""toggle"",""med""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""med"""],
         ["STR_Admin_GetID",      1, "[] call life_fnc_adminGetID;", ""],
-        ["STR_Admin_Compensate", 2, "createDialog ""Life_Admin_Compensate"";", ""]
+        ["STR_Admin_Compensate", 2, "[""toggle""] call life_fnc_adminCompensate;", "life_admin_compMode"]
     ]],
     ["STR_Admin_Header_Powers", [
         ["STR_Admin_HealSelf",   3, "[] call life_fnc_adminHealSelf;", ""],
@@ -48,7 +49,7 @@ private _sections = [
         ["STR_Admin_TpHere",     4, "[] call life_fnc_adminTpHere;", ""],
         ["STR_Admin_Arsenal",    5, "[] call life_fnc_adminArsenal;", ""],
         ["STR_Admin_VItems",     4, "[""toggle""] call life_fnc_adminVItems;", "life_admin_vitemsMode"],
-        ["STR_Admin_Environment",4, "createDialog ""Life_Admin_Environment"";", ""],
+        ["STR_Admin_Environment",4, "[""toggle""] call life_fnc_adminEnvironment;", "life_admin_envMode"],
         ["STR_Admin_Markers",    4, "[] spawn life_fnc_adminMarkers; closeDialog 0;", "life_markers"],
         ["STR_Admin_Debug",      5, "[] call life_fnc_adminDebugCon;", ""]
     ]]

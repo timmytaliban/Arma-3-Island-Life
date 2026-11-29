@@ -1,0 +1,47 @@
+/*
+    File: fn_policeSetPanel.sqf
+
+    Description:
+    Switches what the Police Menu's centre / right side shows, resizes the
+    info header to match, and refreshes the command list so the open
+    panel's command shows green.
+
+    PARAMETERS:
+        0: STRING - "info"     Wide information panel (Overview, Roster, placeholders)
+                    "database" Database (fn_policeDatabase.sqf)
+                    "revoke"   Revoke License (fn_policeRevoke.sqf)
+*/
+disableSerialization;
+params [["_panel","info",[""]]];
+
+private _display = findDisplay 9950;
+if (isNull _display) exitWith {};
+
+//[panel, header text ("" = leave it), header width, controls]
+private _panels = [
+    ["info",     "",                        0.418, [9953]],
+    ["database", "STR_Police_Cmd_Database", 0.293, [9962,9963,9955,9956,9957,9958,9959,9960,9961,9977]],
+    ["revoke",   "STR_Police_Cmd_Revoke",   0.293, [9970,9971,9972,9973,9974,9976,9977]]
+];
+private _index = _panels findIf {(_x select 0) isEqualTo _panel};
+if (_index < 0) then {_panel = "info"; _index = 0;};
+
+{
+    _x params ["_name","","","_ctrls"];
+    private _show = _name isEqualTo _panel;
+    {(_display displayCtrl _x) ctrlShow _show;} forEach (_ctrls - [9977]);
+} forEach _panels;
+(_display displayCtrl 9977) ctrlShow !(_panel isEqualTo "info"); //Close Menu is shared by the Database / Revoke panels
+
+(_panels select _index) params ["","_headerText","_headerW"];
+private _header = _display displayCtrl 9952;
+private _pos = ctrlPosition _header;
+_pos set [2,_headerW * safezoneW];
+_header ctrlSetPosition _pos;
+_header ctrlCommit 0;
+if !(_headerText isEqualTo "") then {_header ctrlSetText localize _headerText;};
+
+life_police_dbMode = _panel isEqualTo "database";
+life_police_rvMode = _panel isEqualTo "revoke";
+
+[] call life_fnc_policeCommandList;
