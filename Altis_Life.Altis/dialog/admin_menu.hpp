@@ -404,7 +404,7 @@ class life_admin_menu {
         class EnvTimeHeader_Admin: EnvWeatherHeader_Admin {
             idc = 2950;
             text = "$STR_Admin_Time";
-            y = 0.317 * safezoneH + safezoneY;
+            y = 0.538 * safezoneH + safezoneY;
         };
 
         class EnvTimeSlider_Admin: life_RscXSliderH {
@@ -412,7 +412,7 @@ class life_admin_menu {
             text = "";
             onSliderPosChanged = "[""slider"",_this select 1] call life_fnc_adminEnvironment;";
             x = 0.4 * safezoneW + safezoneX;
-            y = 0.344 * safezoneH + safezoneY;
+            y = 0.565 * safezoneH + safezoneY;
             w = 0.11 * safezoneW;
             h = 0.028 * safezoneH;
         };
@@ -422,7 +422,7 @@ class life_admin_menu {
             text = "00:00";
             style = 2; //centred
             x = 0.512 * safezoneW + safezoneX;
-            y = 0.344 * safezoneH + safezoneY;
+            y = 0.565 * safezoneH + safezoneY;
             w = 0.04 * safezoneW;
             h = 0.028 * safezoneH;
         };
@@ -432,80 +432,80 @@ class life_admin_menu {
             text = "$STR_Admin_Set";
             onButtonClick = "[""time""] call life_fnc_adminEnvironment;";
             x = 0.555 * safezoneW + safezoneX;
-            y = 0.344 * safezoneH + safezoneY;
+            y = 0.565 * safezoneH + safezoneY;
             w = 0.045 * safezoneW;
         };
 
         class EnvFogHeader_Admin: EnvWeatherHeader_Admin {
             idc = 2954;
             text = "$STR_Admin_Fog";
-            y = 0.384 * safezoneH + safezoneY;
+            y = 0.317 * safezoneH + safezoneY;
         };
 
         class EnvFogSlider_Admin: EnvTimeSlider_Admin {
             idc = 2955;
             onSliderPosChanged = "[""fogslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.411 * safezoneH + safezoneY;
+            y = 0.344 * safezoneH + safezoneY;
         };
 
         class EnvFogValue_Admin: EnvTimeValue_Admin {
             idc = 2956;
             text = "0%";
-            y = 0.411 * safezoneH + safezoneY;
+            y = 0.344 * safezoneH + safezoneY;
         };
 
         class EnvFogSet_Admin: EnvTimeSet_Admin {
             idc = 2957;
             onButtonClick = "[""fog""] call life_fnc_adminEnvironment;";
-            y = 0.411 * safezoneH + safezoneY;
+            y = 0.344 * safezoneH + safezoneY;
         };
 
         class EnvLightHeader_Admin: EnvWeatherHeader_Admin {
             idc = 2967;
             text = "$STR_Admin_Lightning";
-            y = 0.451 * safezoneH + safezoneY;
+            y = 0.384 * safezoneH + safezoneY;
         };
 
         class EnvLightSlider_Admin: EnvTimeSlider_Admin {
             idc = 2968;
             onSliderPosChanged = "[""lightslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.478 * safezoneH + safezoneY;
+            y = 0.411 * safezoneH + safezoneY;
         };
 
         class EnvLightValue_Admin: EnvTimeValue_Admin {
             idc = 2969;
             text = "0%";
-            y = 0.478 * safezoneH + safezoneY;
+            y = 0.411 * safezoneH + safezoneY;
         };
 
         class EnvLightSet_Admin: EnvTimeSet_Admin {
             idc = 2970;
             onButtonClick = "[""lightning""] call life_fnc_adminEnvironment;";
-            y = 0.478 * safezoneH + safezoneY;
+            y = 0.411 * safezoneH + safezoneY;
         };
 
         class EnvWindHeader_Admin: EnvWeatherHeader_Admin {
             idc = 2971;
             text = "$STR_Admin_Wind";
-            y = 0.518 * safezoneH + safezoneY;
+            y = 0.451 * safezoneH + safezoneY;
         };
 
         class EnvWindSlider_Admin: EnvTimeSlider_Admin {
             idc = 2972;
             onSliderPosChanged = "[""windslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.545 * safezoneH + safezoneY;
+            y = 0.478 * safezoneH + safezoneY;
         };
 
         class EnvWindValue_Admin: EnvTimeValue_Admin {
             idc = 2973;
             text = "0%";
-            y = 0.545 * safezoneH + safezoneY;
+            y = 0.478 * safezoneH + safezoneY;
         };
 
         class EnvWindSet_Admin: EnvTimeSet_Admin {
             idc = 2974;
             onButtonClick = "[""wind""] call life_fnc_adminEnvironment;";
-            y = 0.545 * safezoneH + safezoneY;
+            y = 0.478 * safezoneH + safezoneY;
         };
 
         class EnvClose_Admin: VItemClose_Admin {

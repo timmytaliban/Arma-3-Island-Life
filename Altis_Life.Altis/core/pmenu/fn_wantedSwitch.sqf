@@ -4,7 +4,8 @@
 
     Description:
     Fills the Wanted menu's player list (2401) with either:
-        "online" - Everyone online (wanted players shown in red)
+        "online" - Everyone online except cops (wanted players shown in red);
+                   the admin Wanted Menu also lists cops
         "wanted" - Only the wanted players (from the server, fn_wantedList.sqf)
     Each row's data is [uid, name]. Keeps the selected player selected.
 
@@ -33,7 +34,8 @@ if (_mode isEqualTo "wanted") then {
     {_rows pushBack [_x select 0, _x select 1, _x select 1, true];} forEach life_wanted_cache;
 } else {
     {
-        if (isPlayer _x) then {
+        //Police: no cops in the list. The admin Wanted Menu (fn_adminWanted.sqf) lists everyone
+        if (isPlayer _x && {life_admin_wantedMode || {!(side _x isEqualTo west)}}) then {
             private _uid = getPlayerUID _x;
             private _name = _x getVariable ["realname",name _x];
             private _side = switch (side _x) do {case west: {"Cop"}; case civilian: {"Civ"}; case independent: {"Medic"}; default {"Unknown"};};

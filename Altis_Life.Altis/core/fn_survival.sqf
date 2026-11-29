@@ -6,7 +6,7 @@
     Description:
     All survival? things merged into one thread.
 */
-private ["_fnc_food","_fnc_water","_foodTime","_waterTime","_bp","_walkDis","_lastPos","_curPos"];
+private ["_fnc_food","_fnc_water","_bp","_walkDis","_lastPos","_curPos"];
 _fnc_food =  {
     if (life_hunger < 2) then {player setDamage 1; hint localize "STR_NOTF_EatMSG_Death";}
     else
@@ -47,8 +47,15 @@ _fnc_water = {
 };
 
 //Setup the time-based variables.
-_foodTime = time;
-_waterTime = time;
+//Thirst / hunger build up a little every second; every 10 points, one drop of 10 happens
+//(_fnc_water / _fnc_food, with the usual warnings and death). The speed comes from
+//Config_Master.hpp (minutes from 100 to 0) times any active item modifiers
+//(life_fnc_survivalModifier / life_fnc_survivalRates).
+private _thirstPerSec = 100 / ((LIFE_SETTINGS(getNumber,"survival_thirst_minutes") max 1) * 60);
+private _hungerPerSec = 100 / ((LIFE_SETTINGS(getNumber,"survival_hunger_minutes") max 1) * 60);
+private _thirstBuild = 0;
+private _hungerBuild = 0;
+private _lastTick = time;
 _walkDis = 0;
 _bp = "";
 _lastPos = visiblePosition player;
@@ -57,8 +64,23 @@ _lastState = vehicle player;
 
 for "_i" from 0 to 1 step 0 do {
     /* Thirst / Hunger adjustment that is time based */
-    if ((time - _waterTime) > 600 && {!life_god}) then {[] call _fnc_water; _waterTime = time;};
-    if ((time - _foodTime) > 850 && {!life_god}) then {[] call _fnc_food; _foodTime = time;};
+    private _dt = time - _lastTick;
+    _lastTick = time;
+
+    if (!alive player) then {
+        life_survival_mods = []; //Item effects end on death
+    } else {
+        //Drop item effects that have run out
+        life_survival_mods = life_survival_mods select {(_x select 3) < 0 || {time < (_x select 3)}};
+
+        if !(life_god) then {
+            ([] call life_fnc_survivalRates) params ["_thirstMult","_hungerMult"];
+            _thirstBuild = _thirstBuild + (_thirstPerSec * _thirstMult * _dt);
+            _hungerBuild = _hungerBuild + (_hungerPerSec * _hungerMult * _dt);
+            if (_thirstBuild >= 10) then {_thirstBuild = _thirstBuild - 10; [] call _fnc_water;};
+            if (_hungerBuild >= 10) then {_hungerBuild = _hungerBuild - 10; [] call _fnc_food;};
+        };
+    };
 
     /* Adjustment of carrying capacity based on backpack changes */
     if (backpack player isEqualTo "") then {

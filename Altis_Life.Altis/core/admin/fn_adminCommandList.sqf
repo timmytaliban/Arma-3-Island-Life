@@ -5,7 +5,10 @@
     Description:
     Fills (or refreshes) the admin menu's command list (idc 2912) with the
     commands available at the player's life_adminlevel, grouped under
-    section headers. Toggles that are switched on (God Mode, Invisible,
+    three section headers (Commands: act on the selected player; Admin Powers:
+    affect yourself; Menus: open a centre
+    panel or their own window). Keep each section in A-Z order of the English
+    names (stringtable.xml). Toggles that are switched on (God Mode, Invisible,
     Markers) are shown in green. Keeps the current selection when refreshing.
 
     To add a command, add a line to a section below:
@@ -22,36 +25,43 @@ if (isNull _cmdList) exitWith {};
 private _level = FETCH_CONST(life_adminlevel);
 
 private _sections = [
-    ["STR_Admin_Header_Player", [
-        ["STR_Admin_HealPlayer", 3, "[] call life_fnc_adminHeal;", ""],
-        ["STR_Admin_Spectate",   3, "[] call life_fnc_adminSpectate;", ""],
+    //Commands: run straight away on the player selected on the right
+    ["STR_Admin_Header_Commands", [
         ["STR_Admin_Freeze",     4, "[] call life_fnc_adminFreeze;", ""],
-        ["STR_Admin_Restrain",   3, "[] call life_fnc_adminRestrain;", ""],
-        ["STR_Admin_Kill",       4, "[] call life_fnc_adminKill;", ""],
-        ["STR_Admin_Licenses",   4, "[""toggle""] call life_fnc_adminLicenses;", "life_admin_licenseMode"],
-        ["STR_Admin_PItems",     4, "[""toggle""] call life_fnc_adminPlayerItems;", "life_admin_pitemsMode"],
-        ["STR_Admin_Wanted",     3, "[] call life_fnc_adminWanted;", ""],
-        ["STR_Admin_Blacklist",  4, "[""toggle""] call life_fnc_adminBlacklist;", "life_admin_blacklistMode"],
-        ["STR_Admin_SetCopLevel", 4, "[""toggle"",""cop""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""cop"""],
-        ["STR_Admin_SetMedLevel", 4, "[""toggle"",""med""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""med"""],
         ["STR_Admin_GetID",      1, "[] call life_fnc_adminGetID;", ""],
-        ["STR_Admin_Compensate", 2, "[""toggle""] call life_fnc_adminCompensate;", "life_admin_compMode"]
+        ["STR_Admin_HealPlayer", 3, "[] call life_fnc_adminHeal;", ""],
+        ["STR_Admin_Kill",       4, "[] call life_fnc_adminKill;", ""],
+        ["STR_Admin_Restrain",   3, "[] call life_fnc_adminRestrain;", ""],
+        ["STR_Admin_Spectate",   3, "[] call life_fnc_adminSpectate;", ""],
+        ["STR_Admin_TpHere",     4, "[] call life_fnc_adminTpHere;", ""],
+        ["STR_Admin_TpToPlayer", 3, "[] call life_fnc_adminTpToPlayer;", ""]
     ]],
+    //Admin Powers: affect yourself
     ["STR_Admin_Header_Powers", [
-        ["STR_Admin_HealSelf",   3, "[] call life_fnc_adminHealSelf;", ""],
+        ["STR_Admin_Fly",        4, "[] call life_fnc_adminFly;", "life_admin_fly"],
         ["STR_Admin_God",        4, "[] call life_fnc_adminGodMode;", "life_god"],
+        ["STR_Admin_HealSelf",   3, "[] call life_fnc_adminHealSelf;", ""],
         ["STR_Admin_InfAmmo",    4, "[""ammo""] call life_fnc_adminSelfToggle;", "life_admin_infAmmo"],
+        ["STR_Admin_Invisible",  4, "[] call life_fnc_adminInvisible;", "isObjectHidden player"],
+        ["STR_Admin_Markers",    4, "[] spawn life_fnc_adminMarkers; closeDialog 0;", "life_markers"],
         ["STR_Admin_NoRecoil",   4, "[""recoil""] call life_fnc_adminSelfToggle;", "life_admin_noRecoil"],
         ["STR_Admin_NoStamina",  4, "[""stamina""] call life_fnc_adminSelfToggle;", "life_admin_noStamina"],
-        ["STR_Admin_Invisible",  4, "[] call life_fnc_adminInvisible;", "isObjectHidden player"],
-        ["STR_Admin_Teleport",   3, "[] call life_fnc_adminTeleport;", ""],
-        ["STR_Admin_TpToPlayer", 3, "[] call life_fnc_adminTpToPlayer;", ""],
-        ["STR_Admin_TpHere",     4, "[] call life_fnc_adminTpHere;", ""],
+        ["STR_Admin_Teleport",   3, "[] call life_fnc_adminTeleport;", ""]
+    ]],
+    //Menus: open a centre panel, or a window of their own
+    ["STR_Admin_Header_Menus", [
         ["STR_Admin_Arsenal",    5, "[] call life_fnc_adminArsenal;", ""],
+        ["STR_Admin_Blacklist",  4, "[""toggle""] call life_fnc_adminBlacklist;", "life_admin_blacklistMode"],
+        ["STR_Admin_Compensate", 2, "[""toggle""] call life_fnc_adminCompensate;", "life_admin_compMode"],
+        ["STR_Admin_Debug",      5, "[] call life_fnc_adminDebugCon;", ""],
+        ["STR_Admin_DebugCam",   4, "[] call life_fnc_adminDebugCam;", ""],
+        ["STR_Admin_Licenses",   4, "[""toggle""] call life_fnc_adminLicenses;", "life_admin_licenseMode"],
+        ["STR_Admin_PItems",     4, "[""toggle""] call life_fnc_adminPlayerItems;", "life_admin_pitemsMode"],
+        ["STR_Admin_SetCopLevel", 4, "[""toggle"",""cop""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""cop"""],
+        ["STR_Admin_SetMedLevel", 4, "[""toggle"",""med""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""med"""],
         ["STR_Admin_VItems",     4, "[""toggle""] call life_fnc_adminVItems;", "life_admin_vitemsMode"],
-        ["STR_Admin_Environment",4, "[""toggle""] call life_fnc_adminEnvironment;", "life_admin_envMode"],
-        ["STR_Admin_Markers",    4, "[] spawn life_fnc_adminMarkers; closeDialog 0;", "life_markers"],
-        ["STR_Admin_Debug",      5, "[] call life_fnc_adminDebugCon;", ""]
+        ["STR_Admin_Wanted",     3, "[] call life_fnc_adminWanted;", ""],
+        ["STR_Admin_Environment",4, "[""toggle""] call life_fnc_adminEnvironment;", "life_admin_envMode"]
     ]]
 ];
 

@@ -7,8 +7,8 @@
     TON_fnc_policeDatabase:
         Name, Wanted (yes/no), Home Owner (home license),
         Licenses (only legal ones, illegal = false in Config_Licenses.hpp),
-        Bounty (under Wanted, N/A if not wanted), Warrants (the crimes they're wanted for),
-        Vehicles (names of their civilian vehicles)
+        Bounty (under Wanted, N/A if not wanted), Vehicles (names of their civilian vehicles),
+        Warrants (the crimes they're wanted for)
     and fills the Notes list (fn_policeDbNotes.sqf).
     The record panel scrolls if it's too long to fit.
 
@@ -118,8 +118,8 @@ _info ctrlSetStructuredText composeText [
         ([localize "STR_Police_DbBountyLabel",_bountyText] call _fnc_line) +
         ([localize "STR_Police_DbHomeLabel",[_homeOwner,false] call _fnc_yesNo] call _fnc_line) +
         format ["<t color='#B5B5B5'>%1</t><br/>",localize "STR_Police_DbLicensesLabel"] + ([_legal] call _list) +
-        format ["<t color='#B5B5B5'>%1</t><br/>",localize "STR_Police_DbWarrantsLabel"] + ([_warrants] call _list) +
         format ["<t color='#B5B5B5'>%1</t><br/>",localize "STR_Police_DbVehiclesLabel"] + ([_vehLines] call _list) +
+        format ["<t color='#B5B5B5'>%1</t><br/>",localize "STR_Police_DbWarrantsLabel"] + ([_warrants] call _list) +
         "</t>"
     )
 ];

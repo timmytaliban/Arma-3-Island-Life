@@ -47,6 +47,8 @@ class Life_Settings {
     /* Basic System Configurations */
     donor_level = false; //Enable the donor level set in database (var = life_donorlevel; levels = 0,1,2,3,4,5). ATTENTION! Before enabling, read: https://www.bistudio.com/community/game-content-usage-rules & https://www.bistudio.com/monetization
     enable_fatigue = true; //Set to false to disable the ARMA 3 fatigue system.
+    survival_thirst_minutes = 30; //Minutes for thirst to go from 100 to 0 at the normal rate (not counting walking). See core\fn_survival.sqf
+    survival_hunger_minutes = 45; //Minutes for hunger to go from 100 to 0 at the normal rate (not counting walking). Items can speed up / slow down both rates with life_fnc_survivalModifier
     total_maxWeight = 20; //Static variable for the maximum weight allowed without having a backpack
     respawn_timer = 5; //How many seconds a player should wait, before being able to respawn. Minimum 5 seconds.
 

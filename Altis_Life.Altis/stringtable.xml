@@ -574,6 +574,27 @@
         <Key ID="STR_Admin_Header_Powers">
             <Original>Admin Powers</Original>
         </Key>
+        <Key ID="STR_Admin_Header_Commands">
+            <Original>Commands</Original>
+        </Key>
+        <Key ID="STR_Admin_Header_Menus">
+            <Original>Menus</Original>
+        </Key>
+        <Key ID="STR_Admin_Fly">
+            <Original>Fly Mode</Original>
+        </Key>
+        <Key ID="STR_Admin_DebugCam">
+            <Original>Debug Camera</Original>
+        </Key>
+        <Key ID="STR_ANOTF_FlyOn">
+            <Original>Fly Mode On (God Mode on). W/A/S/D: move, Space/C: up/down, Shift: faster</Original>
+        </Key>
+        <Key ID="STR_ANOTF_FlyOff">
+            <Original>Fly Mode Off</Original>
+        </Key>
+        <Key ID="STR_ANOTF_FlyNotNow">
+            <Original>Get out of the vehicle first.</Original>
+        </Key>
         <Key ID="STR_Admin_HealPlayer">
             <Original>Heal Player</Original>
         </Key>
@@ -626,7 +647,7 @@
             <Original>Teleport cancelled.</Original>
         </Key>
         <Key ID="STR_Admin_Environment">
-            <Original>Weather / Time</Original>
+            <Original>Weather / Time Menu</Original>
         </Key>
         <Key ID="STR_Admin_Weather">
             <Original>Weather</Original>
@@ -740,7 +761,7 @@
             <Original>Waiting for the server...</Original>
         </Key>
         <Key ID="STR_Admin_VItems">
-            <Original>Virtual Items</Original>
+            <Original>Virtual Item Menu</Original>
         </Key>
         <Key ID="STR_Admin_VItemsSpawn">
             <Original>Spawn</Original>
@@ -923,7 +944,7 @@
             <Original>Admin %1 has pardoned %2 of %3.</Original>
         </Key>
         <Key ID="STR_Admin_Blacklist">
-            <Original>Blacklist from BLUFOR</Original>
+            <Original>BLUFOR Blacklist Menu</Original>
         </Key>
         <Key ID="STR_Admin_BlacklistSet">
             <Original>Blacklist</Original>
@@ -965,10 +986,10 @@
             <Original>Wanted:</Original>
         </Key>
         <Key ID="STR_Admin_SetCopLevel">
-            <Original>Set BLUFOR Lvl</Original>
+            <Original>Set BLUFOR Level</Original>
         </Key>
         <Key ID="STR_Admin_SetMedLevel">
-            <Original>Set INDEP Lvl</Original>
+            <Original>Set INDEP Level</Original>
         </Key>
         <Key ID="STR_Admin_LevelHeader">
             <Original>Level</Original>
@@ -1148,7 +1169,7 @@
             <Original>Close this and go back to the Overview</Original>
         </Key>
         <Key ID="STR_Admin_PItems">
-            <Original>Player Virtual Items</Original>
+            <Original>Player Virtual Items Menu</Original>
         </Key>
         <Key ID="STR_Admin_PItemsRemove">
             <Original>Remove</Original>
@@ -1271,7 +1292,7 @@
 			<Chinesesimp>清除BUG</Chinesesimp>
         </Key>
         <Key ID="STR_Admin_Compensate">
-            <Original>Comp</Original>
+            <Original>Comp Menu</Original>
             <Czech>Comp</Czech>
             <Spanish>Comp</Spanish>
             <Italian>Comp</Italian>

@@ -120,6 +120,8 @@ class Life_Client_Core {
         class adminPlayerItems {};
         class adminPlayerItemsList {};
         class adminPlayerItemsClient {};
+        class adminFly {};
+        class adminDebugCam {};
         class teleport {};
     };
 
@@ -261,6 +263,8 @@ class Life_Client_Core {
         class revealObjects {};
         class saveGear {};
         class simDisable {};
+        class survivalModifier {};
+        class survivalRates {};
         class startLoadout {};
         class stripDownPlayer {};
         class whereAmI {};
