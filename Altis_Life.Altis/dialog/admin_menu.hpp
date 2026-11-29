@@ -77,14 +77,80 @@ class life_admin_menu {
             h = 0.58 * safezoneH;
         };
 
-        //Centre: selected player's info (same as before)
+        //Centre: selected player's info.
+        //Top rows: Name / Steam Name / Steam ID in read-only boxes (select + Ctrl+C to copy), then Wanted.
+        //Filled by fn_adminInfo.sqf and fn_adminWantedResult.sqf
+        class InfoRowsBg_Admin: Life_RscText {
+            idc = 2934;
+            text = "";
+            colorBackground[] = {0,0,0,0.7};
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.135 * safezoneH;
+        };
+
+        class InfoNameLabel_Admin: Life_RscText {
+            idc = 2930;
+            text = "$STR_Admin_InfoName";
+            colorText[] = {0.71,0.71,0.71,1};
+            sizeEx = 0.03;
+            x = 0.402 * safezoneW + safezoneX;
+            y = 0.218 * safezoneH + safezoneY;
+            w = 0.05 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class InfoName_Admin: Life_RscEdit {
+            idc = 2927;
+            text = "";
+            canModify = 0;
+            sizeEx = 0.03;
+            colorBackground[] = {0,0,0,0.5};
+            x = 0.453 * safezoneW + safezoneX;
+            y = 0.218 * safezoneH + safezoneY;
+            w = 0.145 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class InfoSteamLabel_Admin: InfoNameLabel_Admin {
+            idc = 2931;
+            text = "$STR_Admin_InfoSteam";
+            y = 0.251 * safezoneH + safezoneY;
+        };
+
+        class InfoSteam_Admin: InfoName_Admin {
+            idc = 2928;
+            y = 0.251 * safezoneH + safezoneY;
+        };
+
+        class InfoUIDLabel_Admin: InfoNameLabel_Admin {
+            idc = 2932;
+            text = "$STR_Admin_InfoUID";
+            y = 0.284 * safezoneH + safezoneY;
+        };
+
+        class InfoUID_Admin: InfoName_Admin {
+            idc = 2929;
+            y = 0.284 * safezoneH + safezoneY;
+        };
+
+        class InfoWanted_Admin: Life_RscStructuredText {
+            idc = 2933;
+            text = "";
+            x = 0.402 * safezoneW + safezoneX;
+            y = 0.318 * safezoneH + safezoneY;
+            w = 0.196 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
         class PlayerBInfo: Life_RscStructuredText {
             idc = 2903;
             text = "";
             x = 0.4 * safezoneW + safezoneX;
-            y = 0.215 * safezoneH + safezoneY;
+            y = 0.35 * safezoneH + safezoneY;
             w = 0.2 * safezoneW;
-            h = 0.58 * safezoneH;
+            h = 0.445 * safezoneH;
             colorBackground[] = {0,0,0,0.7};
         };
 
@@ -168,13 +234,74 @@ class life_admin_menu {
             tooltip = "$STR_Admin_LicenseClose_Tip";
         };
 
+        //Centre (Blacklist mode): selected player's BLUFOR blacklist status, Blacklist / Remove.
+        //Hidden until the Blacklist from BLUFOR command is run (fn_adminBlacklist.sqf)
+        class BlacklistInfo_Admin: Life_RscStructuredText {
+            idc = 2923;
+            text = "";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.5 * safezoneH;
+            colorBackground[] = {0,0,0,0.7};
+        };
+
+        class BlacklistSet_Admin: LicenseGive_Admin {
+            idc = 2924;
+            text = "$STR_Admin_BlacklistSet";
+            tooltip = "$STR_Admin_BlacklistSet_Tip";
+            onButtonClick = "[""set""] call life_fnc_adminBlacklist;";
+        };
+
+        class BlacklistRemove_Admin: LicenseRemove_Admin {
+            idc = 2925;
+            text = "$STR_Admin_BlacklistRemove";
+            tooltip = "$STR_Admin_BlacklistRemove_Tip";
+            onButtonClick = "[""remove""] call life_fnc_adminBlacklist;";
+        };
+
+        class BlacklistClose_Admin: VItemClose_Admin {
+            idc = 2926;
+            text = "$STR_Admin_BlacklistClose";
+            tooltip = "$STR_Admin_LicenseClose_Tip";
+        };
+
+        //Centre (Level mode): selected player's cop or medic level, a dropdown of levels, Set Level.
+        //Hidden until Set BLUFOR Lvl / Set INDEP Lvl is run (fn_adminSetLevel.sqf)
+        class LevelInfo_Admin: BlacklistInfo_Admin {
+            idc = 2935;
+            h = 0.457 * safezoneH;
+        };
+
+        class LevelCombo_Admin: Life_RscCombo {
+            idc = 2936;
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.682 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class LevelSet_Admin: VItemClose_Admin {
+            idc = 2937;
+            text = "$STR_Admin_LevelSet";
+            tooltip = "$STR_Admin_LevelSet_Tip";
+            onButtonClick = "[""set"",life_admin_levelMode] call life_fnc_adminSetLevel;";
+            y = 0.72 * safezoneH + safezoneY;
+        };
+
+        class LevelClose_Admin: VItemClose_Admin {
+            idc = 2938;
+            text = "$STR_Admin_LevelClose";
+            tooltip = "$STR_Admin_LicenseClose_Tip";
+        };
+
         //Right: scrollable list of online players
         class PlayerList_Admin: Life_RscListBox {
             idc = 2902;
             text = "";
             sizeEx = 0.035;
-            //Also refreshes the license list when License mode is open
-            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;};";
+            //Also refreshes the License / Blacklist panel when one is open
+            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;}; if (life_admin_blacklistMode) then {[""refresh""] call life_fnc_adminBlacklist;}; if !(life_admin_levelMode isEqualTo """") then {[""refresh"",life_admin_levelMode] call life_fnc_adminSetLevel;};";
             x = 0.605 * safezoneW + safezoneX;
             y = 0.215 * safezoneH + safezoneY;
             w = 0.12 * safezoneW;

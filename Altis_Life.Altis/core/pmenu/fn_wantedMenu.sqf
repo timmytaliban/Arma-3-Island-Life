@@ -4,49 +4,55 @@
     Author: Bryan "Tonic" Boardwine
 
     Description:
-    Opens the Wanted menu and connects to the APD.
+    Opens the Wanted menu (wanted_list.hpp) and connects to the APD.
+    Only for cops, or admins who opened it from the admin menu (fn_adminWanted.sqf).
+
+    PARAMETERS:
+        0: STRING - "open"    Open the menu (default)
+                    "refresh" Re-fetch the wanted list and the selected player's
+                              charges (used after adding / pardoning)
 */
 disableSerialization;
+params [["_mode","open",[""]]];
 
-if !(playerSide isEqualTo west) exitWith {}; // Only for cops open this menu
+if (!(playerSide isEqualTo west || {life_admin_wantedMode && {FETCH_CONST(life_adminlevel) >= 3}})) exitWith {};
+
+//Asks the server (or headless client) for the online wanted players -> fn_wantedList.sqf
+private _fnc_fetch = {
+    if (life_HC_isActive) then {
+        [player] remoteExec ["HC_fnc_wantedFetch",HC_Life];
+    } else {
+        [player] remoteExec ["life_fnc_wantedFetch",RSERV];
+    };
+};
+
+if (_mode isEqualTo "refresh") exitWith {
+    if (isNull (findDisplay 2400)) exitWith {};
+    call _fnc_fetch;
+    if !(life_wanted_selected isEqualTo []) then {[] spawn life_fnc_wantedGrab;};
+};
 
 createDialog "life_wanted_menu";
 
-private _display = findDisplay 2400;
-private _list = _display displayCtrl 2401;
-private _players = _display displayCtrl 2406;
-private _units = [];
+life_wanted_mode = "wanted";
+life_wanted_cache = [];
+life_wanted_selected = [];
 
-lbClear _list;
-lbClear _players;
-
+//Right: every crime
+private _crimeList = CONTROL(2400,2407);
+lbClear _crimeList;
 {
-    private _side = switch (side _x) do {case west: {"Cop"}; case civilian : {"Civ"}; default {"Unknown"};};
-    _players lbAdd format ["%1 - %2", name _x,_side];
-    _players lbSetdata [(lbSize _players)-1,str(_x)];
-} forEach playableUnits;
+    _x params ["_name","_price","_code"];
+    if (isLocalized _name) then {_name = localize _name;};
+    private _index = _crimeList lbAdd format ["%1 - $%2 (%3)",_name,_price,_code];
+    _crimeList lbSetData [_index,_code];
+} forEach LIFE_SETTINGS(getArray,"crimes");
 
-private _list2 = CONTROL(2400,2407);
-lbClear _list2; //Purge the list
+//Pardon buttons: cops rank 3+, or admins
+private _canPardon = (FETCH_CONST(life_adminlevel) > 0) || {playerSide isEqualTo west && {FETCH_CONST(life_coplevel) >= 3}};
+ctrlShow [2405,_canPardon];
+ctrlShow [2410,_canPardon];
 
-private _crimes = LIFE_SETTINGS(getArray,"crimes");
-{
-  if (isLocalized (_x select 0)) then {
-    _list2 lbAdd format ["%1 - $%2 (%3)",localize (_x select 0),(_x select 1),(_x select 2)];
-  } else {
-    _list2 lbAdd format ["%1 - $%2 (%3)",(_x select 0),(_x select 1),(_x select 2)];
-  };
-    _list2 lbSetData [(lbSize _list2)-1,(_x select 2)];
-} forEach _crimes;
-
-ctrlSetText[2404,"Establishing connection..."];
-
-if (FETCH_CONST(life_coplevel) < 3 && {FETCH_CONST(life_adminlevel) isEqualTo 0}) then {
-    ctrlShow[2405,false];
-};
-
-if (life_HC_isActive) then {
-    [player] remoteExec ["HC_fnc_wantedFetch",HC_Life];
-} else {
-    [player] remoteExec ["life_fnc_wantedFetch",RSERV];
-};
+ctrlSetText [2404,"Establishing connection..."];
+["wanted"] call life_fnc_wantedSwitch;
+call _fnc_fetch;

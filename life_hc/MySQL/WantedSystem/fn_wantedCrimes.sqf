@@ -18,6 +18,9 @@ _criminal = [_this,1,[],[]] call BIS_fnc_param;
 _query = format ["SELECT wantedCrimes, wantedBounty FROM wanted WHERE active='1' AND wantedID='%1'",_criminal select 0];
 _queryResult = [_query,2] call HC_fnc_asyncCall;
 
+//Not wanted (no active record): send back no charges instead of erroring
+if (count _queryResult isEqualTo 0) exitWith {[[[],0]] remoteExec ["life_fnc_wantedInfo",_ret];};
+
 _crimesArr = [];
 
 _type = [_queryResult select 0] call HC_fnc_mresToArray;

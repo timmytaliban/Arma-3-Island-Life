@@ -37,6 +37,7 @@ class CfgFunctions {
             class wantedPerson {};
             class wantedBounty {};
             class wantedRemove {};
+            class wantedRemoveCrime {};
             class wantedAdd {};
             class wantedCrimes {};
             class wantedProfUpdate {};
@@ -68,6 +69,9 @@ class CfgFunctions {
             class adminGiveItem {};
             class adminHeal {};
             class adminLicense {};
+            class adminBlacklist {};
+            class adminPlayerWanted {};
+            class adminSetLevel {};
             class vehicleCreate {};
             class spawnVehicle {};
             class getVehicles {};

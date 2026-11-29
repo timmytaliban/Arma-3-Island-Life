@@ -80,7 +80,7 @@ class Licenses {
         side = "civ";
     };
 
-    //Processing Licenses
+//Processing Licenses
     class oil {
         variable = "oil";
         displayName = "STR_License_Oil";

@@ -29,6 +29,10 @@ private _sections = [
         ["STR_Admin_Restrain",   3, "[] call life_fnc_adminRestrain;", ""],
         ["STR_Admin_Kill",       4, "[] call life_fnc_adminKill;", ""],
         ["STR_Admin_Licenses",   4, "[""toggle""] call life_fnc_adminLicenses;", "life_admin_licenseMode"],
+        ["STR_Admin_Wanted",     3, "[] call life_fnc_adminWanted;", ""],
+        ["STR_Admin_Blacklist",  4, "[""toggle""] call life_fnc_adminBlacklist;", "life_admin_blacklistMode"],
+        ["STR_Admin_SetCopLevel", 4, "[""toggle"",""cop""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""cop"""],
+        ["STR_Admin_SetMedLevel", 4, "[""toggle"",""med""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""med"""],
         ["STR_Admin_GetID",      1, "[] call life_fnc_adminGetID;", ""],
         ["STR_Admin_Compensate", 2, "createDialog ""Life_Admin_Compensate"";", ""]
     ]],

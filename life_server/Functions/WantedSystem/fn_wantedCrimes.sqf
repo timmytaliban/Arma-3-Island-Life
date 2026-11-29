@@ -20,6 +20,9 @@ private _queryResult = [_query,2] call DB_fnc_asyncCall;
 
 _ret = owner _ret;
 
+//Not wanted (no active record): send back no charges instead of erroring
+if (count _queryResult isEqualTo 0) exitWith {[[[],0]] remoteExec ["life_fnc_wantedInfo",_ret];};
+
 private _type = [_queryResult select 0] call DB_fnc_mresToArray;
 if (_type isEqualType "") then {_type = call compile format ["%1", _type];};
 

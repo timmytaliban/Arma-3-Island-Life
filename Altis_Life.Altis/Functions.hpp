@@ -111,6 +111,13 @@ class Life_Client_Core {
         class adminLicenseClient {};
         class adminLicenseList {};
         class adminSelfToggle {};
+        class adminWanted {};
+        class adminBlacklist {};
+        class adminBlacklistInfo {};
+        class adminBlacklistReceive {};
+        class adminWantedResult {};
+        class adminSetLevel {};
+        class adminLevelInfo {};
         class teleport {};
     };
 
@@ -344,6 +351,7 @@ class Life_Client_Core {
         class wantedAddP {};
         class wantedInfo {};
         class wantedList {};
+        class wantedSwitch {};
         class wantedMenu {};
     };
 

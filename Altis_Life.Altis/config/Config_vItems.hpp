@@ -159,7 +159,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_pickaxe.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
+        itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Used to mine resources.";
     };
@@ -175,7 +175,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
+        itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Use to repair a vehicle in a pinch.";
     };
@@ -207,7 +207,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_fuel.paa";
         dropModel = "Land_CanisterFuel_F";
-        itemType = "Tool";
+        itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Used to refuel vehicles a small amount.";
     };
@@ -223,7 +223,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_spikeStrip.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
+        itemType = "Police Gear";
         itemTypeColour = "white";
         itemDescription = "Use to disable vehicles by puncturing their tires.";
     };
@@ -271,7 +271,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_blastingCharge.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
+        itemType = "Illegal Tools";
         itemTypeColour = "red";
         itemDescription = "An explosive charge to break into the Federsal Reserve Vault";
     };
@@ -287,7 +287,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_boltCutter.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Tool";
+        itemType = "Illegal Tools";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -303,7 +303,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_defuseKit.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Police Gear";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -319,7 +319,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_storageSmall.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Home Item";
+        itemType = "Home Items";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -335,7 +335,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_storageBig.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Home Item";
+        itemType = "Home Items";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -351,7 +351,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa";
         dropModel = "Land_MobilePhone_smart_F";
-        itemType = "Tool";
+        itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Allows you to text other players.";
     };
@@ -400,7 +400,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_copperOre.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -416,7 +416,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_copper.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -432,7 +432,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_ironOre.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -448,7 +448,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_iron.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -464,7 +464,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_saltUnprocessed.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -480,7 +480,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_saltProcessed.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -496,7 +496,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_sand.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -512,7 +512,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_glass.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -528,7 +528,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_diamondUncut.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -544,7 +544,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_diamondCut.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -560,7 +560,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_rock.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -576,7 +576,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cement.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -594,8 +594,8 @@ class VirtualItems {
         icon = "icons\ico_heroinUnprocessed.paa";
         processedItem = "heroin_processed";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -610,8 +610,8 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_heroinProcessed.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -627,8 +627,8 @@ class VirtualItems {
         icon = "icons\ico_cannabis.paa";
         processedItem = "marijuana";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -643,8 +643,8 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_marijuana.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -660,8 +660,8 @@ class VirtualItems {
         icon = "icons\ico_cocaineUnprocessed.paa";
         processedItem = "cocaine_processed";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -676,8 +676,8 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cocaineProcessed.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
-        itemTypeColour = "white";
+        itemType = "Drugs";
+        itemTypeColour = "red";
         itemDescription = "Item Description";
     };
 
@@ -693,7 +693,7 @@ class VirtualItems {
         drinkable = 50;
         icon = "icons\ico_redgull.paa";
         dropModel = "Land_Can_V3_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -742,7 +742,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_apple.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -758,7 +758,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_peach.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -774,7 +774,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_tBacon.paa";
         dropModel = "Land_TacticalBacon_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -790,7 +790,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_donuts.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -806,7 +806,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_rabbitRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -822,7 +822,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_rabbit.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -838,7 +838,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_salemaRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -854,7 +854,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -870,7 +870,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_ornateRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -886,7 +886,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -902,7 +902,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_mackerelRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -918,7 +918,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -934,7 +934,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_tunaRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -950,7 +950,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -966,7 +966,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_mulletRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -982,7 +982,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -998,7 +998,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_catsharkRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1014,7 +1014,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_cookedFish.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1030,7 +1030,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_turtleRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1046,7 +1046,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_turtleSoup.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1062,7 +1062,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_wholeChickenRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1078,7 +1078,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_wholeChicken.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1094,7 +1094,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_chickenDrumstickRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1110,7 +1110,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_chickenDrumstick.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1126,7 +1126,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_lambChopRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1142,7 +1142,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_lambChop.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1158,7 +1158,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_muttonLegRaw.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Resource";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };
@@ -1174,7 +1174,7 @@ class VirtualItems {
         drinkable = -1;
         icon = "icons\ico_muttonLeg.paa";
         dropModel = "Land_Suitcase_F";
-        itemType = "Item";
+        itemType = "Food";
         itemTypeColour = "white";
         itemDescription = "Item Description";
     };

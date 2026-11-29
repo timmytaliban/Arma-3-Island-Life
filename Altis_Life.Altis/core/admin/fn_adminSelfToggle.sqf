@@ -9,7 +9,7 @@
 
     PARAMETERS:
         0: STRING - "ammo"    Infinite Ammo: your magazine refills every time you fire
-                    "recoil"  No Recoil
+                    "recoil"  No Recoil: no recoil and no weapon sway
                     "stamina" No Stamina: no fatigue or stamina drain
 */
 #define MIN_ADMIN_LEVEL 4
@@ -36,6 +36,7 @@ switch (_mode) do {
     case "recoil": {
         life_admin_noRecoil = !life_admin_noRecoil;
         player setUnitRecoilCoefficient ([1,0] select life_admin_noRecoil);
+        player setCustomAimCoef ([1,0] select life_admin_noRecoil); //0 = no weapon sway
         titleText [localize (["STR_ANOTF_NoRecoilOff","STR_ANOTF_NoRecoilOn"] select life_admin_noRecoil),"PLAIN"]; titleFadeOut 2;
     };
 

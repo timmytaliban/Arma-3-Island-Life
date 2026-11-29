@@ -868,6 +868,144 @@
         <Key ID="STR_ANOTF_NoStaminaOff">
             <Original>No Stamina Off</Original>
         </Key>
+        <Key ID="STR_Admin_Wanted">
+            <Original>Wanted Menu</Original>
+        </Key>
+        <Key ID="STR_ANOTF_AdminSetWanted">
+            <Original>Admin %1 has set %2 wanted!</Original>
+        </Key>
+        <Key ID="STR_ANOTF_AdminSetUnwanted">
+            <Original>Admin %1 has set %2 unwanted!</Original>
+        </Key>
+        <Key ID="STR_Wanted_Charges">
+            <Original>Charges</Original>
+        </Key>
+        <Key ID="STR_Wanted_OnlinePlayers">
+            <Original>Online Players</Original>
+        </Key>
+        <Key ID="STR_Wanted_WantedPlayers">
+            <Original>Wanted Players</Original>
+        </Key>
+        <Key ID="STR_Wanted_PardonCharge">
+            <Original>Pardon Charge</Original>
+        </Key>
+        <Key ID="STR_Wanted_PardonCharge_Tip">
+            <Original>Remove one of the selected charge (and its bounty)</Original>
+        </Key>
+        <Key ID="STR_Wanted_PardonAll">
+            <Original>Pardon All</Original>
+        </Key>
+        <Key ID="STR_Wanted_PardonAll_Tip">
+            <Original>Remove every charge from this player</Original>
+        </Key>
+        <Key ID="STR_Wanted_AddCharge">
+            <Original>Add Charge</Original>
+        </Key>
+        <Key ID="STR_Wanted_AddCharge_Tip">
+            <Original>Add the selected crime to the selected player</Original>
+        </Key>
+        <Key ID="STR_Wanted_NoCharges">
+            <Original>No charges</Original>
+        </Key>
+        <Key ID="STR_Wanted_NoPlayers">
+            <Original>No players online</Original>
+        </Key>
+        <Key ID="STR_Wanted_NoCriminals">
+            <Original>No wanted players online</Original>
+        </Key>
+        <Key ID="STR_Wanted_Loading">
+            <Original>Loading...</Original>
+        </Key>
+        <Key ID="STR_Wanted_SelectCharge">
+            <Original>Select a charge first.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_AdminPardonedCharge">
+            <Original>Admin %1 has pardoned %2 of %3.</Original>
+        </Key>
+        <Key ID="STR_Admin_Blacklist">
+            <Original>Blacklist from BLUFOR</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistSet">
+            <Original>Blacklist</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistRemove">
+            <Original>Remove</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistClose">
+            <Original>Close Blacklist Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistSet_Tip">
+            <Original>Blacklist the selected player from playing as a cop</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistRemove_Tip">
+            <Original>Remove the selected player's cop blacklist</Original>
+        </Key>
+        <Key ID="STR_Admin_BlacklistStatus">
+            <Original>Blacklisted:</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminBlacklisted">
+            <Original>Admin %1 has blacklisted you from BLUFOR.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminBlacklistRemoved">
+            <Original>Admin %1 has removed your BLUFOR blacklist.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminBlacklistedCop">
+            <Original>You have been blacklisted from BLUFOR by an admin. You will be removed from the cop slot in 5 seconds.</Original>
+        </Key>
+        <Key ID="STR_Admin_InfoName">
+            <Original>Name:</Original>
+        </Key>
+        <Key ID="STR_Admin_InfoSteam">
+            <Original>Steam:</Original>
+        </Key>
+        <Key ID="STR_Admin_InfoUID">
+            <Original>Steam ID:</Original>
+        </Key>
+        <Key ID="STR_Admin_InfoWanted">
+            <Original>Wanted:</Original>
+        </Key>
+        <Key ID="STR_Admin_SetCopLevel">
+            <Original>Set BLUFOR Lvl</Original>
+        </Key>
+        <Key ID="STR_Admin_SetMedLevel">
+            <Original>Set INDEP Lvl</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelHeader">
+            <Original>Level</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelHeaderCop">
+            <Original>BLUFOR Level</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelHeaderMed">
+            <Original>INDEP Level</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelLabelCop">
+            <Original>Cop Level:</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelLabelMed">
+            <Original>Medic Level:</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelEntry">
+            <Original>Level %1</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelSet">
+            <Original>Set Level</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelSet_Tip">
+            <Original>Set the selected player to the level chosen above</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelClose">
+            <Original>Close Level Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_LevelNote">
+            <Original>Takes effect the next time they join that side.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminSetLevelCop">
+            <Original>Admin %1 has set your cop level to %2. It takes effect the next time you join as a cop.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminSetLevelMed">
+            <Original>Admin %1 has set your medic level to %2. It takes effect the next time you join as a medic.</Original>
+        </Key>
         <Key ID="STR_Admin_Amount">
             <Original>Put the amount you want to compensate:</Original>
             <Czech>Vložte částku, kterou chcete kompenzovat:</Czech>

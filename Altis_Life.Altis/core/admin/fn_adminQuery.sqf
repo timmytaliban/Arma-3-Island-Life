@@ -15,5 +15,10 @@ _info = call compile format ["%1", _info];
 
 if (isNil "_info") exitWith {_text ctrlSetText localize "STR_ANOTF_QueryFail";};
 if (isNull _info) exitWith {_text ctrlSetText localize "STR_ANOTF_QueryFail";};
+//Clear the copyable rows, then ask for the player's info and wanted status (fn_adminWantedResult.sqf)
+{CONTROL(2900,_x) ctrlSetText "";} forEach [2927,2928,2929];
+CONTROL(2900,2933) ctrlSetStructuredText parseText "";
+life_admin_infoTarget = _info;
 [player] remoteExec ["TON_fnc_player_query",_info];
+[player,_info] remoteExec ["TON_fnc_adminPlayerWanted",RSERV];
 _text ctrlSetText localize "STR_ANOTF_Query";

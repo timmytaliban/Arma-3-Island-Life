@@ -5,22 +5,15 @@
     Author: Bryan "Tonic" Boardwine"
 
     Description:
-    Displays wanted list information sent from the server.
+    Receives the online wanted players from the server ([[uid, name], ...]),
+    stores them, and redraws the Wanted menu's player list (fn_wantedSwitch.sqf).
 */
 disableSerialization;
+params [["_info",[],[[]]]];
 
-private _info = param [0,[],[[]]];
-private _display = findDisplay 2400;
-private _list = _display displayCtrl 2401;
+if (isNull (findDisplay 2400)) exitWith {};
 
-{
-    private _entry = _x;
-    _list lbAdd format ["%1", _entry select 1];
-    _list lbSetData [(lbSize _list)-1,str(_entry)];
-} forEach _info;
+life_wanted_cache = _info apply {[_x select 0, _x select 1]};
+ctrlSetText [2404,"Connection Established"];
 
-ctrlSetText[2404,"Connection Established"];
-
-if (((lbSize _list)-1) isEqualTo -1) then {
-    _list lbAdd "No criminals";
-};
+[life_wanted_mode] call life_fnc_wantedSwitch;
