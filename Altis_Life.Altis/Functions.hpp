@@ -271,6 +271,19 @@ class Life_Client_Core {
         class moveIn {};
     };
 
+    //Timed item effects (config\Config_Buffs.hpp)
+    class Buffs {
+        file = "core\buffs";
+        class buffApply {};
+        class buffCanApply {};
+        class buffHud {};
+        class buffLoop {};
+        class buffRefresh {};
+        class buffRemove {};
+        class buffUseEffect {};
+        class hudMessage {};
+    };
+
     class Gangs {
         file = "core\gangs";
         class createGang {};
@@ -369,6 +382,8 @@ class Life_Client_Core {
         class settingsMenu {};
         class updateViewDistance {};
         class useItem {};
+        class useBuffItem {};
+        class useMedical {};
         class wantedAddP {};
         class wantedInfo {};
         class wantedList {};

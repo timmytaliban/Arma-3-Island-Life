@@ -112,6 +112,11 @@ life_delivery_in_progress = false;
 life_thirst = 100;
 life_hunger = 100;
 life_survival_mods = []; //Item effects on thirst / hunger speed: life_fnc_survivalModifier
+life_buffs = []; //Active buffs [[class, ends at (time)], ...]: life_fnc_buffApply (Config_Buffs.hpp)
+life_buff_stamina = 0; //Totals from the active buffs (life_fnc_buffRefresh)
+life_buff_sway = 1;
+life_buff_thirst = 1;
+life_buff_hunger = 1;
 CASH = 0;
 
 life_istazed = false;

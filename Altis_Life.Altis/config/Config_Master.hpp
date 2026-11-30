@@ -225,6 +225,7 @@ class Life_Settings {
 #include "Config_Licenses.hpp"
 #include "Config_Vehicles.hpp"
 #include "Config_vItems.hpp"
+#include "Config_Buffs.hpp"
 #include "Config_Weapons.hpp"
 #include "Config_Gather.hpp"
 #include "Config_SpawnPoints.hpp"

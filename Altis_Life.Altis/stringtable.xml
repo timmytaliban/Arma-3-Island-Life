@@ -595,6 +595,51 @@
         <Key ID="STR_ANOTF_FlyNotNow">
             <Original>Get out of the vehicle first.</Original>
         </Key>
+        <Key ID="STR_ISTR_Healing">
+            <Original>Healing</Original>
+        </Key>
+        <Key ID="STR_ISTR_MedNotInVehicle">
+            <Original>You can't use that in a vehicle.</Original>
+        </Key>
+        <Key ID="STR_ISTR_BandageUsed">
+            <Original>Bandage applied: +20% health.</Original>
+        </Key>
+        <Key ID="STR_ISTR_PainkillersUsed">
+            <Original>Painkillers taken: arm and leg injuries treated.</Original>
+        </Key>
+        <Key ID="STR_ISTR_MedkitUsed">
+            <Original>Medkit used: fully healed.</Original>
+        </Key>
+        <Key ID="STR_ISTR_HealInterrupted">
+            <Original>Healing interrupted</Original>
+        </Key>
+        <Key ID="STR_ISTR_TakingItem">
+            <Original>Taking %1</Original>
+        </Key>
+        <Key ID="STR_ISTR_InjectingItem">
+            <Original>Injecting %1</Original>
+        </Key>
+        <Key ID="STR_ISTR_UseInterrupted">
+            <Original>Interrupted</Original>
+        </Key>
+        <Key ID="STR_Buff_Vitamins">
+            <Original>Vitamins</Original>
+        </Key>
+        <Key ID="STR_Buff_Steroids">
+            <Original>Steroids</Original>
+        </Key>
+        <Key ID="STR_Buff_Applied">
+            <Original>%1 active for %2 min.</Original>
+        </Key>
+        <Key ID="STR_Buff_WoreOff">
+            <Original>%1 has worn off.</Original>
+        </Key>
+        <Key ID="STR_Buff_Blocked">
+            <Original>You can't take %1 while %2 is active.</Original>
+        </Key>
+        <Key ID="STR_Buff_AlreadyActive">
+            <Original>%1 is already active.</Original>
+        </Key>
         <Key ID="STR_Admin_HealPlayer">
             <Original>Heal Player</Original>
         </Key>
@@ -8363,6 +8408,21 @@
             <Portuguese>Tapete de Espinhos</Portuguese>
             <Polish>Kolczatka drogowa</Polish>
 			<Chinesesimp>钉刺带</Chinesesimp>
+        </Key>
+        <Key ID="STR_Item_Bandage">
+            <Original>Bandage</Original>
+        </Key>
+        <Key ID="STR_Item_Painkillers">
+            <Original>Painkillers</Original>
+        </Key>
+        <Key ID="STR_Item_Medkit">
+            <Original>Medkit</Original>
+        </Key>
+        <Key ID="STR_Item_Vitamins">
+            <Original>Vitamins</Original>
+        </Key>
+        <Key ID="STR_Item_Steroids">
+            <Original>Steroids</Original>
         </Key>
     </Package>
     <Package name="Life_License">

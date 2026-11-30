@@ -10,8 +10,8 @@
     RETURNS:
         ARRAY - [thirst multiplier, hunger multiplier]
 */
-private _thirst = 1;
-private _hunger = 1;
+private _thirst = life_buff_thirst; //Buffs (Config_Buffs.hpp thirst / hunger), see life_fnc_buffRefresh
+private _hunger = life_buff_hunger;
 {
     _thirst = _thirst * (_x select 1);
     _hunger = _hunger * (_x select 2);

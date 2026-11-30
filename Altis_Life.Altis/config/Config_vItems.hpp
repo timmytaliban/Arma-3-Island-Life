@@ -1181,7 +1181,7 @@ class VirtualItems {
 // Medical
     class bandage {
         variable = "bandage";
-        displayName = "Bandage";
+        displayName = "STR_Item_Bandage";
         weight = 1;
         buyPrice = 175;
         sellPrice = 135;
@@ -1192,12 +1192,12 @@ class VirtualItems {
         dropModel = "Land_Bandage_F";
         itemType = "Medical";
         itemTypeColour = "white";
-        itemDescription = "Use to heal yourself up to 80% of your health. Does not heal arms or legs.";
+        itemDescription = "Use to heal yourself 20% of your health. Does not fix broken arms or legs.";
     };
 
     class painkillers {
         variable = "painkillers";
-        displayName = "Painkillers";
+        displayName = "STR_Item_Painkillers";
         weight = 1;
         buyPrice = 175;
         sellPrice = 135;
@@ -1213,7 +1213,7 @@ class VirtualItems {
 
     class medkit {
         variable = "medkit";
-        displayName = "Medkit";
+        displayName = "STR_Item_Medkit";
         weight = 2;
         buyPrice = 350;
         sellPrice = 270;
@@ -1245,7 +1245,8 @@ class VirtualItems {
 
     class vitamins {
         variable = "vitamins";
-        displayName = "Vitamins";
+        buff = "vitamins"; //Config_Buffs.hpp
+        displayName = "STR_Item_Vitamins";
         weight = 1;
         buyPrice = 175;
         sellPrice = 135;
@@ -1261,7 +1262,8 @@ class VirtualItems {
 
     class steroids {
         variable = "steroids";
-        displayName = "Steroids";
+        buff = "steroids"; //Config_Buffs.hpp
+        displayName = "STR_Item_Steroids";
         weight = 1;
         buyPrice = 175;
         sellPrice = 135;

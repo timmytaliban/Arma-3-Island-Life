@@ -36,6 +36,48 @@ class life_progress {
     };
 };
 
+//Green "Healing" bar for medical items (fn_useMedical.sqf), just above the HUD at the bottom middle
+class life_progress_heal {
+    name = "life_progress_heal";
+    idd = 38210;
+    fadein = 0;
+    duration = 99999999999;
+    fadeout = 0;
+    movingEnable = 0;
+    onLoad = "uiNamespace setVariable ['life_progress_heal',_this select 0]";
+    objects[] = {};
+
+    class controlsBackground {
+        class background: Life_RscText {
+            idc = 38213;
+            colorBackground[] = {0,0,0,0.7};
+            x = 0.414815 * safezoneW + safezoneX;
+            y = 0.928 * safezoneH + safezoneY;
+            w = 0.170371 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class ProgressBar: Life_RscProgress {
+            idc = 38211;
+            colorBar[] = {0.2,0.75,0.25,0.85}; //Green
+            x = 0.414815 * safezoneW + safezoneX;
+            y = 0.928 * safezoneH + safezoneY;
+            w = 0.170371 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class ProgressText: Life_RscText {
+            idc = 38212;
+            style = 2; //centred
+            text = "";
+            x = 0.414815 * safezoneW + safezoneX;
+            y = 0.928 * safezoneH + safezoneY;
+            w = 0.170371 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+    };
+};
+
 class life_timer {
     name = "life_timer";
     idd = 38300;

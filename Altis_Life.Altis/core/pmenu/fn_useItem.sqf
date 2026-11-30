@@ -99,8 +99,26 @@ switch (_item) do {
         closeDialog 0;
     };
 
+    //Medical items: progress bar above the HUD, then heal (fn_useMedical.sqf)
+    case "bandage";
+    case "painkillers";
+    case "medkit": {
+        [_item] call life_fnc_useMedical;
+    };
+
+    //Buff items (vitamins, steroids, drugs, ...): own bar / animation / effect from Config_Buffs.hpp (fn_useBuffItem.sqf)
+    case "vitamins";
+    case "steroids": {
+        [_item] call life_fnc_useBuffItem;
+    };
+
     default {
-        hint localize "STR_ISTR_NotUsable";
+        //Any other item with a buff (Config_vItems.hpp buff = "...") works the same way
+        if !(M_CONFIG(getText,"VirtualItems",_item,"buff") isEqualTo "") then {
+            [_item] call life_fnc_useBuffItem;
+        } else {
+            hint localize "STR_ISTR_NotUsable";
+        };
     };
 };
 

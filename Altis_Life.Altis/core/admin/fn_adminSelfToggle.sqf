@@ -36,7 +36,7 @@ switch (_mode) do {
     case "recoil": {
         life_admin_noRecoil = !life_admin_noRecoil;
         player setUnitRecoilCoefficient ([1,0] select life_admin_noRecoil);
-        player setCustomAimCoef ([1,0] select life_admin_noRecoil); //0 = no weapon sway
+        player setCustomAimCoef ([life_buff_sway,0] select life_admin_noRecoil); //0 = no weapon sway (off: back to any buff sway, Config_Buffs.hpp)
         titleText [localize (["STR_ANOTF_NoRecoilOff","STR_ANOTF_NoRecoilOn"] select life_admin_noRecoil),"PLAIN"]; titleFadeOut 2;
     };
 

@@ -21,7 +21,13 @@ class playerHUD {
         Life_RscProgress_HUDWater,
         Life_RscText_HUDFood,
         Life_RscText_HUDHealth,
-        Life_RscText_HUDWater
+        Life_RscText_HUDWater,
+        Life_RscBuffBack_1,
+        Life_RscBuffBack_2,
+        Life_RscBuffBack_3,
+        Life_RscBuffIcon_1,
+        Life_RscBuffIcon_2,
+        Life_RscBuffIcon_3
     };
 
     /* Background */
@@ -84,5 +90,42 @@ class playerHUD {
         idc = 1202;
         text = "$STR_HUD_Water";
         x = 0.534723 * safezoneW + safezoneX;
+    };
+
+    /* Buff icons, right of the HUD (core\buffs\fn_buffHud.sqf). Square: w = h * 3/4. Empty until a buff is active */
+    class Life_RscBuffBack_1: Life_RscText {
+        idc = 2215;
+        colorBackground[] = {0,0,0,0};
+        text = "";
+        x = 0.5885 * safezoneW + safezoneX;
+        y = 0.966667 * safezoneH + safezoneY;
+        w = 0.025 * safezoneH;
+        h = 0.0333333 * safezoneH;
+    };
+    class Life_RscBuffBack_2: Life_RscBuffBack_1 {
+        idc = 2216;
+        x = 0.5885 * safezoneW + safezoneX + 1 * (0.025 * safezoneH + 0.003 * safezoneW);
+    };
+    class Life_RscBuffBack_3: Life_RscBuffBack_1 {
+        idc = 2217;
+        x = 0.5885 * safezoneW + safezoneX + 2 * (0.025 * safezoneH + 0.003 * safezoneW);
+    };
+
+    class Life_RscBuffIcon_1: Life_RscPictureKeepAspect {
+        idc = 2210;
+        text = "";
+        colorText[] = {1,1,1,1};
+        x = 0.5885 * safezoneW + safezoneX + 0.003 * safezoneH;
+        y = 0.966667 * safezoneH + safezoneY + 0.004 * safezoneH;
+        w = 0.019 * safezoneH;
+        h = 0.0253333 * safezoneH;
+    };
+    class Life_RscBuffIcon_2: Life_RscBuffIcon_1 {
+        idc = 2211;
+        x = 0.5885 * safezoneW + safezoneX + 0.003 * safezoneH + 1 * (0.025 * safezoneH + 0.003 * safezoneW);
+    };
+    class Life_RscBuffIcon_3: Life_RscBuffIcon_1 {
+        idc = 2212;
+        x = 0.5885 * safezoneW + safezoneX + 0.003 * safezoneH + 2 * (0.025 * safezoneH + 0.003 * safezoneW);
     };
 };
