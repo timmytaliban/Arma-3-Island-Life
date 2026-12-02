@@ -262,6 +262,54 @@ class life_police_menu {
         //-----------------------------------------------------------------------------
 
         //"Close Menu" under the centre panel: closes Database / Revoke License, back to the Overview.
+        //---------- Patrol Missions (hidden until the Patrol Missions command is run): status, Begin / End (fn_policePatrol.sqf) ----------
+        class PatrolInfo: Life_RscStructuredText {
+            idc = 9980;
+            text = "";
+            colorBackground[] = {0,0,0,0.4};
+            x = PM_X(0.3535);
+            y = PM_Y(0.245);
+            w = 0.418 * safezoneW;
+            h = 0.18 * safezoneH;
+        };
+        //Map: the patrol point is its marker (and a blue dot); Show Point centres on it
+        class PatrolMap: Life_RscMapControl {
+            idc = 9983;
+            x = PM_X(0.3535);
+            y = PM_Y(0.43);
+            w = 0.418 * safezoneW;
+            h = 0.295 * safezoneH;
+            maxSatelliteAlpha = 0.75;
+            alphaFadeStartScale = 1.15;
+            alphaFadeEndScale = 1.29;
+            onDraw = "if (life_police_patrolActive && {!(life_police_patrolMapPos isEqualTo [])}) then {(_this select 0) drawIcon ['\A3\ui_f\data\map\markers\military\dot_CA.paa',[0.2,0.5,1,1],life_police_patrolMapPos,20,20,0,'',0];};";
+        };
+        class PatrolBegin: Life_RscButtonMenu {
+            idc = 9981;
+            text = "$STR_Police_PatrolBegin";
+            colorBackground[] = {0.15,0.6,0.2,0.75};
+            onButtonClick = "[""begin""] call life_fnc_policePatrol;";
+            x = PM_X(0.3535);
+            y = PM_Y(0.735);
+            w = 0.135 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+        class PatrolShow: PatrolBegin {
+            idc = 9984;
+            text = "$STR_Police_PatrolShow";
+            tooltip = "$STR_Police_PatrolShow_Tip";
+            colorBackground[] = {0.25,0.45,0.75,0.75};
+            onButtonClick = "[""show""] call life_fnc_policePatrol;";
+            x = PM_X(0.495);
+        };
+        class PatrolEnd: PatrolBegin {
+            idc = 9982;
+            text = "$STR_Police_PatrolEnd";
+            colorBackground[] = {0.7,0.15,0.15,0.75};
+            onButtonClick = "[""end""] call life_fnc_policePatrol;";
+            x = PM_X(0.6365);
+        };
+
         //Shown only while one of those is open (fn_policeSetPanel.sqf)
         class PanelClose: Life_RscButtonMenu {
             idc = 9977;

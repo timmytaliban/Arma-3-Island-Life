@@ -438,9 +438,9 @@ class life_admin_menu {
             colorBackground[] = {0,0,0,0.5};
             onButtonClick = "[] spawn life_fnc_adminReload;";
             sizeEx = 0.03;
-            x = 0.6775 * safezoneW + safezoneX;
+            x = 0.6675 * safezoneW + safezoneX;
             y = 0.16 * safezoneH + safezoneY;
-            w = 0.04 * safezoneW;
+            w = 0.05 * safezoneW;
             h = 0.022 * safezoneH;
         };
 

@@ -23,17 +23,14 @@ private _level = FETCH_CONST(life_coplevel);
 private _sections = [
     ["STR_Police_Header_General", [
         ["STR_Police_Cmd_Overview",  1, "[""overview""] call life_fnc_policePlaceholder;"],
+        ["STR_Police_Cmd_Patrol",    1, "[""toggle""] call life_fnc_policePatrol;"],
         ["STR_Police_Cmd_Database",  1, "[""toggle""] call life_fnc_policeDatabase;"],
         ["STR_Police_Cmd_Revoke",    2, "[""toggle""] call life_fnc_policeRevoke;"],
         ["STR_Police_Cmd_Wanted",    1, "closeDialog 0; [] call life_fnc_wantedMenu;"],
         ["STR_Police_Cmd_Roster",    1, "[""roster""] call life_fnc_policePlaceholder;"],
         ["STR_Police_Cmd_Ticket",    1, "[""placeholder"",""STR_Police_Cmd_Ticket""] call life_fnc_policePlaceholder;"]
     ]],
-    ["STR_Police_Header_Command", [
-        ["STR_Police_Cmd_Backup",    2, "[""placeholder"",""STR_Police_Cmd_Backup""] call life_fnc_policePlaceholder;"],
-        ["STR_Police_Cmd_Dispatch",  3, "[""placeholder"",""STR_Police_Cmd_Dispatch""] call life_fnc_policePlaceholder;"],
-        ["STR_Police_Cmd_Evidence",  3, "[""placeholder"",""STR_Police_Cmd_Evidence""] call life_fnc_policePlaceholder;"],
-        ["STR_Police_Cmd_Promote",   5, "[""placeholder"",""STR_Police_Cmd_Promote""] call life_fnc_policePlaceholder;"]
+    ["STR_Police_Header_Command", [ //Empty for now (a section with no commands isn't shown)
     ]]
 ];
 
@@ -55,7 +52,7 @@ lbClear _cmdList;
             if (isLocalized _name) then {_name = localize _name;};
             private _index = _cmdList lbAdd format ["   %1",_name];
             _cmdList lbSetData [_index,_code];
-            if ((life_police_dbMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Database"}) || {life_police_rvMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Revoke"}}) then {_cmdList lbSetColor [_index,[0,1,0,1]];}; //Green while open
+            if ((life_police_dbMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Database"}) || {life_police_rvMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Revoke"}} || {life_police_patrolMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Patrol"}}) then {_cmdList lbSetColor [_index,[0,1,0,1]];}; //Green while open
         } forEach _available;
     };
 } forEach _sections;

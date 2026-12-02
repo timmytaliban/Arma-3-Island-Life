@@ -1888,6 +1888,84 @@
         <Key ID="STR_Police_Cmd_Revoke">
             <Original>Revoke License</Original>
         </Key>
+        <Key ID="STR_Police_Cmd_Patrol">
+            <Original>Patrol Missions</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolStatus">
+            <Original>Patrol Missions =</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolActive">
+            <Original>Active</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolInactive">
+            <Original>Inactive</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolBegin">
+            <Original>Begin Patrol</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolEnd">
+            <Original>End Patrol</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolShow">
+            <Original>Show Point</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolShow_Tip">
+            <Original>Centre the map on the patrol point</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolEarned">
+            <Original>Earned this session:</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolDistance">
+            <Original>Distance to patrol point:</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolReward">
+            <Original>Reward:</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolState">
+            <Original>Status:</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolEnRoute">
+            <Original>En route</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolHolding">
+            <Original>Patrolling the area: %1 left</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolDone">
+            <Original>Patrol points done this session / earned:</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolHelp">
+            <Original>Patrol around the map and get cash for completing missions. You must stay at a patrol point for %1 minutes to get the full reward. If you leave early, you get only half the amount.</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolNoPoints">
+            <Original>There are no patrol points set up.</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolEnded">
+            <Original>Patrol ended.</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolMarker">
+            <Original>Patrol Point</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolTaskTitle">
+            <Original>Patrol Point</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolTaskDesc">
+            <Original>Go to the patrol point and stay within %1 m of it for %2. Reward: $%3 (less if you leave the area early).</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolNew">
+            <Original>New patrol point: %1 m away, $%2</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolArrived">
+            <Original>Patrol area reached: stay here!</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolCountdown">
+            <Original>Patrolling the area: %1 left</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolPaidFull">
+            <Original>Patrol complete: +$%1</Original>
+        </Key>
+        <Key ID="STR_Police_PatrolPaidEarly">
+            <Original>Left the patrol area early: +$%1 (partial reward)</Original>
+        </Key>
         <Key ID="STR_Police_RvPlayers">
             <Original>Online Players</Original>
         </Key>

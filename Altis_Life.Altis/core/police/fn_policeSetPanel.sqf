@@ -10,6 +10,7 @@
         0: STRING - "info"     Wide information panel (Overview, Roster, placeholders)
                     "database" Database (fn_policeDatabase.sqf)
                     "revoke"   Revoke License (fn_policeRevoke.sqf)
+                    "patrol"   Patrol Missions (fn_policePatrol.sqf)
 */
 disableSerialization;
 params [["_panel","info",[""]]];
@@ -21,7 +22,8 @@ if (isNull _display) exitWith {};
 private _panels = [
     ["info",     "",                        0.418, [9953]],
     ["database", "STR_Police_Cmd_Database", 0.293, [9962,9963,9955,9956,9957,9958,9959,9960,9961,9977]],
-    ["revoke",   "STR_Police_Cmd_Revoke",   0.293, [9970,9971,9972,9973,9974,9976,9977]]
+    ["revoke",   "STR_Police_Cmd_Revoke",   0.293, [9970,9971,9972,9973,9974,9976,9977]],
+    ["patrol",   "STR_Police_Cmd_Patrol",   0.418, [9980,9981,9982,9983,9984,9977]]
 ];
 private _index = _panels findIf {(_x select 0) isEqualTo _panel};
 if (_index < 0) then {_panel = "info"; _index = 0;};
@@ -43,5 +45,6 @@ if !(_headerText isEqualTo "") then {_header ctrlSetText localize _headerText;};
 
 life_police_dbMode = _panel isEqualTo "database";
 life_police_rvMode = _panel isEqualTo "revoke";
+life_police_patrolMode = _panel isEqualTo "patrol";
 
 [] call life_fnc_policeCommandList;

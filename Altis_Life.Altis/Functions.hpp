@@ -157,6 +157,7 @@ class Life_Client_Core {
         class policeRevoke {};
         class policeRevokeList {};
         class policeRevokeClient {};
+        class policePatrol {};
     };
 
     class Civilian {

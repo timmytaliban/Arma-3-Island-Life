@@ -127,6 +127,14 @@ class Life_Settings {
     delivery_points[] = { "dp_1", "dp_2", "dp_3", "dp_4", "dp_5", "dp_6", "dp_7", "dp_8", "dp_9", "dp_10", "dp_11", "dp_12", "dp_13", "dp_14", "dp_15", "dp_15", "dp_16", "dp_17", "dp_18", "dp_19", "dp_20", "dp_21", "dp_22", "dp_23", "dp_24", "dp_25" };
     fuelTank_winMultiplier = 1; //Win Multiplier in FuelTank Missions. Increase for greater payout. Default = 1
 
+    /* BLUFOR Patrol Missions (Police Menu > Patrol Missions, core\police\fn_policePatrol.sqf) */
+    blufor_patrols[] = { "dp_1", "dp_2", "dp_3", "dp_4", "dp_5", "dp_6", "dp_7", "dp_8", "dp_9", "dp_10", "dp_11", "dp_12", "dp_13", "dp_14", "dp_15", "dp_16", "dp_17", "dp_18", "dp_19", "dp_20", "dp_21", "dp_22", "dp_23", "dp_24", "dp_25" }; //Patrol points: variable names of objects placed in the mission (like the delivery points), or map marker names. For testing: the delivery points
+    patrol_radius = 100; //Metres: how close to the point counts as being there
+    patrol_time = 120; //Seconds they have to stay within patrol_radius for the full reward
+    patrol_reward_multiplier = 1; //Reward = distance from the officer to the point when it's given (metres) x this
+    patrol_early_share = 0.5; //Leaving the area before patrol_time is up pays this share of the reward (0.5 = half)
+    patrol_recent_exclude = 2; //The next point can't be one of the last this many completed
+
     /* Search & Seizure System Configurations */
     seize_exempt[] = { "Binocular", "ItemWatch", "ItemCompass", "ItemGPS", "ItemMap", "NVGoggles", "FirstAidKit", "ToolKit", "Chemlight_red", "Chemlight_yellow", "Chemlight_green", "Chemlight_blue", "optic_ACO_grn_smg" }; //Arma items that will not get seized from player inventories
     seize_uniform[] = { "U_Rangemaster" }; //Any specific uniforms you want to be seized from players
