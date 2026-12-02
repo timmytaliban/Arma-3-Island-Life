@@ -33,6 +33,7 @@ _sections append [
     ["STR_SA_Header_Player", [
         ["STR_SA_ManageHouses",   4, "[""toggle""] call life_fnc_saHouses;",   "life_sa_panel isEqualTo ""houses"""],
         ["STR_SA_ManageVehicles", 4, "[""toggle""] call life_fnc_saVehicles;", "life_sa_panel isEqualTo ""vehicles"""],
+        ["STR_SA_SetAdminLevel",  5, "[""toggle"",""adminlevel""] call life_fnc_saEdit;", "life_sa_panel isEqualTo ""edit"" && {life_sa_editMode isEqualTo ""adminlevel""}"],
         ["STR_SA_SetBank",        4, "[""toggle"",""bank""] call life_fnc_saEdit;", "life_sa_panel isEqualTo ""edit"" && {life_sa_editMode isEqualTo ""bank""}"],
         ["STR_SA_SetCash",        4, "[""toggle"",""cash""] call life_fnc_saEdit;", "life_sa_panel isEqualTo ""edit"" && {life_sa_editMode isEqualTo ""cash""}"]
     ]],

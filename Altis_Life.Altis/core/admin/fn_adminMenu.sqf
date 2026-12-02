@@ -33,3 +33,11 @@ lbClear _list;
     _list lbAdd format ["%1 - %2", _x getVariable ["realname",name _x],_side];
     _list lbSetdata [(lbSize _list)-1,str(_x)];
 } forEach playableUnits;
+
+//Refresh button (fn_adminReload.sqf): select the player who was selected before
+if !((missionNamespace getVariable ["life_admin_reloadSel",""]) isEqualTo "") then {
+    for "_i" from 0 to ((lbSize _list) - 1) do {
+        if ((_list lbData _i) isEqualTo life_admin_reloadSel) exitWith {_list lbSetCurSel _i;};
+    };
+    life_admin_reloadSel = "";
+};

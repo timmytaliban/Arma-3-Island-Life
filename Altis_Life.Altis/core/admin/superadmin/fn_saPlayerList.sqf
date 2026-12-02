@@ -97,5 +97,17 @@ switch (_mode) do {
         } forEach life_sa_rows;
         if (lbSize _list isEqualTo 0) then {_list lbAdd localize "STR_Wanted_NoPlayers";};
         if (_reselect > -1) then {life_sa_noReload = true; _list lbSetCurSel _reselect; life_sa_noReload = false;}; //Keep the selection, without reloading the record
+
+        //Refresh button (fn_adminReload.sqf): select the player who was selected before (loads their record)
+        private _reload = missionNamespace getVariable ["life_sa_reload",[]];
+        if !(_reload isEqualTo []) then {
+            life_sa_reload = [];
+            private _uid = _reload param [0,""];
+            if !(_uid isEqualTo "") then {
+                for "_i" from 0 to ((lbSize _list) - 1) do {
+                    if ((_list lbData _i) isEqualTo _uid) exitWith {_list lbSetCurSel _i;};
+                };
+            };
+        };
     };
 };

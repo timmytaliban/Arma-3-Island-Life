@@ -694,6 +694,48 @@
         <Key ID="STR_Admin_Environment">
             <Original>Weather / Time Menu</Original>
         </Key>
+        <Key ID="STR_Admin_Refresh">
+            <Original>Refresh</Original>
+        </Key>
+        <Key ID="STR_Admin_Refresh_Tip">
+            <Original>Reload this menu (player list, player info, commands)</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminRevivedBy">
+            <Original>Admin %1 revived and healed you.</Original>
+        </Key>
+        <Key ID="STR_KillFeed_Chat">
+            <Original>%1 was killed by %2</Original>
+        </Key>
+        <Key ID="STR_KillFeed_KilledBy">
+            <Original>You were killed by: %1</Original>
+        </Key>
+        <Key ID="STR_KillFeed_YouKilled">
+            <Original>You killed: %1</Original>
+        </Key>
+        <Key ID="STR_Admin_KillLogs">
+            <Original>Killfeed Logs</Original>
+        </Key>
+        <Key ID="STR_Admin_KillLogsSearch_Tip">
+            <Original>Search: names, sides, gangs, weapons or Steam IDs</Original>
+        </Key>
+        <Key ID="STR_Admin_KillLogsNone">
+            <Original>No kills.</Original>
+        </Key>
+        <Key ID="STR_Admin_KillLogsRow">
+            <Original>%1  %2 killed %3 (%4, %5m)</Original>
+        </Key>
+        <Key ID="STR_Admin_KillVictim">
+            <Original>Victim:</Original>
+        </Key>
+        <Key ID="STR_Admin_KillAttacker">
+            <Original>Attacker:</Original>
+        </Key>
+        <Key ID="STR_Admin_KillWeapon">
+            <Original>Weapon:</Original>
+        </Key>
+        <Key ID="STR_Admin_KillDistance">
+            <Original>Distance:</Original>
+        </Key>
         <Key ID="STR_Admin_JailPoliceStatus">
             <Original>In police jail:</Original>
         </Key>
@@ -840,6 +882,21 @@
         </Key>
         <Key ID="STR_SA_Title">
             <Original>Super Admin Menu</Original>
+        </Key>
+        <Key ID="STR_SA_AdminLevelSelf">
+            <Original>You can't change your own admin level (so you can't lock yourself out). Another level 5 admin can.</Original>
+        </Key>
+        <Key ID="STR_SA_SetAdminLevel">
+            <Original>Set Admin Level</Original>
+        </Key>
+        <Key ID="STR_SA_CurrentAdminLevel">
+            <Original>Current admin level:</Original>
+        </Key>
+        <Key ID="STR_SA_AdminLevelNote">
+            <Original>Saved straight away. Takes effect the next time they join the server.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminSetAdminLevel">
+            <Original>Admin %1 set your admin level to %2. It takes effect the next time you join.</Original>
         </Key>
         <Key ID="STR_SA_Wanted">
             <Original>Wanted:</Original>

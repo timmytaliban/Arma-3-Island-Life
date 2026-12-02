@@ -66,6 +66,8 @@ class CfgFunctions {
             class adminLog {};
             class adminLogWrite {};
             class adminLogRequest {};
+            class killFeed {};
+            class killLogRequest {};
             class adminJail {};
             class adminJailCheck {};
             class adminJailStatus {};

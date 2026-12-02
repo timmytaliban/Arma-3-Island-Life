@@ -651,6 +651,20 @@ class life_superadmin_menu {
             h = 0.022 * safezoneH;
         };
 
+        //Title bar, left of the X: reload this menu (fn_adminReload.sqf)
+        class ButtonRefresh_SA: Life_RscButtonMenu {
+            idc = -1;
+            text = "$STR_Admin_Refresh";
+            tooltip = "$STR_Admin_Refresh_Tip";
+            colorBackground[] = {0,0,0,0.5};
+            onButtonClick = "[] spawn life_fnc_adminReload;";
+            sizeEx = 0.03;
+            x = 0.795 * safezoneW + safezoneX;
+            y = 0.098 * safezoneH + safezoneY;
+            w = 0.04 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
         //Small "X" in the top right corner of the title bar
         class ButtonCloseX_SA: Life_RscButton {
             idc = -1;

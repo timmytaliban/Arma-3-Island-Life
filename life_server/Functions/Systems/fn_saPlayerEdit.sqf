@@ -47,6 +47,7 @@
 #define LEVEL_MANAGE_VEHICLES 4
 #define LEVEL_SET_BANK 4
 #define LEVEL_SET_CASH 4
+#define LEVEL_SET_ADMIN 5
 
 params [
     ["_admin",objNull,[objNull]],
@@ -58,13 +59,14 @@ params [
 
 if (_uid isEqualTo "" || {count _uid > 17} || {((toArray _uid) findIf {_x < 48 || {_x > 57}}) > -1}) exitWith {};
 if !(_flag in ["civ","cop","med"]) exitWith {};
-if !(_action in ["licenses","licenseGive","licenseRemove","items","itemsRemove","itemsGive","setCopLevel","setMedLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist","vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove","houses","houseItemsRemove","houseSell"]) exitWith {};
+if !(_action in ["licenses","licenseGive","licenseRemove","items","itemsRemove","itemsGive","setCopLevel","setMedLevel","setAdminLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist","vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove","houses","houseItemsRemove","houseSell"]) exitWith {};
 //Level needed: each command's (same as the Super Admin Menu's command list, fn_saCommandList.sqf)
 private _needLevel = switch (true) do {
     case (_action in ["houses","houseItemsRemove","houseSell"]): {LEVEL_MANAGE_HOUSES};
     case (_action in ["vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove"]): {LEVEL_MANAGE_VEHICLES};
     case (_action in ["setBank","addBank","removeBank"]): {LEVEL_SET_BANK};
     case (_action in ["setCash","addCash","removeCash"]): {LEVEL_SET_CASH};
+    case (_action isEqualTo "setAdminLevel"): {LEVEL_SET_ADMIN};
     default {MIN_ADMIN_LEVEL};
 };
 if !([_admin,_needLevel,"TON_fnc_saPlayerEdit"] call TON_fnc_adminCheckLevel) exitWith {};
@@ -442,7 +444,7 @@ if (_action in ["vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove"]
 };
 
 //--- Levels, money, blacklist (not per side). Afterwards the admin gets the fresh record (TON_fnc_saPlayerInfo)
-if (_action in ["setCopLevel","setMedLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist"]) exitWith {
+if (_action in ["setCopLevel","setMedLevel","setAdminLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist"]) exitWith {
     private _targetText = if (isNull _unit) then {format ["%1 (offline)",_uid]} else {_unit};
     private _adminName = _admin getVariable ["realname",name _admin];
     private _value = _args param [0,-1,[0,false]];
@@ -458,6 +460,19 @@ if (_action in ["setCopLevel","setMedLevel","setCash","setBank","addCash","addBa
             [_admin,["Super Admin: Set Indep Level","Super Admin: Set Cop Level"] select _cop,_targetText,str _value] call TON_fnc_adminLogWrite;
             if !(isNull _unit) then {
                 [1,["STR_NOTF_AdminSetLevelMed","STR_NOTF_AdminSetLevelCop"] select _cop,true,[_adminName,_value]] remoteExecCall ["life_fnc_broadcast",owner _unit];
+            };
+        };
+
+        case "setAdminLevel": {
+            //Their game loads its admin level when they join, so it applies next time they join. Database: adminlevel 0-5
+            //Fail-safe: nobody changes their own admin level (no locking yourself out); another level 5 admin can
+            if (_uid isEqualTo getPlayerUID _admin) exitWith {[1,"STR_SA_AdminLevelSelf",true,[]] remoteExecCall ["life_fnc_broadcast",owner _admin];};
+            if (!(_value isEqualType 0) || {_value < 0} || {_value > 5}) exitWith {};
+            _value = round _value;
+            [format ["UPDATE players SET adminlevel='%1' WHERE pid='%2'",_value,_uid],1] call DB_fnc_asyncCall;
+            [_admin,"Super Admin: Set Admin Level",_targetText,str _value] call TON_fnc_adminLogWrite;
+            if !(isNull _unit) then {
+                [1,"STR_NOTF_AdminSetAdminLevel",true,[_adminName,_value]] remoteExecCall ["life_fnc_broadcast",owner _unit];
             };
         };
 

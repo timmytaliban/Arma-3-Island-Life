@@ -100,6 +100,7 @@ class Life_Client_Core {
         class adminEnvironment {};
         class adminCommands {};
         class adminDisplay {};
+        class adminReload {};
         class adminGearClasses {};
         class adminInvText {};
         class adminTarget {};
@@ -110,6 +111,8 @@ class Life_Client_Core {
         class adminJailRelease {};
         class adminLog {};
         class adminLogList {};
+        class adminKillLogs {};
+        class adminKillLogList {};
         class adminLogs {};
         class adminMoney {};
         class adminMoneyReceive {};
@@ -256,6 +259,7 @@ class Life_Client_Core {
         class hideObj {};
         class hudSetup {};
         class hudUpdate {};
+        class killFeedKiller {};
         class inventoryClosed {};
         class inventoryOpened {};
         class isUIDActive {};

@@ -8,8 +8,18 @@
 */
 params [
     ["_unit",objNull,[objNull]],
-    ["_killer",objNull,[objNull]]
+    ["_killer",objNull,[objNull]],
+    ["_instigator",objNull,[objNull]]
 ];
+
+//Kill feed: the player who did it (the shooter / driver: for a vehicle, "killer" is the vehicle itself)
+private _attacker = if (!isNull _instigator) then {_instigator} else {
+    if (!isNull _killer && {!(_killer isKindOf "CAManBase")}) then {effectiveCommander _killer} else {_killer}
+};
+private _killedBy = !isNull _attacker && {isPlayer _attacker} && {!(_attacker isEqualTo _unit)};
+if (_killedBy) then {
+    [_unit,_attacker] remoteExecCall ["TON_fnc_killFeed",RSERV]; //Chat for everyone, the attacker's HUD message, Killfeed Logs
+};
 disableSerialization;
 
 if  !((vehicle _unit) isEqualTo _unit) then {
@@ -44,6 +54,23 @@ life_deathCamera camSetFocus [50,0];
 life_deathCamera camCommit 0;
 
 (findDisplay 7300) displaySetEventHandler ["KeyDown","if ((_this select 1) isEqualTo 1) then {true}"]; //Block the ESC menu
+
+//"You were killed by: Name (Side)" / "Name (Civilian - Gang)"
+if (_killedBy) then {
+    private _aName = _attacker getVariable ["realname",name _attacker];
+    private _aSide = switch (side (group _attacker)) do {
+        case west: {localize "STR_Admin_LicenseSideCop"};
+        case independent: {localize "STR_Admin_LicenseSideMed"};
+        default {localize "STR_Admin_LicenseSideCiv"};
+    };
+    private _aGang = (group _attacker) getVariable ["gang_name",""];
+    private _label = if (side (group _attacker) isEqualTo civilian && {_aGang isEqualType ""} && {!(_aGang isEqualTo "")}) then {
+        format ["%1 (%2 - %3)",_aName,_aSide,_aGang]
+    } else {
+        format ["%1 (%2)",_aName,_aSide]
+    };
+    ((findDisplay 7300) displayCtrl 7306) ctrlSetText format [localize "STR_KillFeed_KilledBy",_label];
+};
 
 //Create a thread for something?
 _unit spawn {

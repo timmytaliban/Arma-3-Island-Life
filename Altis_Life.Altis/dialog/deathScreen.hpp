@@ -51,6 +51,19 @@ class DeathScreen {
             class Attributes {align = "center";};
         };
 
+        //Top centre: "You were killed by: Name (Side)" (fn_onPlayerKilled.sqf), empty if no player did it
+        class KilledBy: Life_RscText {
+            idc = 7306;
+            colorBackground[] = {0,0,0,0};
+            colorText[] = {1,0.35,0.35,1};
+            style = 2; //centred
+            text = "";
+            x = 0.3 * safezoneW + safezoneX;
+            y = 0.015 * safezoneH + safezoneY; //Top centre
+            w = 0.4 * safezoneW;
+            h = (1 / 25);
+        };
+
         class respawnTime: Life_RscText {
             idc = 7301;
             colorBackground[] = {0,0,0,0.5};

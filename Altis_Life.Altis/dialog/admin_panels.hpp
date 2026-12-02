@@ -309,6 +309,52 @@ class LogsClose_Admin: AP_CloseBase {
     AP_CLOSE_POS
 };
 
+//--- Killfeed Logs: search box, kills (newest first), the selected kill in full, Refresh (fn_adminKillLogs.sqf)
+class KillsSearch_Admin: AP_EditBase {
+    idc = 3015;
+    tooltip = "$STR_Admin_KillLogsSearch_Tip";
+    onKeyUp = "[""fill""] call life_fnc_adminKillLogs;";
+    AP_POS(0,0,1,0.03)
+};
+class KillsList_Admin: Life_RscListBox {
+    idc = 3016;
+    text = "";
+    sizeEx = 0.03;
+    onLBSelChanged = "[""select""] call life_fnc_adminKillLogs;";
+    AP_POS(0,0.035,1,0.33)
+};
+class KillsInfoBg_Admin: Life_RscText {
+    idc = 3017;
+    text = "";
+    colorBackground[] = {0,0,0,0.7};
+    AP_POS(0,0.37,1,0.128)
+};
+class KillsInfoGroup_Admin: Life_RscControlsGroup {
+    idc = 3018;
+    AP_POS(0,0.37,1,0.128)
+
+    class Controls {
+        class KillsInfo_Admin: Life_RscStructuredText {
+            idc = 3019;
+            text = "";
+            x = 0;
+            y = 0;
+            w = AP_W(0.925);
+            h = AP_H(0.125);
+        };
+    };
+};
+class KillsRefresh_Admin: AP_ButtonBase {
+    idc = 3020;
+    text = "$STR_Admin_LogsRefresh";
+    onButtonClick = "[""refresh""] call life_fnc_adminKillLogs;";
+    AP_POS(0,0.505,1,0.028)
+};
+class KillsClose_Admin: AP_CloseBase {
+    idc = 3021;
+    AP_CLOSE_POS
+};
+
 //--- Jail: who, status (police / admin jail), minutes + reason, Jail, Release / Unjail (fn_adminJail.sqf)
 class JailInfo_Admin: AP_InfoBoxBase {
     idc = 3005;

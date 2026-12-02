@@ -7,6 +7,7 @@
     selected on the right, online or offline:
         "coplevel"  Set Cop Level   (0 - 7)  dropdown + Set. Applies next time they join BLUFOR
         "medlevel"  Set Indep Level (0 - 5)  dropdown + Set. Applies next time they join INDEP
+        "adminlevel" Set Admin Level (0 - 5) dropdown + Set. Applies next time they join (admin level 5)
         "bank"      Set Bank Money           amount + Set. Replaces the amount (not added)
         "cash"      Set Cash Money           amount + Set. Replaces the amount (not added)
         "blacklist" Blacklist from BLUFOR    Blacklist / Remove Blacklist
@@ -36,7 +37,7 @@ private _edit = _display displayCtrl 3152;
 
 //[header, which controls (level dropdown, amount box, Set, blacklist buttons)]
 private _fnc_setup = {
-    private _isLevel = life_sa_editMode in ["coplevel","medlevel"];
+    private _isLevel = life_sa_editMode in ["coplevel","medlevel","adminlevel"];
     private _isMoney = life_sa_editMode in ["bank","cash"];
     private _isBlacklist = life_sa_editMode isEqualTo "blacklist";
     _combo ctrlShow _isLevel;
@@ -56,6 +57,7 @@ private _fnc_setup = {
     (_display displayCtrl 3109) ctrlSetText localize (switch (life_sa_editMode) do {
         case "coplevel": {"STR_SA_SetCopLevel"};
         case "medlevel": {"STR_SA_SetMedLevel"};
+        case "adminlevel": {"STR_SA_SetAdminLevel"};
         case "bank": {"STR_SA_SetBank"};
         case "cash": {"STR_SA_SetCash"};
         default {"STR_SA_Blacklist"};
@@ -63,7 +65,7 @@ private _fnc_setup = {
 
     if (_isLevel) then {
         lbClear _combo;
-        for "_i" from 0 to ([5,7] select (life_sa_editMode isEqualTo "coplevel")) do {
+        for "_i" from 0 to ([5,7] select (life_sa_editMode isEqualTo "coplevel")) do { //Database: coplevel 0-7, mediclevel 0-5, adminlevel 0-5
             private _index = _combo lbAdd str _i;
             _combo lbSetValue [_index,_i];
         };
@@ -74,7 +76,7 @@ private _fnc_setup = {
 switch (_mode) do {
     case "toggle": {
         if (life_sa_panel isEqualTo "edit" && {life_sa_editMode isEqualTo _type}) exitWith {["info"] call life_fnc_saSetPanel;};
-        if !(_type in ["coplevel","medlevel","bank","cash","blacklist"]) exitWith {};
+        if !(_type in ["coplevel","medlevel","adminlevel","bank","cash","blacklist"]) exitWith {};
         life_sa_editMode = _type; //Before the panel opens, so the command shows green
         ["edit"] call life_fnc_saSetPanel;
         call _fnc_setup;
@@ -87,13 +89,14 @@ switch (_mode) do {
         if (life_sa_selected isEqualTo "") exitWith {_info ctrlSetStructuredText parseText format ["<t color='#9A9A9A'>%1</t>",localize "STR_ANOTF_SelectPlayer"];};
         if (life_sa_record isEqualTo []) exitWith {_info ctrlSetStructuredText parseText format ["<t color='#9A9A9A'>%1</t>",localize "STR_ANOTF_Query"];};
 
-        life_sa_record params ["_name","","_cash","_bank","_copLvl","_medLvl","","","_blacklist"];
+        life_sa_record params ["_name","","_cash","_bank","_copLvl","_medLvl","_adminLvl","","_blacklist"];
         private _online = (allPlayers findIf {getPlayerUID _x isEqualTo life_sa_selected}) > -1;
         private _cleanName = toString ((toArray _name) - [60,62,38]);
 
         private _current = switch (life_sa_editMode) do {
             case "coplevel": {str _copLvl};
             case "medlevel": {str _medLvl};
+            case "adminlevel": {str _adminLvl};
             case "bank": {format ["$%1",[_bank] call life_fnc_numberText]};
             case "cash": {format ["$%1",[_cash] call life_fnc_numberText]};
             default {format ["<t color='%1'>%2</t>",["#3BFF5C","#FF3B3B"] select _blacklist,localize (["STR_Global_No","STR_Global_Yes"] select _blacklist)]};
@@ -101,6 +104,7 @@ switch (_mode) do {
         private _note = switch (life_sa_editMode) do {
             case "coplevel";
             case "medlevel": {localize "STR_SA_LevelNote"};
+            case "adminlevel": {localize (["STR_SA_AdminLevelNote","STR_SA_AdminLevelSelf"] select (life_sa_selected isEqualTo getPlayerUID player))};
             case "bank";
             case "cash": {localize (["STR_SA_MoneyNoteOffline","STR_SA_MoneyNoteOnline"] select _online)};
             default {localize "STR_SA_BlacklistNote"};
@@ -112,6 +116,7 @@ switch (_mode) do {
             localize (switch (life_sa_editMode) do {
                 case "coplevel": {"STR_SA_CurrentCopLevel"};
                 case "medlevel": {"STR_SA_CurrentMedLevel"};
+                case "adminlevel": {"STR_SA_CurrentAdminLevel"};
                 case "bank": {"STR_Admin_MoneyCurrentBank"};
                 case "cash": {"STR_Admin_MoneyCurrentCash"};
                 default {"STR_SA_CurrentBlacklist"};
@@ -119,8 +124,8 @@ switch (_mode) do {
         ];
 
         //Level dropdown starts on their current level
-        if (life_sa_editMode in ["coplevel","medlevel"]) then {
-            _combo lbSetCurSel ([_medLvl,_copLvl] select (life_sa_editMode isEqualTo "coplevel"));
+        if (life_sa_editMode in ["coplevel","medlevel","adminlevel"]) then {
+            _combo lbSetCurSel (switch (life_sa_editMode) do {case "coplevel": {_copLvl}; case "adminlevel": {_adminLvl}; default {_medLvl};});
         };
     };
 
@@ -128,8 +133,10 @@ switch (_mode) do {
     case "add";
     case "remove": {
         if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
+        //Fail-safe: not your own admin level (no locking yourself out). The server refuses it too
+        if (life_sa_editMode isEqualTo "adminlevel" && {life_sa_selected isEqualTo getPlayerUID player}) exitWith {hint localize "STR_SA_AdminLevelSelf";};
         private _value = -1;
-        if (life_sa_editMode in ["coplevel","medlevel"]) then {
+        if (life_sa_editMode in ["coplevel","medlevel","adminlevel"]) then {
             if (lbCurSel _combo >= 0) then {_value = _combo lbValue (lbCurSel _combo);};
         } else {
             private _text = ctrlText _edit;
@@ -141,6 +148,7 @@ switch (_mode) do {
         private _action = switch (life_sa_editMode) do {
             case "coplevel": {"setCopLevel"};
             case "medlevel": {"setMedLevel"};
+            case "adminlevel": {"setAdminLevel"};
             case "bank": {"setBank"};
             default {"setCash"};
         };

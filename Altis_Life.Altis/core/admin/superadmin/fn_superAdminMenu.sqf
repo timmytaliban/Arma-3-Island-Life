@@ -36,6 +36,9 @@ private _display = findDisplay 3100;
 life_sa_selected = "";
 life_sa_record = [];
 life_sa_side = "civ";
+//Refresh button (fn_adminReload.sqf): same side; the same player gets selected again (fn_saPlayerList.sqf)
+private _reload = missionNamespace getVariable ["life_sa_reload",[]];
+if !(_reload isEqualTo []) then {life_sa_side = _reload param [2,"civ"];};
 life_sa_searchBy = "name";
 (_display displayCtrl 3115) ctrlSetText localize "STR_SA_ByName";
 ["sides"] call life_fnc_saSetPanel;
@@ -43,4 +46,4 @@ life_sa_searchBy = "name";
 (_display displayCtrl 3103) ctrlSetStructuredText parseText format ["<t color='#9A9A9A'>%1</t>",localize "STR_SA_SelectPlayer"];
 
 [] call life_fnc_saCommandList;
-["online"] call life_fnc_saPlayerList;
+[[_reload param [1,"online"],"online"] select (_reload isEqualTo [])] call life_fnc_saPlayerList;

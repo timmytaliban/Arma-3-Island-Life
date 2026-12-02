@@ -3,7 +3,8 @@
     File: fn_adminHealReceive.sqf
 
     Description:
-    Fully heals THIS player: damage, hunger and thirst, ends any drug / item
+    Fully heals THIS player (and revives them if they're dead waiting for a revive):
+    damage, hunger and thirst, ends any drug / item
     buffs and debuffs (life_fnc_buffRemove), and removes being
     tazed or restrained. Used by the admin menu:
         - Heal (Self)   calls it directly.
@@ -18,6 +19,34 @@ params [["_adminName","",[""]]];
 
 if (isRemoteExecuted && {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
 if (!alive player) exitWith {};
+
+//Dead and waiting for a revive (death screen up, body on the ground): revived first, like a medic's
+//revive (fn_revived.sqf) but free: gear back, where they died, death screen closed
+private _revived = false;
+private _corpse = missionNamespace getVariable ["life_corpse",objNull];
+if (!isNull (findDisplay 7300) && {!isNull _corpse}) then {
+    [life_save_gear] spawn life_fnc_loadDeadGear;
+    closeDialog 0;
+    life_deathCamera cameraEffect ["TERMINATE","BACK"];
+    camDestroy life_deathCamera;
+
+    player setDir (getDir _corpse);
+    player setPosASL (visiblePositionASL _corpse);
+    _corpse setVariable ["realname",nil,true];
+    _corpse setVariable ["Revive",nil,true];
+    _corpse setVariable ["name",nil,true];
+    [_corpse] remoteExecCall ["life_fnc_corpse",RANY];
+    deleteVehicle _corpse;
+
+    life_action_inUse = false;
+    life_drop_inUse = false;
+    life_is_alive = true;
+    player setVariable ["Revive",nil,true];
+    player setVariable ["name",nil,true];
+    player setVariable ["Reviving",nil,true];
+    [] call life_fnc_playerSkins;
+    _revived = true;
+};
 
 //Health, hunger, thirst
 player setDamage 0;
@@ -47,9 +76,10 @@ if (player getVariable ["restrained",false]) then {
 };
 
 [] call life_fnc_hudUpdate;
+if (_revived) then {[] call SOCK_fnc_updateRequest;}; //Saved alive again (as after a medic's revive)
 
 if (_adminName isEqualTo "") then {
     hint localize "STR_ANOTF_HealedSelf";
 } else {
-    hint format [localize "STR_NOTF_AdminHealedBy",_adminName];
+    hint format [localize (["STR_NOTF_AdminHealedBy","STR_NOTF_AdminRevivedBy"] select _revived),_adminName];
 };

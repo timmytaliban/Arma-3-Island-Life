@@ -23,6 +23,7 @@
                     "esp"      ESP (fn_adminEsp.sqf)
                     "money"    Modify Cash / Bank Money (fn_adminMoney.sqf)
                     "logs"     Admin Logs (fn_adminLogs.sqf)
+                    "kills"    Killfeed Logs (fn_adminKillLogs.sqf)
                     "jail"     Jail the selected player (fn_adminJail.sqf)
                     "none"     (Super Admin Menu) hide every admin panel, change nothing else
 */
@@ -46,6 +47,7 @@ private _panels = [
     ["esp",      "STR_Admin_Esp",         [2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2995]],
     ["money",    "STR_Admin_MoneyCash",   [2989,2990,2991,2992]],
     ["logs",     "STR_Admin_Logs",        [2996,2998,2999,3000,3001,3002]],
+    ["kills",    "STR_Admin_KillLogs",    [3015,3016,3017,3018,3020,3021]],
     ["jail",     "STR_Admin_Jail",        [3005,3006,3007,3008,3009,3010,3011,3012,3013,3014]]
 ];
 private _known = (_panels findIf {(_x select 0) isEqualTo _panel}) > -1;
@@ -68,6 +70,7 @@ life_admin_envMode = _panel isEqualTo "env";
 life_admin_pitemsMode = _panel isEqualTo "pitems";
 life_admin_espMode = _panel isEqualTo "esp";
 life_admin_logsMode = _panel isEqualTo "logs";
+life_admin_killLogsMode = _panel isEqualTo "kills";
 life_admin_jailMode = _panel isEqualTo "jail";
 if !(_panel isEqualTo "money") then {life_admin_moneyMode = "";}; //Set to "cash" / "bank" by fn_adminMoney.sqf before opening
 
