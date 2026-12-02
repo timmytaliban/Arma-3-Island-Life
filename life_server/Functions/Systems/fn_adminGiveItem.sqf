@@ -13,7 +13,7 @@
         2: STRING - Virtual item class
         3: NUMBER - Amount
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 
 params [
     ["_admin",objNull,[objNull]],

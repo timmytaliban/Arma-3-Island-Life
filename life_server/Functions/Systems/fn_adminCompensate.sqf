@@ -15,7 +15,7 @@
         2: NUMBER - Amount
         3: STRING - "cash" or "bank"
 */
-#define MIN_ADMIN_LEVEL 2
+#define MIN_ADMIN_LEVEL 1
 
 params [
     ["_admin",objNull,[objNull]],

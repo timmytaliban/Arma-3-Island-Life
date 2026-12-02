@@ -7,10 +7,9 @@
     way a cop does (fn_restrainAction.sqf / fn_restrain.sqf). If they're
     already restrained, unrestrains them instead (fn_unrestrain.sqf).
 */
-if (FETCH_CONST(life_adminlevel) < 3) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
+if (FETCH_CONST(life_adminlevel) < 1) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
 
-private _unit = lbData[2902,lbCurSel (2902)];
-_unit = call compile format ["%1", _unit];
+private _unit = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 if (isNil "_unit" || {isNull _unit}) exitWith {hint localize "STR_ANOTF_SelectPlayer";};
 if (_unit isEqualTo player) exitWith {hint localize "STR_ANOTF_Error";};
 if (!alive _unit) exitWith {hint localize "STR_ANOTF_PlayerDead";};

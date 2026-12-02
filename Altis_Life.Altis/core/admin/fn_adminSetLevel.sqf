@@ -18,7 +18,7 @@
                     "set"     Set the level chosen in the dropdown
         1: STRING - "cop" (BLUFOR, coplevel) or "med" (INDEP, mediclevel)
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1
 //Highest level per side (database: coplevel 0-7, mediclevel 0-5)
 #define MAX_LEVEL(SIDE) ([5,7] select (SIDE isEqualTo "cop"))
 
@@ -31,9 +31,7 @@ if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR
 if !(_side in ["cop","med"]) exitWith {};
 
 private _info = _display displayCtrl 2935;
-private _target = lbData [2902,lbCurSel 2902];
-_target = if (_target isEqualTo "") then {objNull} else {call compile format ["%1",_target]};
-if (isNil "_target") then {_target = objNull;};
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 
 switch (_mode) do {
     case "toggle": {

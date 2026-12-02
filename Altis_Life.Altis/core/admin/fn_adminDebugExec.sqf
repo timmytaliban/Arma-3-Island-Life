@@ -14,7 +14,7 @@
     Server / Global are sent to TON_fnc_adminDebugExec, which checks your
     admin level in the database first and logs what was run.
 */
-#define MIN_ADMIN_LEVEL 5
+#define MIN_ADMIN_LEVEL 3
 
 disableSerialization;
 params [["_mode","",[""]]];

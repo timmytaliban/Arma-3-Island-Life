@@ -11,7 +11,7 @@
         0: OBJECT - The admin's unit
         1: OBJECT - The player to heal
 */
-#define MIN_ADMIN_LEVEL 3
+#define MIN_ADMIN_LEVEL 1
 
 params [
     ["_admin",objNull,[objNull]],

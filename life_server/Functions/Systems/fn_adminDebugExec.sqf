@@ -12,7 +12,7 @@
         1: STRING - Code to run
         2: STRING - "server" or "global"
 */
-#define MIN_ADMIN_LEVEL 5
+#define MIN_ADMIN_LEVEL 3
 #define MAX_RESULT_LENGTH 5000
 
 params [

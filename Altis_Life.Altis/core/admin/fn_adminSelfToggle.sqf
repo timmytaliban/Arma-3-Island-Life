@@ -12,7 +12,7 @@
                     "recoil"  No Recoil: no recoil and no weapon sway
                     "stamina" No Stamina: no fatigue or stamina drain
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 
 params [["_mode","",[""]]];
 

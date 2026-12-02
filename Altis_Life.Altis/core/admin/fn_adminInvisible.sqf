@@ -8,7 +8,7 @@
     for every player, including ones who join later. The server checks the
     admin level in the database before hiding anyone.
 */
-if (FETCH_CONST(life_adminlevel) < 4) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
+if (FETCH_CONST(life_adminlevel) < 2) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
 
 private _hide = !(isObjectHidden player);
 [player,_hide] remoteExec ["TON_fnc_adminInvisible",RSERV];

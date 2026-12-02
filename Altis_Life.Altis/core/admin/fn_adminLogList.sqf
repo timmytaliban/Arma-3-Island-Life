@@ -13,4 +13,4 @@ params [["_logs",[],[[]]]];
 
 if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
 life_admin_logData = _logs;
-if (life_admin_logsMode && {!isNull (findDisplay 2900)}) then {["fill"] call life_fnc_adminLogs;};
+if (life_admin_logsMode && {!isNull (([] call life_fnc_adminDisplay))}) then {["fill"] call life_fnc_adminLogs;};

@@ -20,7 +20,7 @@
                     "tick"    A row was double-clicked: tick / untick it
                     "remove"  Remove the ticked items
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 #define TICK_ON "\A3\ui_f\data\GUI\RscCommon\RscCheckBox\CheckBox_checked_ca.paa"
 #define TICK_OFF "\A3\ui_f\data\GUI\RscCommon\RscCheckBox\CheckBox_unchecked_ca.paa"
 
@@ -32,9 +32,7 @@ if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 
 private _list = _display displayCtrl 2961;
-private _target = lbData [2902,lbCurSel 2902];
-_target = if (_target isEqualTo "") then {objNull} else {call compile format ["%1",_target]};
-if (isNil "_target") then {_target = objNull;};
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 
 switch (_mode) do {
     case "toggle": {

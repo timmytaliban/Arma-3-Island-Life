@@ -31,7 +31,7 @@ _packet pushBack _array;
 
 switch (playerSide) do {
     case civilian: {
-        _packet pushBack life_is_arrested;
+        _packet pushBack (life_is_arrested && {!life_admin_jailed}); //Police jail only (an admin jail is saved on its own: admin_jail table)
         _packet pushBack _alive;
         _packet pushBack _position;
     };

@@ -17,7 +17,7 @@
                     "set"     Blacklist the selected player
                     "remove"  Remove the selected player's blacklist
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1
 
 disableSerialization;
 params [["_mode","",[""]]];
@@ -27,9 +27,7 @@ if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 
 private _info = _display displayCtrl 2923;
-private _target = lbData [2902,lbCurSel 2902];
-_target = if (_target isEqualTo "") then {objNull} else {call compile format ["%1",_target]};
-if (isNil "_target") then {_target = objNull;};
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 
 switch (_mode) do {
     case "toggle": {

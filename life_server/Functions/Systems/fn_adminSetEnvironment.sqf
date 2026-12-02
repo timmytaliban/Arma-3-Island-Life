@@ -15,7 +15,7 @@
         4: NUMBER - Lightning (0 - 1), -1 = no change
         5: NUMBER - Wind strength (0 - 1), -1 = no change
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 
 params [
     ["_unit",objNull,[objNull]],

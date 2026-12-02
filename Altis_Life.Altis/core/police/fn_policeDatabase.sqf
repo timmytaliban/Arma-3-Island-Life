@@ -63,7 +63,7 @@ switch (_mode) do {
         private _rows = if (life_police_dbList isEqualTo "wanted") then {
             life_police_dbWanted apply {[_x select 0, _x select 1, _x select 1]}
         } else {
-            (playableUnits select {isPlayer _x}) apply {
+            (playableUnits select {isPlayer _x && {!(side _x isEqualTo west)}}) apply { //Civilians and medics (not cops)
                 private _name = _x getVariable ["realname",name _x];
                 private _side = switch (side _x) do {case west: {"Cop"}; case civilian: {"Civ"}; case independent: {"Medic"}; default {"Unknown"};};
                 [getPlayerUID _x, _name, format ["%1 - %2",_name,_side]]

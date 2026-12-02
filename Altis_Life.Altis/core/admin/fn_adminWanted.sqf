@@ -8,7 +8,7 @@
     or pardoning someone announces it to the whole server
     (fn_wantedAddP.sqf / fn_pardon.sqf). Admin mode ends when the menu closes.
 */
-#define MIN_ADMIN_LEVEL 3
+#define MIN_ADMIN_LEVEL 1
 
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
 

@@ -17,12 +17,12 @@
                     "lightslider" / "windslider"  Lightning / Wind slider moved, update its label
                     "lightning" / "wind"          Set lightning / wind to its slider's value
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 
 disableSerialization;
 params [["_mode","",[""]],["_value",0,[0]]];
 
-private _display = findDisplay 2900;
+private _display = ([] call life_fnc_adminDisplay);
 if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 

@@ -98,7 +98,16 @@ class Life_Client_Core {
         class adminCommandList {};
         class adminCompReceive {};
         class adminEnvironment {};
+        class adminCommands {};
+        class adminDisplay {};
+        class adminGearClasses {};
+        class adminInvText {};
+        class adminTarget {};
         class adminEsp {};
+        class adminJail {};
+        class adminJailReceive {};
+        class adminJailInfo {};
+        class adminJailRelease {};
         class adminLog {};
         class adminLogList {};
         class adminLogs {};
@@ -275,6 +284,28 @@ class Life_Client_Core {
         class stripDownPlayer {};
         class whereAmI {};
         class moveIn {};
+    };
+
+    //Super Admin Menu (admin level 5)
+    class SuperAdmin {
+        file = "core\admin\superadmin";
+        class saCommandList {};
+        class saExecute {};
+        class saPlayerInfo {};
+        class saPlayerList {};
+        class saPanelData {};
+        class saSetPanel {};
+        class saLicenses {};
+        class saItems {};
+        class saSpawner {};
+        class saEdit {};
+        class saVehicles {};
+        class saHouses {};
+        class saHouseRemoved {};
+        class saGangs {};
+        class saGangsData {};
+        class saStatus {};
+        class superAdminMenu {};
     };
 
     //Timed item effects (config\Config_Buffs.hpp)

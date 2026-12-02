@@ -7,7 +7,7 @@
     drawn in the 3D world, seen through walls and terrain, each with a dot
     and its distance. Only you see them. Stays on after you close the menu.
 
-        Players        Green   Their name, just above the head     (not you)
+        Players        Green   Their name, on the centre of their body   (not you)
         Vehicles       Blue    "Vehicle (Hatchback)", on the middle of the vehicle
                                (cars, air, boats, static weapons)
         Objects        Yellow  Gear on the ground: what's in it, e.g. "MX 6.5 mm, Combat Fatigues +2"
@@ -28,7 +28,7 @@
                     "set"      Use the distance typed in the box
                     "alloff"   Untick everything (ESP off)
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 #define MIN_DIST 50
 #define MAX_DIST 4000
 #define CHECK_IDCS [2976,2978,2980,2982]
@@ -37,7 +37,7 @@ disableSerialization;
 params [["_mode","",[""]],["_value",0,[0]],["_on",false,[false]]];
 
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
-private _display = findDisplay 2900;
+private _display = ([] call life_fnc_adminDisplay);
 
 //Starts / stops the scan loop and the Draw3D handler to match the checkboxes
 private _fnc_update = {
@@ -94,11 +94,11 @@ private _fnc_update = {
                     life_admin_esp params ["_players","_vehicles","_objects","_vItems"];
                     private _cache = [];
 
-                    //Players (green), just above the head
+                    //Players (green), on the centre of the body
                     if (_players) then {
                         {
                             if (alive _x && {!(_x isEqualTo player)} && {!(_x isKindOf "HeadlessClient_F")} && {(_x distance _origin) <= _max}) then {
-                                _cache pushBack [_x,[0.2,1,0.2,1],_x getVariable ["realname",name _x],2.0];
+                                _cache pushBack [_x,[0.2,1,0.2,1],_x getVariable ["realname",name _x],0]; //Centre of the body (like vehicles)
                             };
                         } forEach allPlayers;
                     };

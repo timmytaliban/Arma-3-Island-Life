@@ -3,7 +3,7 @@
     File: fn_adminLogs.sqf
 
     Description:
-    The admin menu's Admin Logs panel (centre column), admin level 5.
+    The admin menu's Admin Logs panel (centre column), admin level 3+.
     Shows the admin actions logged since the server started (newest first,
     the last 500), the same ones written to the server RPT as [ADMIN LOG].
     Type in the search box to filter (admin, action, target or details).
@@ -11,7 +11,7 @@
     Lines in red were REJECTED (sent by someone who isn't an admin).
 
     The logs come from the server (TON_fnc_adminLogRequest, which checks
-    level 5 in the database) into life_admin_logData (fn_adminLogList.sqf).
+    the level in the database) into life_admin_logData (fn_adminLogList.sqf).
 
     PARAMETERS:
         0: STRING - "toggle"  Open / close the panel (asks the server for the logs)
@@ -19,12 +19,12 @@
                     "fill"    Fill the list from life_admin_logData using the search box
                     "select"  Show the selected line in full
 */
-#define MIN_ADMIN_LEVEL 5
+#define MIN_ADMIN_LEVEL 3
 
 disableSerialization;
 params [["_mode","",[""]]];
 
-private _display = findDisplay 2900;
+private _display = ([] call life_fnc_adminDisplay);
 if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 

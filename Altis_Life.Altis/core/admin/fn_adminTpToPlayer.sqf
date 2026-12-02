@@ -7,10 +7,9 @@
     If that player is in a vehicle with a free seat, the admin is put in it;
     otherwise the admin is placed next to them.
 */
-if (FETCH_CONST(life_adminlevel) < 3) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
+if (FETCH_CONST(life_adminlevel) < 1) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
 
-private _target = lbData[2902,lbCurSel (2902)];
-_target = call compile format ["%1", _target];
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 if (isNil "_target" || {isNull _target}) exitWith {hint localize "STR_ANOTF_SelectPlayer";};
 if (_target == player) exitWith {hint localize "STR_ANOTF_Error";};
 

@@ -19,6 +19,9 @@ if (FETCH_CONST(life_adminlevel) < 1) exitWith {closeDialog 0;};
 //Start on the player info panel (Virtual Items / License panels hidden)
 ["info"] call life_fnc_adminSetPanel;
 
+//Super Admin Menu button in the title bar: admin level 5 only
+CONTROL(2900,3004) ctrlShow (FETCH_CONST(life_adminlevel) >= 4); //Super Admin Menu level (fn_superAdminMenu.sqf)
+
 //Commands
 [] call life_fnc_adminCommandList;
 

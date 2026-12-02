@@ -27,7 +27,7 @@ params [
     ["_justification","",[""]]
 ];
 
-if (isNull _cop || {!(side _cop isEqualTo west)} || {isNull _target} || {!isPlayer _target}) exitWith {};
+if (isNull _cop || {!(side _cop isEqualTo west)} || {isNull _target} || {!isPlayer _target} || {!(side _target isEqualTo civilian)}) exitWith {}; //Civilians only (their game holds their civilian licenses)
 if (isRemoteExecuted && {!(remoteExecutedOwner isEqualTo (owner _cop))}) exitWith {};
 if !(_mode in ["query","revoke"]) exitWith {};
 

@@ -19,23 +19,21 @@ if (_code isEqualTo "") exitWith {};
 
 //For the log: which section, its name, and its on / off condition (fn_adminCommandList.sqf)
 (life_admin_cmdMeta param [_index,[-1,"",""]]) params ["_section","_name","_isOn"];
-private _target = objNull;
-if (_section isEqualTo 0) then { //Commands act on the selected player
-    private _data = lbData [2902,lbCurSel 2902];
-    if !(_data isEqualTo "") then {_target = call compile format ["%1",_data];};
-    if (isNil "_target") then {_target = objNull;};
-};
+//Commands that act on the selected player (the Player section, except Markers)
+private _targeted = _section isEqualTo 0 && {!(_name isEqualTo "STR_Admin_Markers")};
+private _target = if (_targeted) then {[] call life_fnc_adminTarget} else {objNull};
 
 call compile _code;
 
-//Log it in the server RPT: "[ADMIN LOG] Admin: ... | Action: Heal Player | Target: ..."
-//Toggles (Admin Powers) say ON / OFF, panels (Menus) say Opened / Closed
+//Log it in the server RPT: "[ADMIN LOG] Admin: ... | Action: Heal | Target: ..."
+//On / off toggles say ON / OFF, panels say Opened / Closed
+private _toggles = ["STR_Admin_Markers","STR_Admin_Invisible","STR_Admin_Fly","STR_Admin_God","STR_Admin_InfAmmo","STR_Admin_NoRecoil","STR_Admin_NoStamina"];
 private _details = "";
-if (!(_isOn isEqualTo "") && {_section in [1,2]}) then {
+if !(_isOn isEqualTo "") then {
     private _on = call compile _isOn;
-    _details = if (_section isEqualTo 1) then {["OFF","ON"] select _on} else {["Closed","Opened"] select _on};
+    _details = if (_name in _toggles) then {["OFF","ON"] select _on} else {["Closed","Opened"] select _on};
 };
-if (_section isEqualTo 0 && {isNull _target}) then {_details = "No player selected";};
+if (_targeted && {isNull _target}) then {_details = "No player selected";};
 if !(_name isEqualTo "") then {[_name,_target,_details] call life_fnc_adminLog;};
 
 //If the menu is still open, refresh the list so toggles (God Mode etc.) show their new colour

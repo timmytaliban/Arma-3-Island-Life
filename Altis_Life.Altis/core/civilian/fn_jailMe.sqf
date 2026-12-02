@@ -14,6 +14,8 @@ params [
 
 private _esc = false;
 private _bail = false;
+private _adminRel = false; //Released by an admin (fn_adminJailRelease.sqf)
+life_admin_release = false;
 private _time = time + (LIFE_SETTINGS(getNumber,"jail_timeMultiplier") * 60);
 
 if (_bad) then {
@@ -53,6 +55,10 @@ for "_i" from 0 to 1 step 0 do {
         _esc = true;
     };
 
+    if (life_admin_release) exitWith {
+        _adminRel = true;
+    };
+
     if (life_bail_paid) exitWith {
         _bail = true;
     };
@@ -64,6 +70,14 @@ for "_i" from 0 to 1 step 0 do {
 
 
 switch (true) do {
+    case (_adminRel): {
+        //Released by an admin: out, wanted record unchanged
+        life_is_arrested = false;
+        life_admin_release = false;
+        hint localize "STR_NOTF_AdminPoliceReleased";
+        player setPos (getMarkerPos "jail_release");
+        [5] call SOCK_fnc_updatePartial;
+    };
     case (_bail): {
         life_is_arrested = false;
         life_bail_paid = false;

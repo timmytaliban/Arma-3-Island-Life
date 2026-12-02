@@ -2,6 +2,7 @@
     Master UI Resource File
 */
 #include "common.hpp"
+#include "admin_panel_bases.hpp"
 #include "shop_items.hpp"
 #include "player_inv.hpp"
 #include "gang.hpp"
@@ -12,6 +13,7 @@
 #include "shops.hpp"
 #include "hud_stats.hpp"
 #include "admin_menu.hpp"
+#include "superadmin_menu.hpp"
 #include "cell_phone.hpp"
 #include "wanted_list.hpp"
 #include "ticket.hpp"

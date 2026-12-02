@@ -66,6 +66,13 @@ class CfgFunctions {
             class adminLog {};
             class adminLogWrite {};
             class adminLogRequest {};
+            class adminJail {};
+            class adminJailCheck {};
+            class adminJailStatus {};
+            class saPlayerInfo {};
+            class saPlayerList {};
+            class saPlayerEdit {};
+            class saGangs {};
             class adminSetEnvironment {};
             class adminCompensate {};
             class adminSetMoney {};

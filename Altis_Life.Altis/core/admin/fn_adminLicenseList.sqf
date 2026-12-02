@@ -12,14 +12,18 @@
     PARAMETERS:
         0: OBJECT - The player
         1: ARRAY  - [[license class, has it], ...]
+        2: STRING - Side the licenses are for ("civ", "cop", "med")
+        3: BOOL   - true = read from the database (they aren't playing that side right now)
 */
 disableSerialization;
 params [
     ["_target",objNull,[objNull]],
-    ["_entries",[],[[]]]
+    ["_entries",[],[[]]],
+    ["_flag","",[""]],
+    ["_fromDb",false,[false]]
 ];
 
-if (!life_admin_licenseMode || {!(_target isEqualTo life_admin_licTarget)}) exitWith {}; //Panel closed / another player selected
+if (!life_admin_licenseMode || {!(_target isEqualTo life_admin_licTarget)} || {!(_flag isEqualTo life_admin_licSide)}) exitWith {}; //Panel closed / another player or side selected
 private _display = findDisplay 2900;
 if (isNull _display) exitWith {};
 private _list = _display displayCtrl 2919;
@@ -41,6 +45,12 @@ _current sort true;
 _available sort true;
 
 lbClear _list;
+//Not playing that side right now: changes are saved for when they do
+if (_fromDb) then {
+    private _index = _list lbAdd localize "STR_Admin_LicenseOtherSide";
+    _list lbSetData [_index,""];
+    _list lbSetColor [_index,[1,0.8,0.3,1]];
+};
 {
     _x params ["_header","_licenses","_has"];
     private _index = _list lbAdd format ["- %1 -",localize _header];

@@ -14,7 +14,7 @@
                     "give"   Give the selected item & amount to the player selected on the right
                              (goes through the server, TON_fnc_adminGiveItem; only given if it all fits)
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 disableSerialization;
 params [["_mode","",[""]]];
 
@@ -88,8 +88,7 @@ switch (_mode) do {
             hint format [localize "STR_ANOTF_VItemSpawned",_amount,_itemName];
             ["STR_Admin_VItems",objNull,format ["Spawned %1x %2 at grid %3",_amount,_item,mapGridPosition player]] call life_fnc_adminLog;
         } else {
-            private _target = lbData [2902,lbCurSel 2902];
-            _target = call compile format ["%1",_target];
+            private _target = [] call life_fnc_adminTarget;
             if (isNil "_target" || {isNull _target}) exitWith {hint localize "STR_ANOTF_SelectPlayer";};
             [player,_target,_item,_amount] remoteExec ["TON_fnc_adminGiveItem",RSERV];
         };

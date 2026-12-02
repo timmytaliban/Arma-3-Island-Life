@@ -12,7 +12,7 @@
         0: OBJECT - The admin's unit
         1: BOOL   - true = hide, false = unhide
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 
 params [
     ["_unit",objNull,[objNull]],

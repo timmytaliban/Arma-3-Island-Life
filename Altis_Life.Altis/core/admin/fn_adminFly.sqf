@@ -21,7 +21,7 @@
     PARAMETERS:
         0: STRING - "toggle" (default) or "off"
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 #define FLY_SPEED 12        //Metres per second
 #define FLY_FAST 4          //Speed multiplier while holding Shift
 #define FLY_KEYS [17,31,30,32,57,46,42] //DIK: W, S, A, D, Space, C, Left Shift

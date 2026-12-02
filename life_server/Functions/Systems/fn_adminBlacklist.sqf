@@ -14,7 +14,7 @@
         1: OBJECT - The player
         2: STRING - "query", "set" or "remove"
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1
 
 params [
     ["_admin",objNull,[objNull]],

@@ -7,7 +7,7 @@
     Teleport to chosen position. Opens the map; clicking on it teleports you
     (fn_teleport.sqf). Closing the map without clicking cancels the teleport.
 */
-if (FETCH_CONST(life_adminlevel) < 3) exitWith {closeDialog 0;};
+if (FETCH_CONST(life_adminlevel) < 2) exitWith {closeDialog 0;};
 
 closeDialog 0;
 

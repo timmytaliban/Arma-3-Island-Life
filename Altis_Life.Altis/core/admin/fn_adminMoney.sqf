@@ -29,9 +29,7 @@ private _display = findDisplay 2900;
 if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 
-private _target = lbData [2902,lbCurSel 2902];
-_target = if (_target isEqualTo "") then {objNull} else {call compile format ["%1",_target]};
-if (isNil "_target") then {_target = objNull;};
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 
 //Who's selected and their current amount
 private _fnc_showInfo = {

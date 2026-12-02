@@ -26,10 +26,20 @@ class life_admin_menu {
         class Life_RscTitleBackground: Life_RscText {
             idc = -1;
             colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", "(profilenamespace getvariable ['GUI_BCG_RGB_A',0.7])"};
-            text = "$STR_Admin_Title";
+            text = "";
             x = 0.2675 * safezoneW + safezoneX;
             y = 0.16 * safezoneH + safezoneY;
             w = 0.465 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        //Title text, left end of the title bar (the Super Admin Menu button follows it)
+        class Life_RscTitleText: Life_RscText {
+            idc = -1;
+            text = "$STR_Admin_Title";
+            x = 0.2675 * safezoneW + safezoneX;
+            y = 0.16 * safezoneH + safezoneY;
+            w = 0.065 * safezoneW;
             h = 0.022 * safezoneH;
         };
 
@@ -315,203 +325,6 @@ class life_admin_menu {
             tooltip = "$STR_Admin_LicenseClose_Tip";
         };
 
-        //Centre (Comp mode): give money to yourself or the player selected on the right.
-        //Hidden until the Comp command is run (fn_adminCompensate.sqf)
-        class CompInfo_Admin: BlacklistInfo_Admin {
-            idc = 2940;
-            h = 0.1 * safezoneH;
-        };
-
-        class CompAmount_Admin: Life_RscEdit {
-            idc = 2939;
-            text = "";
-            tooltip = "$STR_Admin_Amount";
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.325 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.03 * safezoneH;
-        };
-
-        class CompSelf_Admin: VItemClose_Admin {
-            idc = 2941;
-            text = "$STR_Admin_CompSelf";
-            tooltip = "$STR_Admin_CompSelf_Tip";
-            onButtonClick = "[""self""] spawn life_fnc_adminCompensate;";
-            y = 0.365 * safezoneH + safezoneY;
-        };
-
-        class CompCash_Admin: CompSelf_Admin {
-            idc = 2942;
-            text = "$STR_Admin_CompCash";
-            tooltip = "$STR_Admin_CompCash_Tip";
-            onButtonClick = "[""cash""] spawn life_fnc_adminCompensate;";
-            y = 0.4 * safezoneH + safezoneY;
-        };
-
-        class CompBank_Admin: CompSelf_Admin {
-            idc = 2943;
-            text = "$STR_Admin_CompBank";
-            tooltip = "$STR_Admin_CompBank_Tip";
-            onButtonClick = "[""bank""] spawn life_fnc_adminCompensate;";
-            y = 0.435 * safezoneH + safezoneY;
-        };
-
-        class CompClose_Admin: VItemClose_Admin {
-            idc = 2944;
-        };
-
-        //Centre (Weather / Time mode). Hidden until the Weather / Time command is run (fn_adminEnvironment.sqf)
-        class EnvWeatherHeader_Admin: Life_RscText {
-            idc = 2945;
-            colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
-            text = "$STR_Admin_Weather";
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.215 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.022 * safezoneH;
-        };
-
-        class EnvClear_Admin: VItemSpawn_Admin {
-            idc = 2946;
-            text = "$STR_Admin_Weather_Clear";
-            tooltip = "";
-            onButtonClick = "[""weather"",0] call life_fnc_adminEnvironment;";
-            y = 0.242 * safezoneH + safezoneY;
-        };
-
-        class EnvOvercast_Admin: EnvClear_Admin {
-            idc = 2947;
-            text = "$STR_Admin_Weather_Overcast";
-            onButtonClick = "[""weather"",1] call life_fnc_adminEnvironment;";
-            x = 0.5025 * safezoneW + safezoneX;
-        };
-
-        class EnvRain_Admin: EnvClear_Admin {
-            idc = 2948;
-            text = "$STR_Admin_Weather_Rain";
-            onButtonClick = "[""weather"",2] call life_fnc_adminEnvironment;";
-            y = 0.277 * safezoneH + safezoneY;
-        };
-
-        class EnvStorm_Admin: EnvClear_Admin {
-            idc = 2949;
-            text = "$STR_Admin_Weather_Storm";
-            onButtonClick = "[""weather"",3] call life_fnc_adminEnvironment;";
-            x = 0.5025 * safezoneW + safezoneX;
-            y = 0.277 * safezoneH + safezoneY;
-        };
-
-        class EnvTimeHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2950;
-            text = "$STR_Admin_Time";
-            y = 0.538 * safezoneH + safezoneY;
-        };
-
-        class EnvTimeSlider_Admin: life_RscXSliderH {
-            idc = 2951;
-            text = "";
-            onSliderPosChanged = "[""slider"",_this select 1] call life_fnc_adminEnvironment;";
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.565 * safezoneH + safezoneY;
-            w = 0.11 * safezoneW;
-            h = 0.028 * safezoneH;
-        };
-
-        class EnvTimeValue_Admin: Life_RscText {
-            idc = 2952;
-            text = "00:00";
-            style = 2; //centred
-            x = 0.512 * safezoneW + safezoneX;
-            y = 0.565 * safezoneH + safezoneY;
-            w = 0.04 * safezoneW;
-            h = 0.028 * safezoneH;
-        };
-
-        class EnvTimeSet_Admin: EnvClear_Admin {
-            idc = 2953;
-            text = "$STR_Admin_Set";
-            onButtonClick = "[""time""] call life_fnc_adminEnvironment;";
-            x = 0.555 * safezoneW + safezoneX;
-            y = 0.565 * safezoneH + safezoneY;
-            w = 0.045 * safezoneW;
-        };
-
-        class EnvFogHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2954;
-            text = "$STR_Admin_Fog";
-            y = 0.317 * safezoneH + safezoneY;
-        };
-
-        class EnvFogSlider_Admin: EnvTimeSlider_Admin {
-            idc = 2955;
-            onSliderPosChanged = "[""fogslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.344 * safezoneH + safezoneY;
-        };
-
-        class EnvFogValue_Admin: EnvTimeValue_Admin {
-            idc = 2956;
-            text = "0%";
-            y = 0.344 * safezoneH + safezoneY;
-        };
-
-        class EnvFogSet_Admin: EnvTimeSet_Admin {
-            idc = 2957;
-            onButtonClick = "[""fog""] call life_fnc_adminEnvironment;";
-            y = 0.344 * safezoneH + safezoneY;
-        };
-
-        class EnvLightHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2967;
-            text = "$STR_Admin_Lightning";
-            y = 0.384 * safezoneH + safezoneY;
-        };
-
-        class EnvLightSlider_Admin: EnvTimeSlider_Admin {
-            idc = 2968;
-            onSliderPosChanged = "[""lightslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.411 * safezoneH + safezoneY;
-        };
-
-        class EnvLightValue_Admin: EnvTimeValue_Admin {
-            idc = 2969;
-            text = "0%";
-            y = 0.411 * safezoneH + safezoneY;
-        };
-
-        class EnvLightSet_Admin: EnvTimeSet_Admin {
-            idc = 2970;
-            onButtonClick = "[""lightning""] call life_fnc_adminEnvironment;";
-            y = 0.411 * safezoneH + safezoneY;
-        };
-
-        class EnvWindHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2971;
-            text = "$STR_Admin_Wind";
-            y = 0.451 * safezoneH + safezoneY;
-        };
-
-        class EnvWindSlider_Admin: EnvTimeSlider_Admin {
-            idc = 2972;
-            onSliderPosChanged = "[""windslider"",_this select 1] call life_fnc_adminEnvironment;";
-            y = 0.478 * safezoneH + safezoneY;
-        };
-
-        class EnvWindValue_Admin: EnvTimeValue_Admin {
-            idc = 2973;
-            text = "0%";
-            y = 0.478 * safezoneH + safezoneY;
-        };
-
-        class EnvWindSet_Admin: EnvTimeSet_Admin {
-            idc = 2974;
-            onButtonClick = "[""wind""] call life_fnc_adminEnvironment;";
-            y = 0.478 * safezoneH + safezoneY;
-        };
-
-        class EnvClose_Admin: VItemClose_Admin {
-            idc = 2958;
-        };
-
         //Centre (Player Virtual Items mode): the selected player's virtual items with tick boxes
         //(double-click to tick), a quantity, a short justification and Remove.
         //Hidden until the Player Virtual Items command is run (fn_adminPlayerItems.sqf)
@@ -561,200 +374,14 @@ class life_admin_menu {
             idc = 2964;
         };
 
-        //Centre (ESP mode): tick what to show, distance (slider or typed), All Off.
-        //Hidden until the ESP command is run (fn_adminEsp.sqf)
-        class EspShowHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2975;
-            text = "$STR_Admin_EspShow";
-            y = 0.215 * safezoneH + safezoneY;
-        };
-
-        class EspPlayersCheck_Admin: Life_Checkbox {
-            idc = 2976;
-            onCheckedChanged = "[""check"",0,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
-            x = 0.402 * safezoneW + safezoneX;
-            y = 0.245 * safezoneH + safezoneY;
-            w = 0.0225 * safezoneH;
-            h = 0.03 * safezoneH;
-        };
-
-        class EspPlayersLabel_Admin: Life_RscText {
-            idc = 2977;
-            text = "$STR_Admin_EspPlayers";
-            colorText[] = {0.2,1,0.2,1}; //Green
-            x = 0.402 * safezoneW + safezoneX + 0.026 * safezoneH;
-            y = 0.245 * safezoneH + safezoneY;
-            w = 0.17 * safezoneW;
-            h = 0.03 * safezoneH;
-        };
-
-        class EspVehiclesCheck_Admin: EspPlayersCheck_Admin {
-            idc = 2978;
-            onCheckedChanged = "[""check"",1,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
-            y = 0.28 * safezoneH + safezoneY;
-        };
-
-        class EspVehiclesLabel_Admin: EspPlayersLabel_Admin {
-            idc = 2979;
-            text = "$STR_Admin_EspVehicles";
-            colorText[] = {0.3,0.6,1,1}; //Blue
-            y = 0.28 * safezoneH + safezoneY;
-        };
-
-        class EspObjectsCheck_Admin: EspPlayersCheck_Admin {
-            idc = 2980;
-            onCheckedChanged = "[""check"",2,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
-            y = 0.315 * safezoneH + safezoneY;
-        };
-
-        class EspObjectsLabel_Admin: EspPlayersLabel_Admin {
-            idc = 2981;
-            text = "$STR_Admin_EspObjects";
-            colorText[] = {1,0.9,0.2,1}; //Yellow
-            y = 0.315 * safezoneH + safezoneY;
-        };
-
-        class EspItemsCheck_Admin: EspPlayersCheck_Admin {
-            idc = 2982;
-            onCheckedChanged = "[""check"",3,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
-            y = 0.35 * safezoneH + safezoneY;
-        };
-
-        class EspItemsLabel_Admin: EspPlayersLabel_Admin {
-            idc = 2983;
-            text = "$STR_Admin_EspItems";
-            colorText[] = {1,0.4,0.85,1}; //Pink
-            y = 0.35 * safezoneH + safezoneY;
-        };
-
-        class EspDistHeader_Admin: EnvWeatherHeader_Admin {
-            idc = 2984;
-            text = "$STR_Admin_EspDistance";
-            y = 0.395 * safezoneH + safezoneY;
-        };
-
-        class EspDistSlider_Admin: EnvTimeSlider_Admin {
-            idc = 2985;
-            onSliderPosChanged = "[""slider"",_this select 1] call life_fnc_adminEsp;";
-            y = 0.422 * safezoneH + safezoneY;
-        };
-
-        class EspDistValue_Admin: Life_RscEdit {
-            idc = 2986;
-            text = "1000";
-            maxChars = 4;
-            tooltip = "$STR_Admin_EspDistance_Tip";
-            x = 0.512 * safezoneW + safezoneX;
-            y = 0.422 * safezoneH + safezoneY;
-            w = 0.04 * safezoneW;
-            h = 0.028 * safezoneH;
-        };
-
-        class EspDistSet_Admin: EnvTimeSet_Admin {
-            idc = 2987;
-            onButtonClick = "[""set""] call life_fnc_adminEsp;";
-            y = 0.422 * safezoneH + safezoneY;
-        };
-
-        class EspAllOff_Admin: VItemClose_Admin {
-            idc = 2988;
-            text = "$STR_Admin_EspAllOff";
-            tooltip = "";
-            onButtonClick = "[""alloff""] call life_fnc_adminEsp;";
-            y = 0.72 * safezoneH + safezoneY;
-        };
-
-        class EspClose_Admin: VItemClose_Admin {
-            idc = 2995;
-        };
-
-        //Centre (Modify Cash / Bank Money mode): selected player's current amount, new amount, Set.
-        //Hidden until Modify Cash Money / Modify Bank Money is run (fn_adminMoney.sqf)
-        class MoneyInfo_Admin: BlacklistInfo_Admin {
-            idc = 2989;
-            h = 0.1 * safezoneH;
-        };
-
-        class MoneyAmount_Admin: CompAmount_Admin {
-            idc = 2990;
-            tooltip = "$STR_Admin_MoneyAmount_Tip";
-        };
-
-        class MoneySet_Admin: CompSelf_Admin {
-            idc = 2991;
-            text = "$STR_Admin_Set";
-            tooltip = "";
-            onButtonClick = "[""set""] call life_fnc_adminMoney;";
-        };
-
-        class MoneyClose_Admin: VItemClose_Admin {
-            idc = 2992;
-        };
-
-        //Centre (Admin Logs mode, level 5): search box, log list (newest first), the selected line in full, Refresh.
-        //Hidden until the Admin Logs command is run (fn_adminLogs.sqf)
-        class LogsSearch_Admin: Life_RscEdit {
-            idc = 2998;
-            text = "";
-            tooltip = "$STR_Admin_LogsSearch_Tip";
-            onKeyUp = "[""fill""] call life_fnc_adminLogs;";
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.215 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.03 * safezoneH;
-        };
-
-        class LogsList_Admin: Life_RscListBox {
-            idc = 2996;
-            text = "";
-            sizeEx = 0.03;
-            onLBSelChanged = "[""select""] call life_fnc_adminLogs;";
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.25 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.33 * safezoneH;
-        };
-
-        class LogsInfoBg_Admin: Life_RscText {
-            idc = 3002;
-            text = "";
-            colorBackground[] = {0,0,0,0.7};
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.585 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.128 * safezoneH;
-        };
-
-        class LogsInfoGroup_Admin: Life_RscControlsGroup {
-            idc = 3001;
-            x = 0.4 * safezoneW + safezoneX;
-            y = 0.585 * safezoneH + safezoneY;
-            w = 0.2 * safezoneW;
-            h = 0.128 * safezoneH;
-
-            class Controls {
-                class LogsInfo_Admin: Life_RscStructuredText {
-                    idc = 2997;
-                    text = "";
-                    x = 0;
-                    y = 0;
-                    w = 0.185 * safezoneW;
-                    h = 0.125 * safezoneH;
-                };
-            };
-        };
-
-        class LogsRefresh_Admin: VItemClose_Admin {
-            idc = 2999;
-            text = "$STR_Admin_LogsRefresh";
-            tooltip = "";
-            onButtonClick = "[""refresh""] call life_fnc_adminLogs;";
-            y = 0.72 * safezoneH + safezoneY;
-        };
-
-        class LogsClose_Admin: VItemClose_Admin {
-            idc = 3000;
-        };
+        //Centre: ESP, Comp, Weather / Time, Admin Logs, Jail panels (shared with the Super Admin Menu)
+        #define AP_LEFT 0.4
+        #define AP_WIDTH 0.2
+        #define AP_TOP 0.215
+        #include "admin_panels.hpp"
+        #undef AP_LEFT
+        #undef AP_WIDTH
+        #undef AP_TOP
 
         //Right: scrollable list of online players
         class PlayerList_Admin: Life_RscListBox {
@@ -762,7 +389,7 @@ class life_admin_menu {
             text = "";
             sizeEx = 0.035;
             //Also refreshes the License / Blacklist panel when one is open
-            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;}; if (life_admin_blacklistMode) then {[""refresh""] call life_fnc_adminBlacklist;}; if !(life_admin_levelMode isEqualTo """") then {[""refresh"",life_admin_levelMode] call life_fnc_adminSetLevel;}; if (life_admin_compMode) then {[""select""] spawn life_fnc_adminCompensate;}; if (life_admin_pitemsMode) then {[""refresh""] call life_fnc_adminPlayerItems;}; if !(life_admin_moneyMode isEqualTo """") then {[""select""] call life_fnc_adminMoney;};";
+            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;}; if (life_admin_blacklistMode) then {[""refresh""] call life_fnc_adminBlacklist;}; if !(life_admin_levelMode isEqualTo """") then {[""refresh"",life_admin_levelMode] call life_fnc_adminSetLevel;}; if (life_admin_compMode) then {[""select""] spawn life_fnc_adminCompensate;}; if (life_admin_pitemsMode) then {[""refresh""] call life_fnc_adminPlayerItems;}; if (life_admin_jailMode) then {[""select""] call life_fnc_adminJail;}; if !(life_admin_moneyMode isEqualTo """") then {[""select""] call life_fnc_adminMoney;};";
             x = 0.605 * safezoneW + safezoneX;
             y = 0.215 * safezoneH + safezoneY;
             w = 0.12 * safezoneW;
@@ -787,6 +414,19 @@ class life_admin_menu {
             x = 0.605 * safezoneW + safezoneX;
             y = 0.81 * safezoneH + safezoneY;
             w = 0.12 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+
+        //Title bar, right after the title text: Super Admin Menu (admin level 5 only; hidden for others by fn_adminMenu.sqf)
+        class ButtonSuperAdmin: Life_RscButtonMenu {
+            idc = 3004;
+            text = "$STR_SA_Title";
+            colorBackground[] = {0,0,0,0.5};
+            onButtonClick = "[""open""] call life_fnc_superAdminMenu;";
+            sizeEx = 0.03;
+            x = 0.335 * safezoneW + safezoneX; //Right after the "Admin Menu" title text
+            y = 0.16 * safezoneH + safezoneY;
+            w = 0.0765 * safezoneW;
             h = 0.022 * safezoneH;
         };
 

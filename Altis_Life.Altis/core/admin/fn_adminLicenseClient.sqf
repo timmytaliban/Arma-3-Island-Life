@@ -13,17 +13,21 @@
         0: OBJECT - The admin
         1: STRING - "query", "give" or "remove"
         2: STRING - License class (Config_Licenses.hpp), for give / remove
+        3: STRING - Side the admin picked ("civ", "cop", "med"); ignored if it isn't this player's side now
 */
 params [
     ["_admin",objNull,[objNull]],
     ["_mode","query",[""]],
-    ["_license","",[""]]
+    ["_license","",[""]],
+    ["_side","",[""]],
+    ["_reply","",[""]] //"sa" = reply to the Super Admin Menu (life_fnc_saPanelData)
 ];
 
 if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
 if (isNull _admin) exitWith {};
 
 private _flag = switch (playerSide) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
+if (!(_side isEqualTo "") && {!(_side isEqualTo _flag)}) exitWith {}; //Switched side meanwhile (the server handles other sides)
 
 if (_mode in ["give","remove"]) then {
     //Only licenses for this player's side
@@ -46,4 +50,5 @@ private _entries = [];
     _entries pushBack [configName _x, LICENSE_VALUE(configName _x,_flag)];
 } forEach (format ["getText(_x >> 'side') isEqualTo '%1'",_flag] configClasses (missionConfigFile >> "Licenses"));
 
-[player,_entries] remoteExecCall ["life_fnc_adminLicenseList",_admin];
+if (_reply isEqualTo "sa") exitWith {["licenses",getPlayerUID player,_flag,_entries,false] remoteExecCall ["life_fnc_saPanelData",_admin];};
+[player,_entries,_flag,false] remoteExecCall ["life_fnc_adminLicenseList",_admin];

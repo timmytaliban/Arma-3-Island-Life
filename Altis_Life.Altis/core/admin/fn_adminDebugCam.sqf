@@ -8,7 +8,7 @@
     Only you see it, and your character stays where it is.
     Close it with the camera's own exit (Escape / Backspace).
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2
 
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {closeDialog 0; hint localize "STR_ANOTF_ErrorLevel";};
 

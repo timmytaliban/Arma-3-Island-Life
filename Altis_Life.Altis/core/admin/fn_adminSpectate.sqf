@@ -6,10 +6,9 @@
     Description:
     Spectate the chosen player.
 */
-if (FETCH_CONST(life_adminlevel) < 3) exitWith {closeDialog 0;};
+if (FETCH_CONST(life_adminlevel) < 1) exitWith {closeDialog 0;};
 
-private _unit = lbData[2902,lbCurSel (2902)];
-_unit = call compile format ["%1", _unit];
+private _unit = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 if (isNil "_unit") exitWith {};
 if (isNull _unit) exitWith {};
 if (_unit == player) exitWith {hint localize "STR_ANOTF_Error";};

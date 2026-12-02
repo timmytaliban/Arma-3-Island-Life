@@ -233,6 +233,26 @@ CREATE TABLE IF NOT EXISTS `wanted` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
+
+--
+-- Table structure for table `admin_jail`
+-- Admin menu Jail: who's in admin jail and until when (survives leaving and server restarts)
+--
+
+CREATE TABLE IF NOT EXISTS `admin_jail` (
+    `pid`          VARCHAR(17) NOT NULL,
+    `release_at`   DATETIME NOT NULL,
+    `reason`       VARCHAR(128) NOT NULL DEFAULT '',
+    `admin_name`   VARCHAR(32) NOT NULL DEFAULT '',
+    `insert_time`  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`pid`),
+    CONSTRAINT `FK_players_admin_jail` FOREIGN KEY `fkIdx_players_admin_jail` (`pid`)
+      REFERENCES `players` (`pid`)
+      ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
 --
 -- Creates default user `arma3` with password `changeme` unless it already exists
 -- Granting permissions to user `arma3`, created below

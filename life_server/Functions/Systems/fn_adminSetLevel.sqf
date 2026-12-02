@@ -16,7 +16,7 @@
         2: STRING - "cop" (coplevel) or "med" (mediclevel)
         3: NUMBER - New level, or -1 to just read it
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1
 
 params [
     ["_admin",objNull,[objNull]],

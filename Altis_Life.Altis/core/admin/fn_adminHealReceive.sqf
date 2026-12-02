@@ -3,7 +3,8 @@
     File: fn_adminHealReceive.sqf
 
     Description:
-    Fully heals THIS player: damage, hunger and thirst, and removes being
+    Fully heals THIS player: damage, hunger and thirst, ends any drug / item
+    buffs and debuffs (life_fnc_buffRemove), and removes being
     tazed or restrained. Used by the admin menu:
         - Heal (Self)   calls it directly.
         - Heal Player   goes through the server (TON_fnc_adminHeal, which
@@ -22,6 +23,11 @@ if (!alive player) exitWith {};
 player setDamage 0;
 life_hunger = 100;
 life_thirst = 100;
+
+//Drug / item buffs and debuffs end (Config_Buffs.hpp: stamina, sway, thirst / hunger speed, HUD icons),
+//and any other thirst / hunger speed changes (life_fnc_survivalModifier)
+[] call life_fnc_buffRemove;
+life_survival_mods = [];
 
 //Tazed (fn_tazed.sqf): attached to a ground object with input disabled
 if (life_istazed) then {

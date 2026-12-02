@@ -43,7 +43,7 @@ switch (_mode) do {
     };
 
     case 5: {
-        _packet set[2,life_is_arrested];
+        _packet set[2,life_is_arrested && {!life_admin_jailed}]; //Police jail only (an admin jail is saved on its own: admin_jail table)
     };
 
     case 6: {

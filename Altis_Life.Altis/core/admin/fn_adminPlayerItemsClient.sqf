@@ -22,7 +22,8 @@ params [
     ["_mode","query",[""]],
     ["_classes",[],[[]]],
     ["_amount",0,[0]],
-    ["_justification","",[""]]
+    ["_justification","",[""]],
+    ["_reply","",[""]] //"sa" = reply to the Super Admin Menu (life_fnc_saPanelData)
 ];
 
 if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
@@ -50,4 +51,8 @@ if (_mode isEqualTo "remove" && {_amount > 0}) then {
 //What they have now -> the admin's list
 private _items = ("true" configClasses (missionConfigFile >> "VirtualItems")) apply {[configName _x, ITEM_VALUE(configName _x)]};
 _items = _items select {(_x select 1) > 0};
+if (_reply isEqualTo "sa") exitWith {
+    private _flag = switch (playerSide) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
+    ["items",getPlayerUID player,_flag,_items,false,[life_carryWeight,life_maxWeight]] remoteExecCall ["life_fnc_saPanelData",_admin];
+};
 [player,_items,[life_carryWeight,life_maxWeight]] remoteExecCall ["life_fnc_adminPlayerItemsList",_admin];

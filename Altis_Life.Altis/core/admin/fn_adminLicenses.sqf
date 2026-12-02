@@ -5,8 +5,8 @@
     Description:
     The admin menu's License Menu. Shows the selected player's licenses in
     the centre column: "Current Licenses" (ones they have) and "Available
-    Licenses" (the rest for their side), each A-Z. Select one and press
-    Give / Remove.
+    Licenses" (the rest for their side), each A-Z, for the side they're playing
+    now. Select one and press Give / Remove.
 
     Licenses live on the player's own machine, so every request goes
     through the server (TON_fnc_adminLicense, which checks your admin
@@ -19,7 +19,7 @@
                     "give"    Give the selected license
                     "remove"  Remove the selected license
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 
 disableSerialization;
 params [["_mode","",[""]]];
@@ -29,9 +29,7 @@ if (isNull _display) exitWith {};
 if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
 
 private _list = _display displayCtrl 2919;
-private _target = lbData [2902,lbCurSel 2902];
-_target = if (_target isEqualTo "") then {objNull} else {call compile format ["%1",_target]};
-if (isNil "_target") then {_target = objNull;};
+private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
 
 switch (_mode) do {
     case "toggle": {
@@ -45,8 +43,10 @@ switch (_mode) do {
         life_admin_licTarget = _target;
         if (isNull _target) exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
 
+        //Always the side they're playing (other sides: the Super Admin Menu's License Menu)
+        life_admin_licSide = switch (side _target) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
         _list lbAdd localize "STR_Admin_LicenseLoading";
-        [player,_target,"query",""] remoteExec ["TON_fnc_adminLicense",RSERV];
+        [player,_target,"query","",life_admin_licSide] remoteExec ["TON_fnc_adminLicense",RSERV];
     };
 
     case "give";
@@ -62,6 +62,6 @@ switch (_mode) do {
         if (_mode isEqualTo "remove" && !_owned) exitWith {hint localize "STR_Admin_LicenseDoesntHave";};
 
         life_admin_licTarget = _target;
-        [player,_target,_mode,_license] remoteExec ["TON_fnc_adminLicense",RSERV];
+        [player,_target,_mode,_license,life_admin_licSide] remoteExec ["TON_fnc_adminLicense",RSERV];
     };
 };

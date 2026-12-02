@@ -575,10 +575,10 @@
             <Original>Admin Powers</Original>
         </Key>
         <Key ID="STR_Admin_Header_Commands">
-            <Original>Commands</Original>
+            <Original>Player</Original>
         </Key>
         <Key ID="STR_Admin_Header_Menus">
-            <Original>Menus</Original>
+            <Original>Menu</Original>
         </Key>
         <Key ID="STR_Admin_Fly">
             <Original>Fly Mode</Original>
@@ -641,7 +641,7 @@
             <Original>%1 is already active.</Original>
         </Key>
         <Key ID="STR_Admin_HealPlayer">
-            <Original>Heal Player</Original>
+            <Original>Heal</Original>
         </Key>
         <Key ID="STR_Admin_Kill">
             <Original>Kill</Original>
@@ -693,6 +693,546 @@
         </Key>
         <Key ID="STR_Admin_Environment">
             <Original>Weather / Time Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_JailPoliceStatus">
+            <Original>In police jail:</Original>
+        </Key>
+        <Key ID="STR_Admin_JailAdminStatus">
+            <Original>In admin jail:</Original>
+        </Key>
+        <Key ID="STR_Admin_JailLeft">
+            <Original>%1 left</Original>
+        </Key>
+        <Key ID="STR_Admin_JailBy">
+            <Original>Jailed by:</Original>
+        </Key>
+        <Key ID="STR_Admin_JailOnlineOnly">
+            <Original>They need to be online to be jailed.</Original>
+        </Key>
+        <Key ID="STR_Admin_Release">
+            <Original>Release (Police Jail)</Original>
+        </Key>
+        <Key ID="STR_Admin_Release_Tip">
+            <Original>Let them out of a police jail now (their wanted record isn't changed)</Original>
+        </Key>
+        <Key ID="STR_Admin_Unjail">
+            <Original>Unjail (Admin Jail)</Original>
+        </Key>
+        <Key ID="STR_Admin_Unjail_Tip">
+            <Original>Let them out of an admin jail now</Original>
+        </Key>
+        <Key ID="STR_Admin_ReleaseConfirm">
+            <Original>Release %1 from police jail? Their wanted record isn't changed.</Original>
+        </Key>
+        <Key ID="STR_Admin_UnjailConfirm">
+            <Original>Let %1 out of admin jail?</Original>
+        </Key>
+        <Key ID="STR_Admin_JailNotPoliceJailed">
+            <Original>They're not in a police jail.</Original>
+        </Key>
+        <Key ID="STR_Admin_JailNotAdminJailed">
+            <Original>They're not in an admin jail.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminPoliceReleased">
+            <Original>An admin released you from jail.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminJailUnjailed">
+            <Original>An admin let you out of jail.</Original>
+        </Key>
+        <Key ID="STR_Admin_InfoGang">
+            <Original>Gang:</Original>
+        </Key>
+        <Key ID="STR_Admin_JailTarget">
+            <Original>Player:</Original>
+        </Key>
+        <Key ID="STR_Admin_InvVirtual">
+            <Original>Virtual Inventory</Original>
+        </Key>
+        <Key ID="STR_Admin_InvGear">
+            <Original>Player Inventory</Original>
+        </Key>
+        <Key ID="STR_Admin_InvHat">
+            <Original>Hat</Original>
+        </Key>
+        <Key ID="STR_Admin_InvGlasses">
+            <Original>Glasses</Original>
+        </Key>
+        <Key ID="STR_Admin_InvUniform">
+            <Original>Uniform</Original>
+        </Key>
+        <Key ID="STR_Admin_InvUniformStorage">
+            <Original>Uniform Storage</Original>
+        </Key>
+        <Key ID="STR_Admin_InvVest">
+            <Original>Vest</Original>
+        </Key>
+        <Key ID="STR_Admin_InvVestStorage">
+            <Original>Vest Storage</Original>
+        </Key>
+        <Key ID="STR_Admin_InvBackpack">
+            <Original>Backpack</Original>
+        </Key>
+        <Key ID="STR_Admin_InvBackpackStorage">
+            <Original>Backpack Storage</Original>
+        </Key>
+        <Key ID="STR_Admin_InvWeapons">
+            <Original>Weapons</Original>
+        </Key>
+        <Key ID="STR_Admin_InvOther">
+            <Original>Other Items</Original>
+        </Key>
+        <Key ID="STR_SA_SteamOffline">
+            <Original>Only known while they're online</Original>
+        </Key>
+        <Key ID="STR_SA_InvLive">
+            <Original>Inventory below: live (online, playing this side)</Original>
+        </Key>
+        <Key ID="STR_SA_InvSaved">
+            <Original>Inventory below: as last saved for this side</Original>
+        </Key>
+        <Key ID="STR_Admin_Header_Special">
+            <Original>Special</Original>
+        </Key>
+        <Key ID="STR_Admin_Jail">
+            <Original>Jail</Original>
+        </Key>
+        <Key ID="STR_Admin_JailMinutes">
+            <Original>Minutes (1 - 1440)</Original>
+        </Key>
+        <Key ID="STR_Admin_JailMinutes_Tip">
+            <Original>How long they stay in jail, in minutes</Original>
+        </Key>
+        <Key ID="STR_Admin_JailReason">
+            <Original>Reason</Original>
+        </Key>
+        <Key ID="STR_Admin_JailReason_Tip">
+            <Original>Shown to them while they're in jail</Original>
+        </Key>
+        <Key ID="STR_Admin_JailHelp">
+            <Original>Held at the jail for the time given, then released. Nothing is taken from them and their wanted record isn't changed. Leaving or a server restart doesn't end it: they go back for the time left.</Original>
+        </Key>
+        <Key ID="STR_Admin_JailBadTime">
+            <Original>Minutes must be between 1 and %1.</Original>
+        </Key>
+        <Key ID="STR_Admin_JailNoReason">
+            <Original>Type a reason first.</Original>
+        </Key>
+        <Key ID="STR_Admin_JailConfirm">
+            <Original>Jail %1 for %2 minutes? Reason: %3</Original>
+        </Key>
+        <Key ID="STR_ANOTF_Jailed">
+            <Original>%1 jailed for %2 minutes.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminJailed">
+            <Original>Admin %1 jailed you for %2 minutes.</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminJailTitle">
+            <Original>JAILED BY AN ADMIN</Original>
+        </Key>
+        <Key ID="STR_NOTF_AdminJailReleased">
+            <Original>Your jail time is over. You've been released.</Original>
+        </Key>
+        <Key ID="STR_SA_RemoveMoney">
+            <Original>Remove Money</Original>
+        </Key>
+        <Key ID="STR_SA_RemoveMoney_Tip">
+            <Original>Takes the amount off what they have now (never below 0)</Original>
+        </Key>
+        <Key ID="STR_SA_Title">
+            <Original>Super Admin Menu</Original>
+        </Key>
+        <Key ID="STR_SA_Wanted">
+            <Original>Wanted:</Original>
+        </Key>
+        <Key ID="STR_SA_WrongSideWarn">
+            <Original>Warning: Player is offline or not playing as this side!</Original>
+        </Key>
+        <Key ID="STR_SA_AddMoney">
+            <Original>Add Money</Original>
+        </Key>
+        <Key ID="STR_SA_AddMoney_Tip">
+            <Original>Adds the amount to what they have now</Original>
+        </Key>
+        <Key ID="STR_SA_ToAdminMenu">
+            <Original>Admin Menu</Original>
+        </Key>
+        <Key ID="STR_SA_ManageGangs">
+            <Original>Manage Gangs</Original>
+        </Key>
+        <Key ID="STR_SA_GangNone">
+            <Original>No gangs.</Original>
+        </Key>
+        <Key ID="STR_SA_GangMembers">
+            <Original>Members:</Original>
+        </Key>
+        <Key ID="STR_SA_GangLeader">
+            <Original>Leader:</Original>
+        </Key>
+        <Key ID="STR_SA_GangLeaderTag">
+            <Original>Leader</Original>
+        </Key>
+        <Key ID="STR_SA_GangOnline">
+            <Original>Online</Original>
+        </Key>
+        <Key ID="STR_SA_GangKick">
+            <Original>Kick Player from Gang</Original>
+        </Key>
+        <Key ID="STR_SA_GangPromote">
+            <Original>Promote to Gang Leader</Original>
+        </Key>
+        <Key ID="STR_SA_GangDisband">
+            <Original>Force Disband</Original>
+        </Key>
+        <Key ID="STR_SA_GangSelect">
+            <Original>Select a gang (or one of its members) first.</Original>
+        </Key>
+        <Key ID="STR_SA_GangSelectMember">
+            <Original>Select a gang member first.</Original>
+        </Key>
+        <Key ID="STR_SA_GangKickLeader">
+            <Original>The leader can't be kicked. Promote someone else to leader first, or disband the gang.</Original>
+        </Key>
+        <Key ID="STR_SA_GangAlreadyLeader">
+            <Original>They're already the leader.</Original>
+        </Key>
+        <Key ID="STR_SA_GangDisbandConfirm">
+            <Original>Force disband the gang %1 (%2 members)? It's removed for good, and online members leave it straight away.</Original>
+        </Key>
+        <Key ID="STR_SA_GangKickConfirm">
+            <Original>Kick %1 from the gang %2?</Original>
+        </Key>
+        <Key ID="STR_SA_GangPromoteConfirm">
+            <Original>Make %1 the leader of the gang %2?</Original>
+        </Key>
+        <Key ID="STR_SA_HouseForceSale">
+            <Original>Force Sale</Original>
+        </Key>
+        <Key ID="STR_SA_HouseForceSale_Tip">
+            <Original>Sell the house for them: house, garage and the virtual items in its storage are paid into their bank</Original>
+        </Key>
+        <Key ID="STR_SA_HouseDelete">
+            <Original>Delete</Original>
+        </Key>
+        <Key ID="STR_SA_HouseDelete_Tip">
+            <Original>Remove the house and everything in its storage, without paying them</Original>
+        </Key>
+        <Key ID="STR_SA_HouseSellConfirm">
+            <Original>Force sell %1 (grid %2)? The house, its garage and the virtual items in its storage are paid into the owner's bank. The storage boxes and everything in them are removed.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseDeleteConfirm">
+            <Original>DELETE %1 (grid %2)? The owner loses the house, its garage and its storage boxes with everything in them, and is NOT paid anything. This can't be undone.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseSoldDone">
+            <Original>House force sold. The owner was paid $%1.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseDeletedDone">
+            <Original>House deleted. The owner was not paid.</Original>
+        </Key>
+        <Key ID="STR_NOTF_SAHouseSold">
+            <Original>Admin %1 sold one of your houses. $%2 was paid into your bank.</Original>
+        </Key>
+        <Key ID="STR_NOTF_SAHouseDeleted">
+            <Original>Admin %1 removed one of your houses.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseInfo">
+            <Original>Info</Original>
+        </Key>
+        <Key ID="STR_SA_HouseBackList">
+            <Original>Back to Houses</Original>
+        </Key>
+        <Key ID="STR_SA_HouseShowVirtual">
+            <Original>Showing: Virtual Items (click for Arma Gear)</Original>
+        </Key>
+        <Key ID="STR_SA_HouseShowGear">
+            <Original>Showing: Arma Gear (click for Virtual Items)</Original>
+        </Key>
+        <Key ID="STR_SA_HouseShow_Tip">
+            <Original>Switch between virtual items and Arma gear (weapons, magazines, items, backpacks)</Original>
+        </Key>
+        <Key ID="STR_SA_HouseAmount_Tip">
+            <Original>How many of each ticked item to remove</Original>
+        </Key>
+        <Key ID="STR_SA_HouseRemove">
+            <Original>Remove Items</Original>
+        </Key>
+        <Key ID="STR_SA_HouseSelectFirst">
+            <Original>Select a house first.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseNoneTicked">
+            <Original>Tick at least one item first (double-click an item row).</Original>
+        </Key>
+        <Key ID="STR_SA_HouseGone">
+            <Original>This house isn't theirs any more.</Original>
+        </Key>
+        <Key ID="STR_SA_ManageHouses">
+            <Original>Manage Houses</Original>
+        </Key>
+        <Key ID="STR_SA_HouseNone">
+            <Original>No houses.</Original>
+        </Key>
+        <Key ID="STR_SA_House">
+            <Original>House</Original>
+        </Key>
+        <Key ID="STR_SA_HouseGarage">
+            <Original>Garage:</Original>
+        </Key>
+        <Key ID="STR_SA_HouseBoxes">
+            <Original>Storage boxes:</Original>
+        </Key>
+        <Key ID="STR_SA_HouseNoBoxes">
+            <Original>No storage boxes.</Original>
+        </Key>
+        <Key ID="STR_SA_HouseBoxEmpty">
+            <Original>(empty)</Original>
+        </Key>
+        <Key ID="STR_SA_VehRemoveItems">
+            <Original>Remove Trunk Items</Original>
+        </Key>
+        <Key ID="STR_SA_VehRemoveItems_Tip">
+            <Original>Removes the ticked trunk items (the whole stack of each)</Original>
+        </Key>
+        <Key ID="STR_SA_VehNoItemsTicked">
+            <Original>Tick at least one trunk item first (double-click an item row).</Original>
+        </Key>
+        <Key ID="STR_SA_VehTrunk">
+            <Original>Trunk:</Original>
+        </Key>
+        <Key ID="STR_SA_VehTrunkEmpty">
+            <Original>empty</Original>
+        </Key>
+        <Key ID="STR_SA_StatusLive">
+            <Original>LIVE:</Original>
+        </Key>
+        <Key ID="STR_SA_StatusOffline">
+            <Original>OFFLINE:</Original>
+        </Key>
+        <Key ID="STR_SA_StatusEditing">
+            <Original>You are editing</Original>
+        </Key>
+        <Key ID="STR_SA_StatusCheck">
+            <Original>Make sure this is the correct side you want to edit.</Original>
+        </Key>
+        <Key ID="STR_SA_ManageVehicles">
+            <Original>Manage Vehicles</Original>
+        </Key>
+        <Key ID="STR_SA_VehRepair">
+            <Original>Repair</Original>
+        </Key>
+        <Key ID="STR_SA_VehRefuel">
+            <Original>Refuel</Original>
+        </Key>
+        <Key ID="STR_SA_VehDelete">
+            <Original>Delete from Garage</Original>
+        </Key>
+        <Key ID="STR_SA_VehNone">
+            <Original>No vehicles for this side.</Original>
+        </Key>
+        <Key ID="STR_SA_VehNoneTicked">
+            <Original>Tick at least one vehicle first (double-click a vehicle row).</Original>
+        </Key>
+        <Key ID="STR_SA_VehDeleteConfirm">
+            <Original>Delete %1 vehicle(s) from their garage for good? Any that are out in the world are removed too.</Original>
+        </Key>
+        <Key ID="STR_SA_VehPlate">
+            <Original>Plate</Original>
+        </Key>
+        <Key ID="STR_SA_VehInGarage">
+            <Original>In garage</Original>
+        </Key>
+        <Key ID="STR_SA_VehOut">
+            <Original>Out</Original>
+        </Key>
+        <Key ID="STR_SA_VehOutGone">
+            <Original>Out (not found)</Original>
+        </Key>
+        <Key ID="STR_SA_VehFuel">
+            <Original>Fuel</Original>
+        </Key>
+        <Key ID="STR_SA_VehDamage">
+            <Original>Damage</Original>
+        </Key>
+        <Key ID="STR_SA_Blacklist">
+            <Original>Blacklist</Original>
+        </Key>
+        <Key ID="STR_SA_SetCopLevel">
+            <Original>Set Cop Level</Original>
+        </Key>
+        <Key ID="STR_SA_SetMedLevel">
+            <Original>Set Indep Level</Original>
+        </Key>
+        <Key ID="STR_SA_SetBank">
+            <Original>Set Bank Money</Original>
+        </Key>
+        <Key ID="STR_SA_SetCash">
+            <Original>Set Cash Money</Original>
+        </Key>
+        <Key ID="STR_SA_CurrentCopLevel">
+            <Original>Current cop level:</Original>
+        </Key>
+        <Key ID="STR_SA_CurrentMedLevel">
+            <Original>Current Indep level:</Original>
+        </Key>
+        <Key ID="STR_SA_CurrentBlacklist">
+            <Original>Blacklisted from BLUFOR:</Original>
+        </Key>
+        <Key ID="STR_SA_LevelNote">
+            <Original>Saved straight away. Takes effect the next time they join that side.</Original>
+        </Key>
+        <Key ID="STR_SA_MoneyNoteOnline">
+            <Original>Online: changed in their game straight away (no message to them). Set replaces the amount, Add / Remove Money add to it / take it off.</Original>
+        </Key>
+        <Key ID="STR_SA_MoneyNoteOffline">
+            <Original>Offline: saved for when they next join. Set replaces the amount, Add / Remove Money add to it / take it off.</Original>
+        </Key>
+        <Key ID="STR_SA_BlacklistNote">
+            <Original>Blacklisted players can't join as a cop. A cop who is online now is sent out of the slot.</Original>
+        </Key>
+        <Key ID="STR_SA_Side_Tip">
+            <Original>Which side to show / change</Original>
+        </Key>
+        <Key ID="STR_SA_Back">
+            <Original>Back to Player Information</Original>
+        </Key>
+        <Key ID="STR_SA_ManageItems">
+            <Original>Manage Virtual Items</Original>
+        </Key>
+        <Key ID="STR_SA_Spawner">
+            <Original>Virtual Item Spawner</Original>
+        </Key>
+        <Key ID="STR_SA_SpawnGive_Tip">
+            <Original>Give to the selected player, for the side picked above</Original>
+        </Key>
+        <Key ID="STR_SA_ByName">
+            <Original>Name</Original>
+        </Key>
+        <Key ID="STR_SA_ByUID">
+            <Original>Steam ID</Original>
+        </Key>
+        <Key ID="STR_SA_SearchBy_Tip">
+            <Original>Show / search by name or Steam ID</Original>
+        </Key>
+        <Key ID="STR_SA_NoSavedGear">
+            <Original>They have no saved gear for that side yet (never played it), so items can't be added there.</Original>
+        </Key>
+        <Key ID="STR_SA_ItemsSaved">
+            <Original>%1x %2 added to their saved items for that side.</Original>
+        </Key>
+        <Key ID="STR_SA_Online">
+            <Original>Online</Original>
+        </Key>
+        <Key ID="STR_SA_All">
+            <Original>All</Original>
+        </Key>
+        <Key ID="STR_SA_Search_Tip">
+            <Original>Search (by name or Steam ID, see the button)</Original>
+        </Key>
+        <Key ID="STR_SA_CountOnline">
+            <Original>%1 online</Original>
+        </Key>
+        <Key ID="STR_SA_CountAll">
+            <Original>%1 saved, %2 online</Original>
+        </Key>
+        <Key ID="STR_SA_SelectPlayer">
+            <Original>Select a player on the right.</Original>
+        </Key>
+        <Key ID="STR_SA_NotFound">
+            <Original>No saved record for this player.</Original>
+        </Key>
+        <Key ID="STR_SA_NoCommands">
+            <Original>No commands yet.</Original>
+        </Key>
+        <Key ID="STR_SA_Header_Player">
+            <Original>Super Admin</Original>
+        </Key>
+        <Key ID="STR_SA_Header_Server">
+            <Original>Server</Original>
+        </Key>
+        <Key ID="STR_SA_SteamID">
+            <Original>Steam ID:</Original>
+        </Key>
+        <Key ID="STR_SA_Status">
+            <Original>Status:</Original>
+        </Key>
+        <Key ID="STR_SA_Offline">
+            <Original>Offline</Original>
+        </Key>
+        <Key ID="STR_SA_OnlineAs">
+            <Original>Online, playing %1</Original>
+        </Key>
+        <Key ID="STR_SA_FirstJoined">
+            <Original>First joined:</Original>
+        </Key>
+        <Key ID="STR_SA_LastSeen">
+            <Original>Last seen:</Original>
+        </Key>
+        <Key ID="STR_SA_Aliases">
+            <Original>Other names:</Original>
+        </Key>
+        <Key ID="STR_SA_Cash">
+            <Original>Cash:</Original>
+        </Key>
+        <Key ID="STR_SA_Bank">
+            <Original>Bank:</Original>
+        </Key>
+        <Key ID="STR_SA_AdminLevel">
+            <Original>Admin level:</Original>
+        </Key>
+        <Key ID="STR_SA_DonorLevel">
+            <Original>Donor level:</Original>
+        </Key>
+        <Key ID="STR_SA_SavedNote">
+            <Original>Online: these are the last saved values.</Original>
+        </Key>
+        <Key ID="STR_SA_Alive">
+            <Original>Saved life (spawns where they left):</Original>
+        </Key>
+        <Key ID="STR_SA_Arrested">
+            <Original>Arrested:</Original>
+        </Key>
+        <Key ID="STR_SA_Position">
+            <Original>Last position:</Original>
+        </Key>
+        <Key ID="STR_SA_Grid">
+            <Original>Grid</Original>
+        </Key>
+        <Key ID="STR_SA_Stats">
+            <Original>Condition:</Original>
+        </Key>
+        <Key ID="STR_SA_Health">
+            <Original>Health</Original>
+        </Key>
+        <Key ID="STR_SA_Hunger">
+            <Original>Hunger</Original>
+        </Key>
+        <Key ID="STR_SA_Thirst">
+            <Original>Thirst</Original>
+        </Key>
+        <Key ID="STR_SA_Playtime">
+            <Original>Playtime:</Original>
+        </Key>
+        <Key ID="STR_SA_Vehicles">
+            <Original>Vehicles:</Original>
+        </Key>
+        <Key ID="STR_SA_Level">
+            <Original>Level:</Original>
+        </Key>
+        <Key ID="STR_SA_Blacklisted">
+            <Original>Blacklisted:</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseSideCiv">
+            <Original>Civilian</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseSideCop">
+            <Original>BLUFOR</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseSideMed">
+            <Original>INDEP</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseSide_Tip">
+            <Original>Which side's licenses to show / give / remove</Original>
+        </Key>
+        <Key ID="STR_Admin_LicenseOtherSide">
+            <Original>Not playing this side now: saved for next time</Original>
         </Key>
         <Key ID="STR_Admin_Logs">
             <Original>Admin Logs</Original>
@@ -893,7 +1433,7 @@
             <Original>Waiting for the server...</Original>
         </Key>
         <Key ID="STR_Admin_VItems">
-            <Original>Virtual Item Menu</Original>
+            <Original>Virtual Items (Spawner)</Original>
         </Key>
         <Key ID="STR_Admin_VItemsSpawn">
             <Original>Spawn</Original>
@@ -935,7 +1475,7 @@
             <Original>Admin %1 has healed you.</Original>
         </Key>
         <Key ID="STR_Admin_Restrain">
-            <Original>Restrain Player</Original>
+            <Original>Restrain</Original>
         </Key>
         <Key ID="STR_ANOTF_Restrained">
             <Original>You restrained %1.</Original>
@@ -944,7 +1484,7 @@
             <Original>You unrestrained %1.</Original>
         </Key>
         <Key ID="STR_Admin_Licenses">
-            <Original>License Menu</Original>
+            <Original>Manage Licenses</Original>
         </Key>
         <Key ID="STR_Admin_LicenseGive">
             <Original>Give License</Original>
@@ -1076,7 +1616,7 @@
             <Original>Admin %1 has pardoned %2 of %3.</Original>
         </Key>
         <Key ID="STR_Admin_Blacklist">
-            <Original>BLUFOR Blacklist Menu</Original>
+            <Original>BLUFOR Blacklist</Original>
         </Key>
         <Key ID="STR_Admin_BlacklistSet">
             <Original>Blacklist</Original>
@@ -1301,7 +1841,7 @@
             <Original>Close this and go back to the Overview</Original>
         </Key>
         <Key ID="STR_Admin_PItems">
-            <Original>Player Virtual Items Menu</Original>
+            <Original>Virtual Items (Manager)</Original>
         </Key>
         <Key ID="STR_Admin_PItemsRemove">
             <Original>Remove</Original>
@@ -1412,7 +1952,7 @@
 			<Chinesesimp>你不能将玩家传送到这里，因为他们在车内。</Chinesesimp>
         </Key>
         <Key ID="STR_Admin_Debug">
-            <Original>Debug</Original>
+            <Original>Debug Menu</Original>
             <Czech>Ladit</Czech>
             <Spanish>Debug</Spanish>
             <Italian>Debug</Italian>
@@ -1436,7 +1976,7 @@
 			<Chinesesimp>赔偿金</Chinesesimp>
         </Key>
         <Key ID="STR_Admin_God">
-            <Original>GodMode</Original>
+            <Original>God Mode</Original>
             <Czech>Božský mód</Czech>
             <Spanish>Modo Dios</Spanish>
             <Italian>GodMode</Italian>

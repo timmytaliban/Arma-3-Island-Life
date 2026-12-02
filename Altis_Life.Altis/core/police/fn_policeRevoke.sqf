@@ -47,7 +47,7 @@ switch (_mode) do {
         {
             private _index = _players lbAdd (_x getVariable ["realname",name _x]);
             _players lbSetData [_index,netId _x];
-        } forEach (playableUnits select {isPlayer _x}); //TEMP TESTING: everyone. Normal: (playableUnits select {isPlayer _x && {side _x isEqualTo civilian}})
+        } forEach (playableUnits select {isPlayer _x && {side _x isEqualTo civilian}});
         if (lbSize _players isEqualTo 0) then {_players lbAdd localize "STR_Wanted_NoPlayers";};
     };
 

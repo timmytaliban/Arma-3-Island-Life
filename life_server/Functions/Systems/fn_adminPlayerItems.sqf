@@ -16,7 +16,7 @@
         4: NUMBER - Amount of each to remove
         5: STRING - Justification
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 3
 
 params [
     ["_admin",objNull,[objNull]],
