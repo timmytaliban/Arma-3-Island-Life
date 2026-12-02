@@ -183,6 +183,7 @@ switch (_mode) do {
     case "check": {
         if (_value < 0 || {_value > 3}) exitWith {};
         life_admin_esp set [_value,_on];
+        ["STR_Admin_Esp",objNull,format ["%1 %2",["Players","Vehicles","Objects","Virtual Items"] select _value,["OFF","ON"] select _on]] call life_fnc_adminLog;
         call _fnc_update;
         [] call life_fnc_adminCommandList; //Green while ESP is on
     };
@@ -202,6 +203,7 @@ switch (_mode) do {
 
     case "alloff": {
         life_admin_esp = [false,false,false,false];
+        ["STR_Admin_Esp",objNull,"All OFF"] call life_fnc_adminLog;
         call _fnc_update;
         if !(isNull _display) then {{(_display displayCtrl _x) cbSetChecked false;} forEach CHECK_IDCS;};
         [] call life_fnc_adminCommandList;

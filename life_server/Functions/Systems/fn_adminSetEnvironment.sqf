@@ -78,3 +78,12 @@ if (_wind >= 0 && {_wind <= 1}) then {
     0 setGusts _wind;
     [0,"STR_ANOTF_WindChanged",true,[_adminName,format ["%1%2",round (_wind * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
+
+//Server RPT log: what changed
+private _changes = [];
+if (_weather in [0,1,2,3]) then {_changes pushBack format ["Weather %1",["Clear","Overcast","Rain","Thunderstorm"] select _weather];};
+if (_minutes >= 0 && {_minutes < 1440}) then {_changes pushBack format ["Time %1:%2",floor (_minutes / 60),[str (_minutes mod 60),"0" + str (_minutes mod 60)] select ((_minutes mod 60) < 10)];};
+if (_fog >= 0 && {_fog <= 1}) then {_changes pushBack format ["Fog %1%2",round (_fog * 100),"%"];};
+if (_lightning >= 0 && {_lightning <= 1}) then {_changes pushBack format ["Lightning %1%2",round (_lightning * 100),"%"];};
+if (_wind >= 0 && {_wind <= 1}) then {_changes pushBack format ["Wind %1%2",round (_wind * 100),"%"];};
+if !(_changes isEqualTo []) then {[_unit,"Weather / Time",objNull,_changes joinString ", "] call TON_fnc_adminLogWrite;};

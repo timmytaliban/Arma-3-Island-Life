@@ -85,6 +85,7 @@ switch (_mode) do {
 
         if (_target isEqualTo player) then {
             [_amount,life_admin_moneyMode] call life_fnc_adminMoneyReceive;
+            [["STR_Admin_MoneyCash","STR_Admin_MoneyBank"] select (life_admin_moneyMode isEqualTo "bank"),player,format ["Set own %1 to $%2",life_admin_moneyMode,[_amount] call life_fnc_numberText]] call life_fnc_adminLog;
         } else {
             [player,_target,_amount,life_admin_moneyMode] remoteExec ["TON_fnc_adminSetMoney",RSERV];
             life_admin_infoMoney = [objNull,0,0]; //Shows "querying" until the new amount comes back

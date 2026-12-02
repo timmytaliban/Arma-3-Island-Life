@@ -30,7 +30,7 @@ private _uid = getPlayerUID _target;
 if !(_mode isEqualTo "query") exitWith {
     private _blacklisted = _mode isEqualTo "set";
     [format ["UPDATE players SET blacklist='%1' WHERE pid='%2'",[0,1] select _blacklisted,_uid],1] call DB_fnc_asyncCall;
-    diag_log format ["TON_fnc_adminBlacklist: %1 (%2) %3 BLUFOR blacklist for %4 (%5)",name _admin,getPlayerUID _admin,_mode,name _target,_uid];
+    [_admin,"BLUFOR Blacklist",_target,_mode] call TON_fnc_adminLogWrite;
 
     [_blacklisted,_admin getVariable ["realname",name _admin]] remoteExecCall ["life_fnc_adminBlacklistReceive",owner _target];
     [_target,_blacklisted] remoteExecCall ["life_fnc_adminBlacklistInfo",owner _admin];

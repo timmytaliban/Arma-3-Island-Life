@@ -28,7 +28,7 @@ if (!(_mode isEqualTo "query") && {!isClass (missionConfigFile >> "Licenses" >> 
 if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_adminLicense"] call TON_fnc_adminCheckLevel) exitWith {};
 
 if !(_mode isEqualTo "query") then {
-    diag_log format ["TON_fnc_adminLicense: %1 (%2) %3 license %4 for %5 (%6)",name _admin,getPlayerUID _admin,_mode,_license,name _target,getPlayerUID _target];
+    [_admin,"License Menu",_target,format ["%1 license %2",_mode,_license]] call TON_fnc_adminLogWrite;
 };
 
 [_admin,_mode,_license] remoteExecCall ["life_fnc_adminLicenseClient",owner _target];

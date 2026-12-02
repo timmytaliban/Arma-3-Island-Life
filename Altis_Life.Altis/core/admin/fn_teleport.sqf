@@ -12,3 +12,4 @@ _pos = [_this select 0, _this select 1, _this select 2];
 onMapSingleClick "";
 openMap [false, false];
 hint localize "STR_NOTF_Teleport";
+["STR_Admin_Teleport",objNull,format ["To grid %1",mapGridPosition _pos]] call life_fnc_adminLog;

@@ -694,6 +694,36 @@
         <Key ID="STR_Admin_Environment">
             <Original>Weather / Time Menu</Original>
         </Key>
+        <Key ID="STR_Admin_Logs">
+            <Original>Admin Logs</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsSearch_Tip">
+            <Original>Search: admin, action, target or details</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsRefresh">
+            <Original>Refresh</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsNone">
+            <Original>No logs.</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsTime">
+            <Original>Time:</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsAdmin">
+            <Original>Admin:</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsAction">
+            <Original>Action:</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsTarget">
+            <Original>Target:</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsDetails">
+            <Original>Details:</Original>
+        </Key>
+        <Key ID="STR_Admin_LogsRejected">
+            <Original>REJECTED: sent by someone who isn't an admin</Original>
+        </Key>
         <Key ID="STR_Admin_Esp">
             <Original>ESP</Original>
         </Key>

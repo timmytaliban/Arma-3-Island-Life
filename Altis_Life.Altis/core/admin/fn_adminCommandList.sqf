@@ -50,6 +50,7 @@ private _sections = [
     ]],
     //Menus: open a centre panel, or a window of their own
     ["STR_Admin_Header_Menus", [
+        ["STR_Admin_Logs",       5, "[""toggle""] call life_fnc_adminLogs;", "life_admin_logsMode"],
         ["STR_Admin_Arsenal",    5, "[] call life_fnc_adminArsenal;", ""],
         ["STR_Admin_Blacklist",  4, "[""toggle""] call life_fnc_adminBlacklist;", "life_admin_blacklistMode"],
         ["STR_Admin_Compensate", 2, "[""toggle""] call life_fnc_adminCompensate;", "life_admin_compMode"],
@@ -69,10 +70,12 @@ private _sections = [
 ];
 
 private _selected = lbCurSel _cmdList;
+life_admin_cmdMeta = []; //Per list row: [section (0 Commands, 1 Admin Powers, 2 Menus), name (STR_ key), "is on" condition], for logging (fn_adminExecute.sqf)
 lbClear _cmdList;
 
 {
     _x params ["_header","_commands"];
+    private _sectionIndex = _forEachIndex;
     private _available = _commands select {(_x select 1) <= _level};
 
     //Only show a section header if the admin can use something in it
@@ -80,12 +83,15 @@ lbClear _cmdList;
         private _index = _cmdList lbAdd format ["- %1 -",localize _header];
         _cmdList lbSetData [_index,""];
         _cmdList lbSetColor [_index,[0.3843,0.7019,0.8862,1]];
+        life_admin_cmdMeta set [_index,[-1,"",""]];
 
         {
             _x params ["_name","_minLevel","_code","_isOn"];
+            private _key = _name;
             if (isLocalized _name) then {_name = localize _name;};
             private _index = _cmdList lbAdd format ["   %1",_name];
             _cmdList lbSetData [_index,_code];
+            life_admin_cmdMeta set [_index,[_sectionIndex,_key,_isOn]];
 
             if (!(_isOn isEqualTo "") && {call compile _isOn}) then {
                 _cmdList lbSetColor [_index,[0,1,0,1]]; //green = currently on

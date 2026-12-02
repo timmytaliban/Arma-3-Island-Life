@@ -25,7 +25,7 @@ if (_code isEqualTo "" || {!(_mode in ["server","global"])}) exitWith {};
 if !([_unit,MIN_ADMIN_LEVEL,"TON_fnc_adminDebugExec"] call TON_fnc_adminCheckLevel) exitWith {};
 
 private _owner = owner _unit;
-diag_log format ["TON_fnc_adminDebugExec: %1 (%2) %3 exec: %4",name _unit,getPlayerUID _unit,_mode,_code];
+[_unit,"Debug Console",objNull,format ["%1 exec: %2",_mode,_code]] call TON_fnc_adminLogWrite;
 
 private _result = call compile _code;
 private _text = if (isNil "_result") then {"nil"} else {str _result};

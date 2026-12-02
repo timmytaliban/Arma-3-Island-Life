@@ -99,6 +99,9 @@ class Life_Client_Core {
         class adminCompReceive {};
         class adminEnvironment {};
         class adminEsp {};
+        class adminLog {};
+        class adminLogList {};
+        class adminLogs {};
         class adminMoney {};
         class adminMoneyReceive {};
         class adminDebugExec {};

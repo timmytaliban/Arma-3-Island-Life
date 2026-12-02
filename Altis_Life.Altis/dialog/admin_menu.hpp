@@ -691,6 +691,71 @@ class life_admin_menu {
             idc = 2992;
         };
 
+        //Centre (Admin Logs mode, level 5): search box, log list (newest first), the selected line in full, Refresh.
+        //Hidden until the Admin Logs command is run (fn_adminLogs.sqf)
+        class LogsSearch_Admin: Life_RscEdit {
+            idc = 2998;
+            text = "";
+            tooltip = "$STR_Admin_LogsSearch_Tip";
+            onKeyUp = "[""fill""] call life_fnc_adminLogs;";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.215 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class LogsList_Admin: Life_RscListBox {
+            idc = 2996;
+            text = "";
+            sizeEx = 0.03;
+            onLBSelChanged = "[""select""] call life_fnc_adminLogs;";
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.25 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.33 * safezoneH;
+        };
+
+        class LogsInfoBg_Admin: Life_RscText {
+            idc = 3002;
+            text = "";
+            colorBackground[] = {0,0,0,0.7};
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.585 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.128 * safezoneH;
+        };
+
+        class LogsInfoGroup_Admin: Life_RscControlsGroup {
+            idc = 3001;
+            x = 0.4 * safezoneW + safezoneX;
+            y = 0.585 * safezoneH + safezoneY;
+            w = 0.2 * safezoneW;
+            h = 0.128 * safezoneH;
+
+            class Controls {
+                class LogsInfo_Admin: Life_RscStructuredText {
+                    idc = 2997;
+                    text = "";
+                    x = 0;
+                    y = 0;
+                    w = 0.185 * safezoneW;
+                    h = 0.125 * safezoneH;
+                };
+            };
+        };
+
+        class LogsRefresh_Admin: VItemClose_Admin {
+            idc = 2999;
+            text = "$STR_Admin_LogsRefresh";
+            tooltip = "";
+            onButtonClick = "[""refresh""] call life_fnc_adminLogs;";
+            y = 0.72 * safezoneH + safezoneY;
+        };
+
+        class LogsClose_Admin: VItemClose_Admin {
+            idc = 3000;
+        };
+
         //Right: scrollable list of online players
         class PlayerList_Admin: Life_RscListBox {
             idc = 2902;

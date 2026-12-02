@@ -63,6 +63,9 @@ class CfgFunctions {
             class getID {};
             class adminInvisible {};
             class adminCheckLevel {};
+            class adminLog {};
+            class adminLogWrite {};
+            class adminLogRequest {};
             class adminSetEnvironment {};
             class adminCompensate {};
             class adminSetMoney {};

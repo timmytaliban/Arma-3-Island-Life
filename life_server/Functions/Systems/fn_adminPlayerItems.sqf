@@ -33,7 +33,7 @@ if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_adminPlayerItems"] call TON_fnc_adminCheck
 if (_mode isEqualTo "remove") then {
     _classes = (_classes select {_x isEqualType ""}) select [0,50];
     _justification = _justification select [0,100];
-    diag_log format ["TON_fnc_adminPlayerItems: %1 (%2) removed up to %3 of %4 from %5 (%6). Justification: %7",name _admin,getPlayerUID _admin,_amount,_classes,name _target,getPlayerUID _target,_justification];
+    [_admin,"Player Virtual Items",_target,format ["Removed up to %1 of %2. Justification: %3",_amount,_classes,_justification]] call TON_fnc_adminLogWrite;
 };
 
 [_admin,_mode,_classes,_amount,_justification] remoteExecCall ["life_fnc_adminPlayerItemsClient",owner _target];

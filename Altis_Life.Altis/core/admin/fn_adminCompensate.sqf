@@ -68,6 +68,7 @@ if (_mode isEqualTo "self") exitWith {
     if (_action) then {
         CASH = CASH + _value;
         [0] call SOCK_fnc_updatePartial;
+        ["STR_Admin_Compensate",player,format ["Gave self $%1 (cash)",[_value] call life_fnc_numberText]] call life_fnc_adminLog;
         hint format [localize "STR_ANOTF_Success",[_value] call life_fnc_numberText];
         (_display displayCtrl 2939) ctrlSetText "";
     } else {

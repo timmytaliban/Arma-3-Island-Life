@@ -86,6 +86,7 @@ switch (_mode) do {
             _obj setPos _pos;
             _obj setVariable ["item",[_item,_amount],true];
             hint format [localize "STR_ANOTF_VItemSpawned",_amount,_itemName];
+            ["STR_Admin_VItems",objNull,format ["Spawned %1x %2 at grid %3",_amount,_item,mapGridPosition player]] call life_fnc_adminLog;
         } else {
             private _target = lbData [2902,lbCurSel 2902];
             _target = call compile format ["%1",_target];

@@ -37,7 +37,7 @@ if (_level >= 0) exitWith {
     if (_level > _maxLevel) exitWith {};
 
     [format ["UPDATE players SET %1='%2' WHERE pid='%3'",_column,_level,_uid],1] call DB_fnc_asyncCall;
-    diag_log format ["TON_fnc_adminSetLevel: %1 (%2) set %3 of %4 (%5) to %6",name _admin,getPlayerUID _admin,_column,name _target,_uid,_level];
+    [_admin,"Set Level",_target,format ["%1 set to %2",_column,_level]] call TON_fnc_adminLogWrite;
 
     [1,["STR_NOTF_AdminSetLevelMed","STR_NOTF_AdminSetLevelCop"] select (_side isEqualTo "cop"),true,[_admin getVariable ["realname",name _admin],_level]] remoteExecCall ["life_fnc_broadcast",owner _target];
     [_target,_side,_level] remoteExecCall ["life_fnc_adminLevelInfo",owner _admin];

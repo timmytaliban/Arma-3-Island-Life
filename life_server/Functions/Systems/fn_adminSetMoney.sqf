@@ -30,6 +30,4 @@ if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_adminSetMoney"] call TON_fnc_adminCheckLev
 
 [round _amount,_mode] remoteExecCall ["life_fnc_adminMoneyReceive",owner _target];
 
-diag_log format ["TON_fnc_adminSetMoney: %1 (%2) set %3 (%4) %5 to $%6",
-    _admin getVariable ["realname",name _admin],getPlayerUID _admin,
-    _target getVariable ["realname",name _target],getPlayerUID _target,_mode,round _amount];
+[_admin,format ["Set %1",["Cash","Bank"] select (_mode isEqualTo "bank")],_target,format ["$%1",[round _amount] call life_fnc_numberText]] call TON_fnc_adminLogWrite;
