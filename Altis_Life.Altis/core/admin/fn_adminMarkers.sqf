@@ -15,7 +15,7 @@ life_markers_active = true;
 
 if !(_reOpen) then {
     life_markers = !life_markers;
-    hint localize (["STR_ANOTF_MDisabled", "STR_ANOTF_MEnabled"] select life_markers);
+    ["STR_Admin_Markers",life_markers] call life_fnc_adminToggleMsg;
 };
 
 for "_i" from 0 to 1 step 0 do {

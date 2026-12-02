@@ -601,6 +601,7 @@ class VirtualItems {
 
     class heroin_processed {
         variable = "heroinProcessed";
+        buff = "heroin"; //Config_Buffs.hpp
         displayName = "STR_Item_HeroinP";
         weight = 4;
         buyPrice = 3500;
@@ -634,6 +635,7 @@ class VirtualItems {
 
     class marijuana {
         variable = "marijuana";
+        buff = "marijuana"; //Config_Buffs.hpp
         displayName = "STR_Item_Marijuana";
         weight = 3;
         buyPrice = 2800;
@@ -667,6 +669,7 @@ class VirtualItems {
 
     class cocaine_processed {
         variable = "cocaineProcessed";
+        buff = "cocaine"; //Config_Buffs.hpp
         displayName = "STR_Item_CocaineP";
         weight = 4;
         buyPrice = -1;
@@ -1257,7 +1260,7 @@ class VirtualItems {
         dropModel = "Land_VitaminBottle_F";
         itemType = "Medical";
         itemTypeColour = "white";
-        itemDescription = "Use to get a small buff to sprinting and weapon sway that lasts 10 minutes.";
+        itemDescription = "Use to get a small buff to sprinting and weapon sway that lasts 15 minutes. Doesn't stack, and wears off if you take any other drug.";
     };
 
     class steroids {
@@ -1274,6 +1277,6 @@ class VirtualItems {
         dropModel = "Land_Antimalaricum_01_F";
         itemType = "Medical";
         itemTypeColour = "yellow";
-        itemDescription = "Use to get a moderate buff to sprinting and weapon sway that lasts 5 minutes. Has some health risks. Can also be used to make meth. Illegal in large quantities.";
+        itemDescription = "Use to get a moderate buff to sprinting and weapon sway that lasts 10 minutes. Doesn't stack, and wears off if you take any other drug. Has some health risks. Can also be used to make meth. Illegal in large quantities.";
     };
 };

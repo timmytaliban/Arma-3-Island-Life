@@ -349,5 +349,59 @@ class playerSettings {
             w = PMENU_BTN_W;
             h = (1 / 25);
         };
+
+        //Hover spots over the HUD's 3 buff icons (hud_stats.hpp: Life_RscBuffBack_1-3, same positions): hovering one
+        //shows the buff, time left and effects in the box above them (BuffInfo, fn_buffTooltips.sqf). Invisible; only there while this menu is open,
+        //because the HUD itself can't be hovered
+        class BuffHover_1: Life_RscButton {
+            idc = 2040;
+            onMouseEnter = "life_buff_hover = 0;";
+            onMouseExit = "if (life_buff_hover isEqualTo 0) then {life_buff_hover = -1;};";
+            type = 1; //CT_BUTTON (Life_RscButton doesn't set a type)
+            text = "";
+            tooltip = "";
+            colorBackground[] = {0,0,0,0};
+            colorBackgroundActive[] = {1,1,1,0.08};
+            colorBackgroundDisabled[] = {0,0,0,0};
+            colorFocused[] = {0,0,0,0};
+            colorShadow[] = {0,0,0,0};
+            colorBorder[] = {0,0,0,0};
+            offsetX = 0;
+            offsetY = 0;
+            offsetPressedX = 0;
+            offsetPressedY = 0;
+            soundEnter[] = {"",0,1};
+            soundPush[] = {"",0,1};
+            soundClick[] = {"",0,1};
+            soundEscape[] = {"",0,1};
+            x = 0.5885 * safezoneW + safezoneX;
+            y = 0.966667 * safezoneH + safezoneY;
+            w = 0.025 * safezoneH;
+            h = 0.0333333 * safezoneH;
+        };
+        class BuffHover_2: BuffHover_1 {
+            idc = 2041;
+            onMouseEnter = "life_buff_hover = 1;";
+            onMouseExit = "if (life_buff_hover isEqualTo 1) then {life_buff_hover = -1;};";
+            x = 0.5885 * safezoneW + safezoneX + 1 * (0.025 * safezoneH + 0.003 * safezoneW);
+        };
+        class BuffHover_3: BuffHover_1 {
+            idc = 2042;
+            onMouseEnter = "life_buff_hover = 2;";
+            onMouseExit = "if (life_buff_hover isEqualTo 2) then {life_buff_hover = -1;};";
+            x = 0.5885 * safezoneW + safezoneX + 2 * (0.025 * safezoneH + 0.003 * safezoneW);
+        };
+
+        //Box above the buff icons while one is hovered: name, time left, effects (green helps, red hurts). fn_buffTooltips.sqf
+        //sizes it to fit and keeps its bottom just above the icons
+        class BuffInfo: Life_RscStructuredText {
+            idc = 2043;
+            text = "";
+            colorBackground[] = {0,0,0,0.75};
+            x = 0.5885 * safezoneW + safezoneX;
+            y = 0.9 * safezoneH + safezoneY;
+            w = 0.16 * safezoneW;
+            h = 0.06 * safezoneH;
+        };
     };
 };

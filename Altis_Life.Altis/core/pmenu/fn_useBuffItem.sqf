@@ -12,7 +12,10 @@
         useLabel       Bar text, %1 = the item's name ("Taking %1")
         barColour[]    Bar colour RGBA
         useEffect      Small screen effect when it kicks in: "", "blur", "chroma", "bright", "wobble"
-        useEffectTime  Seconds the effect takes to fade
+        useEffectTime  Seconds the effect lasts
+        useAfterEffect (Optional) A longer, subtle effect at the same time: "tint_green", "chroma_light", "tint_dull"
+        useAfterEffectTime  Seconds it lasts. Both end early if the buff ends (Heal, death, wearing off, cancelled)
+        useSmoke[]     (Optional) Smoke coming off them for useSmokeTime seconds, colour RGBA (fn_drugSmoke.sqf)
 
     Moving (W/A/S/D), being tazed / knocked out / restrained, surrendering or
     getting in a vehicle interrupts it: a red message shows and the item is
@@ -121,7 +124,15 @@ closeDialog 0;
     if (_stopAnim) then {player playActionNow "stop";};
 
     if ([_buff] call life_fnc_buffApply) then {
-        [getText (_cfg >> "useEffect"),getNumber (_cfg >> "useEffectTime")] spawn life_fnc_buffUseEffect;
+        //Visual effects, both end when the buff does: the main one, and a longer subtle one (useAfterEffect)
+        [getText (_cfg >> "useEffect"),getNumber (_cfg >> "useEffectTime"),_buff] spawn life_fnc_buffUseEffect;
+        //Smoke coming off them for a few seconds, seen by everyone (fn_drugSmoke.sqf)
+        if (count (getArray (_cfg >> "useSmoke")) isEqualTo 4) then {
+            [player,getArray (_cfg >> "useSmoke"),[5,getNumber (_cfg >> "useSmokeTime")] select (isNumber (_cfg >> "useSmokeTime"))] remoteExecCall ["life_fnc_drugSmoke",RCLIENT];
+        };
+        if !((getText (_cfg >> "useAfterEffect")) isEqualTo "") then {
+            [getText (_cfg >> "useAfterEffect"),getNumber (_cfg >> "useAfterEffectTime"),_buff] spawn life_fnc_buffUseEffect;
+        };
 
         private _name = getText (_cfg >> "displayName");
         if (isLocalized _name) then {_name = localize _name;};

@@ -43,5 +43,9 @@ if (!isNull _source && {_source != _unit}) then {
     };
 };
 
+//A buff (e.g. heroin, Config_Buffs.hpp limbProtect) stops arm / leg injuries from bullets and explosions (anything
+//with a projectile): those keep the damage they had. Falls, crashes etc. still hurt
+if (life_buff_limbProtect && {_unit isEqualTo player} && {!(_projectile isEqualTo "")} && {(toLower _part) in ["arms","hands","legs"]}) then {_damage = _unit getHit _part;};
+
 [] spawn life_fnc_hudUpdate;
 _damage;

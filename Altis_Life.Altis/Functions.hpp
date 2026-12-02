@@ -101,6 +101,7 @@ class Life_Client_Core {
         class adminCommands {};
         class adminDisplay {};
         class adminReload {};
+        class adminToggleMsg {};
         class adminGearClasses {};
         class adminInvText {};
         class adminTarget {};
@@ -321,6 +322,8 @@ class Life_Client_Core {
         class buffLoop {};
         class buffRefresh {};
         class buffRemove {};
+        class buffTooltips {};
+        class drugSmoke {};
         class buffUseEffect {};
         class hudMessage {};
     };

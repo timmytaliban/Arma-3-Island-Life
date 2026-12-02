@@ -29,6 +29,7 @@ class CfgRemoteExec {
         F(life_fnc_adminLogList,CLIENT)
         F(life_fnc_adminKillLogList,CLIENT)
         F(life_fnc_killFeedKiller,CLIENT)
+        F(life_fnc_drugSmoke,CLIENT)
         F(life_fnc_saPlayerList,CLIENT)
         F(life_fnc_saPlayerInfo,CLIENT)
         F(life_fnc_saPanelData,CLIENT)

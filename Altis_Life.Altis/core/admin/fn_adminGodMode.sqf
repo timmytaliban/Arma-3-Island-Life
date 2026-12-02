@@ -12,10 +12,10 @@ if (FETCH_CONST(life_adminlevel) < 2) exitWith {closeDialog 0; hint localize "ST
 
 if (life_god) then {
     life_god = false;
-    titleText [localize "STR_ANOTF_godModeOff","PLAIN"]; titleFadeOut 2;
+    ["STR_Admin_God",false] call life_fnc_adminToggleMsg;
     player allowDamage true;
 } else {
     life_god = true;
-    titleText [localize "STR_ANOTF_godModeOn","PLAIN"]; titleFadeOut 2;
+    ["STR_Admin_God",true] call life_fnc_adminToggleMsg;
     player allowDamage false;
 };

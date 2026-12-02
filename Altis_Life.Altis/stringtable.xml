@@ -640,6 +640,27 @@
         <Key ID="STR_Buff_AlreadyActive">
             <Original>%1 is already active.</Original>
         </Key>
+        <Key ID="STR_Buff_TipTitle">
+            <Original>%1 (%2 left)</Original>
+        </Key>
+        <Key ID="STR_Buff_TipStamina">
+            <Original>%1 Stamina</Original>
+        </Key>
+        <Key ID="STR_Buff_TipSway">
+            <Original>%1 Weapon Sway</Original>
+        </Key>
+        <Key ID="STR_Buff_TipThirst">
+            <Original>%1 Thirst Consumption Rate</Original>
+        </Key>
+        <Key ID="STR_Buff_TipHunger">
+            <Original>%1 Hunger Consumption Rate</Original>
+        </Key>
+        <Key ID="STR_Buff_TipLimbs">
+            <Original>Invulnerable to arm and leg injuries</Original>
+        </Key>
+        <Key ID="STR_ISTR_SmokingItem">
+            <Original>Smoking %1</Original>
+        </Key>
         <Key ID="STR_Admin_HealPlayer">
             <Original>Heal</Original>
         </Key>
@@ -693,6 +714,12 @@
         </Key>
         <Key ID="STR_Admin_Environment">
             <Original>Weather / Time Menu</Original>
+        </Key>
+        <Key ID="STR_Admin_ToggleOn">
+            <Original>ON</Original>
+        </Key>
+        <Key ID="STR_Admin_ToggleOff">
+            <Original>OFF</Original>
         </Key>
         <Key ID="STR_Admin_Refresh">
             <Original>Refresh</Original>

@@ -56,7 +56,7 @@ if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {closeDialog 0; hin
 
 if (life_admin_fly) exitWith {
     call _fnc_off;
-    titleText [localize "STR_ANOTF_FlyOff","PLAIN"]; titleFadeOut 2;
+    ["STR_Admin_Fly",false] call life_fnc_adminToggleMsg;
 };
 
 if (!alive player || {!(isNull objectParent player)}) exitWith {hint localize "STR_ANOTF_FlyNotNow";};
@@ -114,5 +114,5 @@ life_admin_flyEH = addMissionEventHandler ["EachFrame",{
     player setPosASL life_admin_flyPos;
 }];
 
-titleText [localize "STR_ANOTF_FlyOn","PLAIN"]; titleFadeOut 4;
+["STR_Admin_Fly",true,localize "STR_ANOTF_FlyOn"] call life_fnc_adminToggleMsg; //(The hint also lists the controls)
 closeDialog 0; //Back to the game to fly

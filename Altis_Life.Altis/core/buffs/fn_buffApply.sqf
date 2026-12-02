@@ -26,12 +26,12 @@ if !(_reason isEqualTo "") exitWith {hint _reason; false};
 if (_duration <= 0) then {_duration = getNumber (_cfg >> "duration");};
 if (_duration <= 0) exitWith {false};
 
-//End buffs in the same group, and the ones this cancels
+//End buffs in the same group, the ones this cancels, and the ones this ends (their cancelledBy[])
 private _group = toLower getText (_cfg >> "group");
 private _cancels = (getArray (_cfg >> "cancels")) apply {toLower _x};
 life_buffs = life_buffs select {
     private _class = _x select 0;
-    (_class isEqualTo _buff) || {!(toLower _class in _cancels) && {_group isEqualTo "" || {!((toLower getText (missionConfigFile >> "Buffs" >> _class >> "group")) isEqualTo _group)}}}
+    (_class isEqualTo _buff) || {!(toLower _class in _cancels) && {!(toLower _buff in ((getArray (missionConfigFile >> "Buffs" >> _class >> "cancelledBy")) apply {toLower _x}))} && {_group isEqualTo "" || {!((toLower getText (missionConfigFile >> "Buffs" >> _class >> "group")) isEqualTo _group)}}}
 };
 
 //Already active: refresh or extend

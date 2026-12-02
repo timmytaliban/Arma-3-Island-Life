@@ -30,14 +30,14 @@ switch (_mode) do {
             if (life_admin_infAmmoEH > -1) then {player removeEventHandler ["Fired",life_admin_infAmmoEH];};
             life_admin_infAmmoEH = -1;
         };
-        titleText [localize (["STR_ANOTF_InfAmmoOff","STR_ANOTF_InfAmmoOn"] select life_admin_infAmmo),"PLAIN"]; titleFadeOut 2;
+        ["STR_Admin_InfAmmo",life_admin_infAmmo] call life_fnc_adminToggleMsg;
     };
 
     case "recoil": {
         life_admin_noRecoil = !life_admin_noRecoil;
         player setUnitRecoilCoefficient ([1,0] select life_admin_noRecoil);
         player setCustomAimCoef ([life_buff_sway,0] select life_admin_noRecoil); //0 = no weapon sway (off: back to any buff sway, Config_Buffs.hpp)
-        titleText [localize (["STR_ANOTF_NoRecoilOff","STR_ANOTF_NoRecoilOn"] select life_admin_noRecoil),"PLAIN"]; titleFadeOut 2;
+        ["STR_Admin_NoRecoil",life_admin_noRecoil] call life_fnc_adminToggleMsg;
     };
 
     case "stamina": {
@@ -48,6 +48,6 @@ switch (_mode) do {
         player enableFatigue _on;
         player enableStamina _on;
         if (life_admin_noStamina) then {player setFatigue 0; player setStamina 1e6;};
-        titleText [localize (["STR_ANOTF_NoStaminaOff","STR_ANOTF_NoStaminaOn"] select life_admin_noStamina),"PLAIN"]; titleFadeOut 2;
+        ["STR_Admin_NoStamina",life_admin_noStamina] call life_fnc_adminToggleMsg;
     };
 };

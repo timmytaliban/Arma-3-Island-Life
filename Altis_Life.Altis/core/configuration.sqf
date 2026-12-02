@@ -157,6 +157,8 @@ life_buff_stamina = 0; //Totals from the active buffs (life_fnc_buffRefresh)
 life_buff_sway = 1;
 life_buff_thirst = 1;
 life_buff_hunger = 1;
+life_buff_limbProtect = false; //A buff stops arm / leg injuries (fn_buffRefresh.sqf, fn_handleDamage.sqf)
+life_buff_hover = -1; //Buff icon the mouse is over in the player menu (fn_buffTooltips.sqf)
 CASH = 0;
 
 life_istazed = false;
