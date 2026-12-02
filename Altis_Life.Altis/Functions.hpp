@@ -98,6 +98,9 @@ class Life_Client_Core {
         class adminCommandList {};
         class adminCompReceive {};
         class adminEnvironment {};
+        class adminEsp {};
+        class adminMoney {};
+        class adminMoneyReceive {};
         class adminDebugExec {};
         class adminDebugResult {};
         class adminDebugRun {};
@@ -366,6 +369,7 @@ class Life_Client_Core {
         file = "core\pmenu";
         class cellphone {};
         class dropItem {};
+        class dropMoney {};
         class giveItem {};
         class giveMoney {};
         class itemInfo {};

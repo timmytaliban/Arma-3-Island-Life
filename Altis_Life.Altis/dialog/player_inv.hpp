@@ -173,10 +173,18 @@ class playerSettings {
             colorBackground[] = {"(profilenamespace getvariable ['GUI_BCG_RGB_R',0.3843])", "(profilenamespace getvariable ['GUI_BCG_RGB_G',0.7019])", "(profilenamespace getvariable ['GUI_BCG_RGB_B',0.8862])", 0.5};
             onButtonClick = "[] call life_fnc_giveMoney";
             sizeEx = 0.025;
-            x = PMENU_OFFSET_X + 0.135;
+            x = PMENU_OFFSET_X + 0.12;
             y = 0.50;
-            w = 0.13;
+            w = 0.088;
             h = 0.036;
+        };
+
+        //Drops the typed amount of cash on the ground (fn_dropMoney.sqf)
+        class moneyDropGround: moneyDrop {
+            idc = 2028;
+            text = "$STR_Global_Drop";
+            onButtonClick = "[] call life_fnc_dropMoney";
+            x = PMENU_OFFSET_X + 0.212;
         };
 
         class itemEdit: Life_RscEdit {

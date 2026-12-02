@@ -561,13 +561,143 @@ class life_admin_menu {
             idc = 2964;
         };
 
+        //Centre (ESP mode): tick what to show, distance (slider or typed), All Off.
+        //Hidden until the ESP command is run (fn_adminEsp.sqf)
+        class EspShowHeader_Admin: EnvWeatherHeader_Admin {
+            idc = 2975;
+            text = "$STR_Admin_EspShow";
+            y = 0.215 * safezoneH + safezoneY;
+        };
+
+        class EspPlayersCheck_Admin: Life_Checkbox {
+            idc = 2976;
+            onCheckedChanged = "[""check"",0,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
+            x = 0.402 * safezoneW + safezoneX;
+            y = 0.245 * safezoneH + safezoneY;
+            w = 0.0225 * safezoneH;
+            h = 0.03 * safezoneH;
+        };
+
+        class EspPlayersLabel_Admin: Life_RscText {
+            idc = 2977;
+            text = "$STR_Admin_EspPlayers";
+            colorText[] = {0.2,1,0.2,1}; //Green
+            x = 0.402 * safezoneW + safezoneX + 0.026 * safezoneH;
+            y = 0.245 * safezoneH + safezoneY;
+            w = 0.17 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
+        class EspVehiclesCheck_Admin: EspPlayersCheck_Admin {
+            idc = 2978;
+            onCheckedChanged = "[""check"",1,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
+            y = 0.28 * safezoneH + safezoneY;
+        };
+
+        class EspVehiclesLabel_Admin: EspPlayersLabel_Admin {
+            idc = 2979;
+            text = "$STR_Admin_EspVehicles";
+            colorText[] = {0.3,0.6,1,1}; //Blue
+            y = 0.28 * safezoneH + safezoneY;
+        };
+
+        class EspObjectsCheck_Admin: EspPlayersCheck_Admin {
+            idc = 2980;
+            onCheckedChanged = "[""check"",2,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
+            y = 0.315 * safezoneH + safezoneY;
+        };
+
+        class EspObjectsLabel_Admin: EspPlayersLabel_Admin {
+            idc = 2981;
+            text = "$STR_Admin_EspObjects";
+            colorText[] = {1,0.9,0.2,1}; //Yellow
+            y = 0.315 * safezoneH + safezoneY;
+        };
+
+        class EspItemsCheck_Admin: EspPlayersCheck_Admin {
+            idc = 2982;
+            onCheckedChanged = "[""check"",3,(_this select 1) isEqualTo 1] call life_fnc_adminEsp;";
+            y = 0.35 * safezoneH + safezoneY;
+        };
+
+        class EspItemsLabel_Admin: EspPlayersLabel_Admin {
+            idc = 2983;
+            text = "$STR_Admin_EspItems";
+            colorText[] = {1,0.4,0.85,1}; //Pink
+            y = 0.35 * safezoneH + safezoneY;
+        };
+
+        class EspDistHeader_Admin: EnvWeatherHeader_Admin {
+            idc = 2984;
+            text = "$STR_Admin_EspDistance";
+            y = 0.395 * safezoneH + safezoneY;
+        };
+
+        class EspDistSlider_Admin: EnvTimeSlider_Admin {
+            idc = 2985;
+            onSliderPosChanged = "[""slider"",_this select 1] call life_fnc_adminEsp;";
+            y = 0.422 * safezoneH + safezoneY;
+        };
+
+        class EspDistValue_Admin: Life_RscEdit {
+            idc = 2986;
+            text = "1000";
+            maxChars = 4;
+            tooltip = "$STR_Admin_EspDistance_Tip";
+            x = 0.512 * safezoneW + safezoneX;
+            y = 0.422 * safezoneH + safezoneY;
+            w = 0.04 * safezoneW;
+            h = 0.028 * safezoneH;
+        };
+
+        class EspDistSet_Admin: EnvTimeSet_Admin {
+            idc = 2987;
+            onButtonClick = "[""set""] call life_fnc_adminEsp;";
+            y = 0.422 * safezoneH + safezoneY;
+        };
+
+        class EspAllOff_Admin: VItemClose_Admin {
+            idc = 2988;
+            text = "$STR_Admin_EspAllOff";
+            tooltip = "";
+            onButtonClick = "[""alloff""] call life_fnc_adminEsp;";
+            y = 0.72 * safezoneH + safezoneY;
+        };
+
+        class EspClose_Admin: VItemClose_Admin {
+            idc = 2995;
+        };
+
+        //Centre (Modify Cash / Bank Money mode): selected player's current amount, new amount, Set.
+        //Hidden until Modify Cash Money / Modify Bank Money is run (fn_adminMoney.sqf)
+        class MoneyInfo_Admin: BlacklistInfo_Admin {
+            idc = 2989;
+            h = 0.1 * safezoneH;
+        };
+
+        class MoneyAmount_Admin: CompAmount_Admin {
+            idc = 2990;
+            tooltip = "$STR_Admin_MoneyAmount_Tip";
+        };
+
+        class MoneySet_Admin: CompSelf_Admin {
+            idc = 2991;
+            text = "$STR_Admin_Set";
+            tooltip = "";
+            onButtonClick = "[""set""] call life_fnc_adminMoney;";
+        };
+
+        class MoneyClose_Admin: VItemClose_Admin {
+            idc = 2992;
+        };
+
         //Right: scrollable list of online players
         class PlayerList_Admin: Life_RscListBox {
             idc = 2902;
             text = "";
             sizeEx = 0.035;
             //Also refreshes the License / Blacklist panel when one is open
-            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;}; if (life_admin_blacklistMode) then {[""refresh""] call life_fnc_adminBlacklist;}; if !(life_admin_levelMode isEqualTo """") then {[""refresh"",life_admin_levelMode] call life_fnc_adminSetLevel;}; if (life_admin_compMode) then {[""select""] spawn life_fnc_adminCompensate;}; if (life_admin_pitemsMode) then {[""refresh""] call life_fnc_adminPlayerItems;};";
+            onLBSelChanged = "[_this] spawn life_fnc_adminQuery; if (life_admin_licenseMode) then {[""refresh""] call life_fnc_adminLicenses;}; if (life_admin_blacklistMode) then {[""refresh""] call life_fnc_adminBlacklist;}; if !(life_admin_levelMode isEqualTo """") then {[""refresh"",life_admin_levelMode] call life_fnc_adminSetLevel;}; if (life_admin_compMode) then {[""select""] spawn life_fnc_adminCompensate;}; if (life_admin_pitemsMode) then {[""refresh""] call life_fnc_adminPlayerItems;}; if !(life_admin_moneyMode isEqualTo """") then {[""select""] call life_fnc_adminMoney;};";
             x = 0.605 * safezoneW + safezoneX;
             y = 0.215 * safezoneH + safezoneY;
             w = 0.12 * safezoneW;

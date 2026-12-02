@@ -65,6 +65,7 @@ class CfgFunctions {
             class adminCheckLevel {};
             class adminSetEnvironment {};
             class adminCompensate {};
+            class adminSetMoney {};
             class adminDebugExec {};
             class adminGiveItem {};
             class adminHeal {};

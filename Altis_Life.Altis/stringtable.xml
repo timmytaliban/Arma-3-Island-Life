@@ -694,6 +694,63 @@
         <Key ID="STR_Admin_Environment">
             <Original>Weather / Time Menu</Original>
         </Key>
+        <Key ID="STR_Admin_Esp">
+            <Original>ESP</Original>
+        </Key>
+        <Key ID="STR_Admin_EspShow">
+            <Original>Show</Original>
+        </Key>
+        <Key ID="STR_Admin_EspPlayers">
+            <Original>Players</Original>
+        </Key>
+        <Key ID="STR_Admin_EspVehicles">
+            <Original>Vehicles</Original>
+        </Key>
+        <Key ID="STR_Admin_EspVehicleLabel">
+            <Original>Vehicle (%1)</Original>
+        </Key>
+        <Key ID="STR_Admin_EspObjects">
+            <Original>Objects</Original>
+        </Key>
+        <Key ID="STR_Admin_EspItems">
+            <Original>Virtual Items</Original>
+        </Key>
+        <Key ID="STR_Admin_EspDistance">
+            <Original>Distance (metres)</Original>
+        </Key>
+        <Key ID="STR_Admin_EspDistance_Tip">
+            <Original>50 - 4000 metres. Type a distance and press Set, or use the slider.</Original>
+        </Key>
+        <Key ID="STR_Admin_EspAllOff">
+            <Original>Turn All Off</Original>
+        </Key>
+        <Key ID="STR_Admin_EspCash">
+            <Original>Cash</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyCash">
+            <Original>Modify Cash Money</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyBank">
+            <Original>Modify Bank Money</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyHelp">
+            <Original>Type the new amount and press Set. It replaces the current amount.</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyCurrentCash">
+            <Original>Current cash:</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyCurrentBank">
+            <Original>Current bank:</Original>
+        </Key>
+        <Key ID="STR_Admin_MoneyAmount_Tip">
+            <Original>New amount (0 - 999,999,999)</Original>
+        </Key>
+        <Key ID="STR_ANOTF_MoneySetCash">
+            <Original>%1's cash set to $%2.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_MoneySetBank">
+            <Original>%1's bank set to $%2.</Original>
+        </Key>
         <Key ID="STR_Admin_Weather">
             <Original>Weather</Original>
         </Key>
@@ -5675,6 +5732,12 @@
         </Key>
         <Key ID="STR_NOTF_droppedItem">
             <Original>You dropped %1 %2 on the ground.</Original>
+        </Key>
+        <Key ID="STR_NOTF_droppedMoney">
+            <Original>You dropped $%1.</Original>
+        </Key>
+        <Key ID="STR_NOTF_notEnoughMoneyDrop">
+            <Original>You don't have that much cash to drop.</Original>
         </Key>
         <Key ID="STR_NOTF_nowSpectating">
             <Original>You are now spectating %1.\n\nPress F10 to stop spectating.</Original>

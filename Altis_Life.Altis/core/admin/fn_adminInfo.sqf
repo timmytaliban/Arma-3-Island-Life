@@ -71,6 +71,10 @@ private _infoCtrl = CONTROL(2900,2903);
 _infoCtrl ctrlSetStructuredText parseText format ["<t size='.7'>Player Side: %10<br/>Bank: %1<br/>Money: %2<br/>Uniform: %3<br/>Vest: %4<br/>Backpack: %5<br/>Primary: %6<br/>Handgun: %7<br/><t align='center'>Primary Attachments</t><br/>%8<br/><t align='center'>Secondary Attachments</t><br/>%9<br/>%11</t>",
 [(_ret select 0)] call life_fnc_numberText,[(_ret select 1)] call life_fnc_numberText, _uni,_vest,_bp,_prim,_sec,_attach,_secondary,(_ret select 6),_vText];
 
+//Modify Cash / Bank Money panel shows this player's current amount
+life_admin_infoMoney = [_unit,_ret select 0,_ret select 1];
+if !(life_admin_moneyMode isEqualTo "") then {["select"] call life_fnc_adminMoney;};
+
 //Grow the text to fit so the panel can scroll (never smaller than the panel)
 private _pos = ctrlPosition _infoCtrl;
 _pos set [3,(ctrlTextHeight _infoCtrl) max (0.445 * safezoneH)];
