@@ -27,7 +27,19 @@ class playerHUD {
         Life_RscBuffBack_3,
         Life_RscBuffIcon_1,
         Life_RscBuffIcon_2,
-        Life_RscBuffIcon_3
+        Life_RscBuffIcon_3,
+        Life_RscEsms
+    };
+
+    /* Emergency State, bottom right (core\esms\fn_esmsHud.sqf). Hover it with Y open for details */
+    class Life_RscEsms: Life_RscStructuredText {
+        idc = 2220;
+        text = "";
+        colorBackground[] = {0,0,0,0.35};
+        x = 0.85 * safezoneW + safezoneX;
+        y = 0.966667 * safezoneH + safezoneY;
+        w = 0.145 * safezoneW;
+        h = 0.0333333 * safezoneH;
     };
 
     /* Background */

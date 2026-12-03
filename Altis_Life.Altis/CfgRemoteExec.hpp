@@ -138,6 +138,7 @@ class CfgRemoteExec {
         F(TON_fnc_adminJail,SERVER)
         F(TON_fnc_adminJailCheck,SERVER)
         F(TON_fnc_adminJailStatus,SERVER)
+        F(TON_fnc_esmsSet,SERVER)
         F(TON_fnc_saPlayerList,SERVER)
         F(TON_fnc_saPlayerInfo,SERVER)
         F(TON_fnc_saPlayerEdit,SERVER)

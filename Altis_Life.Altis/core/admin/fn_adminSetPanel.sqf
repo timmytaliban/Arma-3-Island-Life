@@ -24,6 +24,7 @@
                     "money"    Modify Cash / Bank Money (fn_adminMoney.sqf)
                     "logs"     Admin Logs (fn_adminLogs.sqf)
                     "kills"    Killfeed Logs (fn_adminKillLogs.sqf)
+                    "esms"     Emergency State (core/esms/fn_esmsPanel.sqf)
                     "jail"     Jail the selected player (fn_adminJail.sqf)
                     "none"     (Super Admin Menu) hide every admin panel, change nothing else
 */
@@ -48,6 +49,7 @@ private _panels = [
     ["money",    "STR_Admin_MoneyCash",   [2989,2990,2991,2992]],
     ["logs",     "STR_Admin_Logs",        [2996,2998,2999,3000,3001,3002]],
     ["kills",    "STR_Admin_KillLogs",    [3015,3016,3017,3018,3020,3021]],
+    ["esms",     "STR_ESMS_Command",      [3022,3023,3024,3025,3026,3027,3028,3029,3030]],
     ["jail",     "STR_Admin_Jail",        [3005,3006,3007,3008,3009,3010,3011,3012,3013,3014]]
 ];
 private _known = (_panels findIf {(_x select 0) isEqualTo _panel}) > -1;
@@ -71,6 +73,8 @@ life_admin_pitemsMode = _panel isEqualTo "pitems";
 life_admin_espMode = _panel isEqualTo "esp";
 life_admin_logsMode = _panel isEqualTo "logs";
 life_admin_killLogsMode = _panel isEqualTo "kills";
+life_admin_esmsMode = _panel isEqualTo "esms";
+if (!life_admin_esmsMode && {!life_police_esmsMode}) then {life_esms_panelOpen = false;};
 life_admin_jailMode = _panel isEqualTo "jail";
 if !(_panel isEqualTo "money") then {life_admin_moneyMode = "";}; //Set to "cash" / "bank" by fn_adminMoney.sqf before opening
 

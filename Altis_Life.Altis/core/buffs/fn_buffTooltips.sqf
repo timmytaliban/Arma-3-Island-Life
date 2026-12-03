@@ -16,6 +16,7 @@
     the 3 icons (player_inv.hpp, 2040 - 2042; they set life_buff_hover) and the
     box (2043). Same order as the icons (fn_buffHud.sqf). Spawned when the menu
     opens (fn_p_openMenu.sqf); runs until it closes.
+    Also the Emergency State at the bottom right (2044 / 2045, life_buff_hover = 10).
 */
 #define HOVER_IDCS [2040,2041,2042]
 #define GREEN "#3BFF5C"
@@ -34,6 +35,32 @@ private _fnc_line = {params ["_good","_text"]; format ["<t color='%1'>%2</t>",[R
 while {!isNull _display} do {
     //Spots only where there's a buff
     {(_display displayCtrl _x) ctrlShow (count life_buffs > _forEachIndex);} forEach HOVER_IDCS;
+
+    //Emergency State (hover spot 2044): its description, and who declared it, why and how long ago
+    private _esmsBox = _display displayCtrl 2045;
+    if (life_buff_hover isEqualTo 10) then {
+        ([] call life_fnc_esmsState) params ["_state","_sName","_hex","_desc"];
+        (missionNamespace getVariable ["life_esms",[0,"","",0,""]]) params ["",["_by",""],["_why",""],["_at",0]];
+        private _ago = round (((serverTime - _at) max 0) / 60);
+        private _lines = [
+            format ["<t font='RobotoCondensedBold'>%1 <t color='%2'>%3</t></t>",localize "STR_ESMS_Title",_hex,_sName],
+            _desc
+        ];
+        if (_state > 0) then {
+            _lines pushBack format ["<t color='#B5B5B5'>%1</t> %2 (%3)",localize "STR_ESMS_DeclaredBy",_by,format [localize "STR_ESMS_MinAgo",_ago]];
+            _lines pushBack format ["<t color='#B5B5B5'>%1</t> %2",localize "STR_ESMS_Reason",_why];
+        };
+        _esmsBox ctrlSetStructuredText parseText format ["<t size='0.85'>%1</t>",_lines joinString "<br/>"];
+        private _pos = ctrlPosition _esmsBox;
+        private _h = (ctrlTextHeight _esmsBox) + 0.005;
+        _pos set [3,_h];
+        _pos set [1,(0.962 * safezoneH + safezoneY) - _h]; //Bottom just above the Emergency State
+        _esmsBox ctrlSetPosition _pos;
+        _esmsBox ctrlCommit 0;
+        _esmsBox ctrlShow true;
+    } else {
+        _esmsBox ctrlShow false;
+    };
 
     private _entry = if (life_buff_hover < 0) then {[]} else {life_buffs param [life_buff_hover,[]]};
     if (_entry isEqualTo []) then {

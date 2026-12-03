@@ -144,6 +144,13 @@ class Life_Client_Core {
         class teleport {};
     };
 
+    class Esms {
+        file = "core\esms";
+        class esmsHud {};
+        class esmsPanel {};
+        class esmsState {};
+    };
+
     class Police {
         file = "core\police";
         class policeMenu {};

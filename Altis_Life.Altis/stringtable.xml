@@ -1888,6 +1888,105 @@
         <Key ID="STR_Police_Cmd_Revoke">
             <Original>Revoke License</Original>
         </Key>
+        <Key ID="STR_ESMS_Command">
+            <Original>Emergency State</Original>
+        </Key>
+        <Key ID="STR_ESMS_Title">
+            <Original>Emergency State:</Original>
+        </Key>
+        <Key ID="STR_ESMS_Normal">
+            <Original>Normal</Original>
+        </Key>
+        <Key ID="STR_ESMS_Minor">
+            <Original>Minor</Original>
+        </Key>
+        <Key ID="STR_ESMS_Major">
+            <Original>Major</Original>
+        </Key>
+        <Key ID="STR_ESMS_Martial">
+            <Original>Martial Law</Original>
+        </Key>
+        <Key ID="STR_ESMS_Normal_Desc">
+            <Original>Normal security state. Normal laws and police procedures apply.</Original>
+        </Key>
+        <Key ID="STR_ESMS_Minor_Desc">
+            <Original>Significant criminal activity is present. Expect increase police activity.</Original>
+        </Key>
+        <Key ID="STR_ESMS_Major_Desc">
+            <Original>Major criminal activity is present. Expect heightened police presence and increased security measures.</Original>
+        </Key>
+        <Key ID="STR_ESMS_Martial_Desc">
+            <Original>Civilians must seek shelter and follow all police orders; armed civilians may be engaged on sight.</Original>
+        </Key>
+        <Key ID="STR_ESMS_DeclaredBy">
+            <Original>Declared by:</Original>
+        </Key>
+        <Key ID="STR_ESMS_MinAgo">
+            <Original>%1 min ago</Original>
+        </Key>
+        <Key ID="STR_ESMS_Reason">
+            <Original>Reason:</Original>
+        </Key>
+        <Key ID="STR_ESMS_EndIn">
+            <Original>Can be ended in %1</Original>
+        </Key>
+        <Key ID="STR_ESMS_CanEnd">
+            <Original>Can now be ended.</Original>
+        </Key>
+        <Key ID="STR_ESMS_State_Tip">
+            <Original>State to declare</Original>
+        </Key>
+        <Key ID="STR_ESMS_ReasonLabel">
+            <Original>Justification:</Original>
+        </Key>
+        <Key ID="STR_ESMS_Declare">
+            <Original>Declare</Original>
+        </Key>
+        <Key ID="STR_ESMS_End">
+            <Original>End Emergency State</Original>
+        </Key>
+        <Key ID="STR_ESMS_DeclareConfirm">
+            <Original>Declare a %1 Emergency State?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
+        </Key>
+        <Key ID="STR_ESMS_EndConfirm">
+            <Original>End the %1 Emergency State and go back to Normal?</Original>
+        </Key>
+        <Key ID="STR_ESMS_PickState">
+            <Original>Pick a state to declare.</Original>
+        </Key>
+        <Key ID="STR_ESMS_NoReason">
+            <Original>Enter a justification first.</Original>
+        </Key>
+        <Key ID="STR_ESMS_DeclaredMsg">
+            <Original>EMERGENCY STATE: %1 declared by %2. Reason: %3</Original>
+        </Key>
+        <Key ID="STR_ESMS_EndedMsg">
+            <Original>EMERGENCY STATE: %1 ended by %2. Back to Normal.</Original>
+        </Key>
+        <Key ID="STR_ESMS_TooSoon">
+            <Original>The Emergency State can only be ended after 15 minutes.</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceDeclare">
+            <Original>Force Declare</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceReset">
+            <Original>Force Reset</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForcedReason">
+            <Original>Admin override</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceDeclareConfirm">
+            <Original>Force the Emergency State to %1 now?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceResetConfirm">
+            <Original>Force the %1 Emergency State back to Normal now? (Skips the 15 minutes.)</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceDeclaredMsg">
+            <Original>EMERGENCY STATE: %1 forced by admin %2. Reason: %3</Original>
+        </Key>
+        <Key ID="STR_ESMS_ForceResetMsg">
+            <Original>EMERGENCY STATE: %1 reset to Normal by admin %2.</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

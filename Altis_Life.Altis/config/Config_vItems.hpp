@@ -581,109 +581,7 @@ class VirtualItems {
         itemDescription = "Item Description";
     };
 
-    //Drugs
-    class heroin_unprocessed {
-        variable = "heroinUnprocessed";
-        displayName = "STR_Item_HeroinU";
-        weight = 6;
-        buyPrice = -1;
-        sellPrice = -1;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_heroinUnprocessed.paa";
-        processedItem = "heroin_processed";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
-    class heroin_processed {
-        variable = "heroinProcessed";
-        buff = "heroin"; //Config_Buffs.hpp
-        displayName = "STR_Item_HeroinP";
-        weight = 4;
-        buyPrice = 3500;
-        sellPrice = 2560;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_heroinProcessed.paa";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
-    class cannabis {
-        variable = "cannabis";
-        displayName = "STR_Item_Cannabis";
-        weight = 4;
-        buyPrice = -1;
-        sellPrice = -1;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_cannabis.paa";
-        processedItem = "marijuana";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
-    class marijuana {
-        variable = "marijuana";
-        buff = "marijuana"; //Config_Buffs.hpp
-        displayName = "STR_Item_Marijuana";
-        weight = 3;
-        buyPrice = 2800;
-        sellPrice = 2350;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_marijuana.paa";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
-    class cocaine_unprocessed {
-        variable = "cocaineUnprocessed";
-        displayName = "STR_Item_CocaineU";
-        weight = 6;
-        buyPrice = -1;
-        sellPrice = -1;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_cocaineUnprocessed.paa";
-        processedItem = "cocaine_processed";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
-    class cocaine_processed {
-        variable = "cocaineProcessed";
-        buff = "cocaine"; //Config_Buffs.hpp
-        displayName = "STR_Item_CocaineP";
-        weight = 4;
-        buyPrice = -1;
-        sellPrice = 5000;
-        illegal = true;
-        edible = -1;
-        drinkable = -1;
-        icon = "icons\ico_cocaineProcessed.paa";
-        dropModel = "Land_Suitcase_F";
-        itemType = "Drugs";
-        itemTypeColour = "red";
-        itemDescription = "Item Description";
-    };
-
+//Drugs
     //Drink
     class redgull {
         variable = "redgull";
@@ -1245,7 +1143,7 @@ class VirtualItems {
         itemTypeColour = "white";
         itemDescription = "Used to revive players";
     };
-
+// Drugs
     class vitamins {
         variable = "vitamins";
         buff = "vitamins"; //Config_Buffs.hpp
@@ -1260,7 +1158,7 @@ class VirtualItems {
         dropModel = "Land_VitaminBottle_F";
         itemType = "Medical";
         itemTypeColour = "white";
-        itemDescription = "Use to get a small buff to sprinting and weapon sway that lasts 15 minutes. Doesn't stack, and wears off if you take any other drug.";
+        itemDescription = "Use to get a small buff to sprinting and weapon sway that lasts 10 minutes.";
     };
 
     class steroids {
@@ -1277,6 +1175,105 @@ class VirtualItems {
         dropModel = "Land_Antimalaricum_01_F";
         itemType = "Medical";
         itemTypeColour = "yellow";
-        itemDescription = "Use to get a moderate buff to sprinting and weapon sway that lasts 10 minutes. Doesn't stack, and wears off if you take any other drug. Has some health risks. Can also be used to make meth. Illegal in large quantities.";
+        itemDescription = "Use to get a moderate buff to sprinting and weapon sway that lasts 5 minutes. Has some health risks. Can also be used to make meth. Illegal in large quantities.";
+    };
+
+    class heroin_unprocessed {
+        variable = "heroinUnprocessed";
+        displayName = "STR_Item_HeroinU";
+        weight = 6;
+        buyPrice = -1;
+        sellPrice = -1;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_heroinUnprocessed.paa";
+        processedItem = "heroin_processed";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
+    };
+
+    class heroin_processed {
+        variable = "heroinProcessed";
+        displayName = "STR_Item_HeroinP";
+        weight = 4;
+        buyPrice = 3500;
+        sellPrice = 2560;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_heroinProcessed.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
+    };
+
+    class cannabis {
+        variable = "cannabis";
+        displayName = "STR_Item_Cannabis";
+        weight = 4;
+        buyPrice = -1;
+        sellPrice = -1;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_cannabis.paa";
+        processedItem = "marijuana";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
+    };
+
+    class marijuana {
+        variable = "marijuana";
+        displayName = "STR_Item_Marijuana";
+        weight = 3;
+        buyPrice = 2800;
+        sellPrice = 2350;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_marijuana.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
+    };
+
+    class cocaine_unprocessed {
+        variable = "cocaineUnprocessed";
+        displayName = "STR_Item_CocaineU";
+        weight = 6;
+        buyPrice = -1;
+        sellPrice = -1;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_cocaineUnprocessed.paa";
+        processedItem = "cocaine_processed";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
+    };
+
+    class cocaine_processed {
+        variable = "cocaineProcessed";
+        displayName = "STR_Item_CocaineP";
+        weight = 4;
+        buyPrice = -1;
+        sellPrice = 5000;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_cocaineProcessed.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "Item Description";
     };
 };

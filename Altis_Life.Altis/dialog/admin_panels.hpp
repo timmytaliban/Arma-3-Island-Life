@@ -355,6 +355,62 @@ class KillsClose_Admin: AP_CloseBase {
     AP_CLOSE_POS
 };
 
+//--- Emergency State: state, pick one, justification, Declare / End (core\esms\fn_esmsPanel.sqf)
+class EsmsInfo_Admin: AP_InfoBoxBase {
+    idc = 3022;
+    AP_POS(0,0,1,0.2)
+};
+class EsmsState_Admin: Life_RscCombo {
+    idc = 3023;
+    tooltip = "$STR_ESMS_State_Tip";
+    AP_POS(0,0.21,1,0.03)
+};
+class EsmsReasonLabel_Admin: Life_RscText {
+    idc = 3024;
+    text = "$STR_Police_RvJustification";
+    colorText[] = {0.71,0.71,0.71,1};
+    sizeEx = 0.03;
+    AP_POS(0,0.248,1,0.022)
+};
+class EsmsReason_Admin: AP_EditBase {
+    idc = 3025;
+    maxChars = 150;
+    AP_POS(0,0.272,1,0.03)
+};
+class EsmsDeclare_Admin: AP_ButtonBase {
+    idc = 3026;
+    text = "$STR_ESMS_Declare";
+    colorBackground[] = {0.15,0.6,0.2,0.75};
+    onButtonClick = "[""declare""] spawn life_fnc_esmsPanel;";
+    AP_POS(0,0.312,0.4875,0.028)
+};
+class EsmsEnd_Admin: AP_ButtonBase {
+    idc = 3027;
+    text = "$STR_ESMS_End";
+    colorBackground[] = {0.7,0.15,0.15,0.75};
+    onButtonClick = "[""end""] spawn life_fnc_esmsPanel;";
+    AP_POS(0.5125,0.312,0.4875,0.028)
+};
+//Admin only: set the state now (no justification needed) / back to Normal now (no 15 minutes)
+class EsmsForceDeclare_Admin: AP_ButtonBase {
+    idc = 3029;
+    text = "$STR_ESMS_ForceDeclare";
+    colorBackground[] = {0.35,0.7,0.95,0.75};
+    onButtonClick = "[""forcedeclare""] spawn life_fnc_esmsPanel;";
+    AP_POS(0,0.348,0.4875,0.028)
+};
+class EsmsForceReset_Admin: AP_ButtonBase {
+    idc = 3030;
+    text = "$STR_ESMS_ForceReset";
+    colorBackground[] = {0.95,0.45,0.7,0.75};
+    onButtonClick = "[""forcereset""] spawn life_fnc_esmsPanel;";
+    AP_POS(0.5125,0.348,0.4875,0.028)
+};
+class EsmsClose_Admin: AP_CloseBase {
+    idc = 3028;
+    AP_CLOSE_POS
+};
+
 //--- Jail: who, status (police / admin jail), minutes + reason, Jail, Release / Unjail (fn_adminJail.sqf)
 class JailInfo_Admin: AP_InfoBoxBase {
     idc = 3005;

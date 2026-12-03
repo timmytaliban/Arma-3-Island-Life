@@ -16,6 +16,12 @@ life_server_isReady = false;
 _extDBNotLoaded = "";
 serv_sv_use = [];
 publicVariable "life_server_isReady";
+
+//Emergency State (ESMS): Normal at every start. [state, declared by, reason, declared at (serverTime), declared by (UID)]
+//Changed only by TON_fnc_esmsSet; read anywhere with (life_esms select 0): 0 Normal, 1 Minor, 2 Major, 3 Martial Law
+life_esms = [0,"","",0,""];
+publicVariable "life_esms";
+
 life_save_civilian_position = if (LIFE_SETTINGS(getNumber,"save_civilian_position") isEqualTo 0) then {false} else {true};
 fn_whoDoneIt = compile preprocessFileLineNumbers "\life_server\Functions\Systems\fn_whoDoneIt.sqf";
 

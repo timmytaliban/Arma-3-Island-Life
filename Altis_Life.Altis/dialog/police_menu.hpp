@@ -310,6 +310,61 @@ class life_police_menu {
             x = PM_X(0.6365);
         };
 
+        //---------- Emergency State (hidden until the Emergency State command is run): state, pick one, justification, Declare / End (fn_esmsPanel.sqf) ----------
+        class EsmsInfo: Life_RscStructuredText {
+            idc = 9985;
+            text = "";
+            colorBackground[] = {0,0,0,0.4};
+            x = PM_X(0.3535);
+            y = PM_Y(0.245);
+            w = 0.418 * safezoneW;
+            h = 0.22 * safezoneH;
+        };
+        class EsmsState: Life_RscCombo {
+            idc = 9986;
+            tooltip = "$STR_ESMS_State_Tip";
+            x = PM_X(0.3535);
+            y = PM_Y(0.475);
+            w = 0.418 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+        class EsmsReasonLabel: Life_RscText {
+            idc = 9987;
+            text = "$STR_Police_RvJustification";
+            colorText[] = {0.71,0.71,0.71,1};
+            sizeEx = 0.03;
+            x = PM_X(0.3535);
+            y = PM_Y(0.512);
+            w = 0.418 * safezoneW;
+            h = 0.022 * safezoneH;
+        };
+        class EsmsReason: Life_RscEdit {
+            idc = 9988;
+            text = "";
+            maxChars = 150;
+            x = PM_X(0.3535);
+            y = PM_Y(0.536);
+            w = 0.418 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+        class EsmsDeclare: Life_RscButtonMenu {
+            idc = 9989;
+            text = "$STR_ESMS_Declare";
+            colorBackground[] = {0.15,0.6,0.2,0.75};
+            onButtonClick = "[""declare""] spawn life_fnc_esmsPanel;";
+            x = PM_X(0.3535);
+            y = PM_Y(0.576);
+            w = 0.205 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+        class EsmsEnd: EsmsDeclare {
+            idc = 9990;
+            text = "$STR_ESMS_End";
+            colorBackground[] = {0.7,0.15,0.15,0.75};
+            onButtonClick = "[""end""] spawn life_fnc_esmsPanel;";
+            x = PM_X(0.5665);
+        };
+
         //Shown only while one of those is open (fn_policeSetPanel.sqf)
         class PanelClose: Life_RscButtonMenu {
             idc = 9977;

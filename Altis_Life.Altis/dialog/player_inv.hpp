@@ -392,6 +392,26 @@ class playerSettings {
             x = 0.5885 * safezoneW + safezoneX + 2 * (0.025 * safezoneH + 0.003 * safezoneW);
         };
 
+        //Hover spot over the HUD's Emergency State (hud_stats.hpp Life_RscEsms, same position) and its box above it
+        class EsmsHover: BuffHover_1 {
+            idc = 2044;
+            onMouseEnter = "life_buff_hover = 10;";
+            onMouseExit = "if (life_buff_hover isEqualTo 10) then {life_buff_hover = -1;};";
+            x = 0.85 * safezoneW + safezoneX;
+            y = 0.966667 * safezoneH + safezoneY;
+            w = 0.145 * safezoneW;
+            h = 0.0333333 * safezoneH;
+        };
+        class EsmsInfo: Life_RscStructuredText {
+            idc = 2045;
+            text = "";
+            colorBackground[] = {0,0,0,0.75};
+            x = 0.8 * safezoneW + safezoneX;
+            y = 0.9 * safezoneH + safezoneY;
+            w = 0.195 * safezoneW;
+            h = 0.06 * safezoneH;
+        };
+
         //Box above the buff icons while one is hovered: name, time left, effects (green helps, red hurts). fn_buffTooltips.sqf
         //sizes it to fit and keeps its bottom just above the icons
         class BuffInfo: Life_RscStructuredText {
