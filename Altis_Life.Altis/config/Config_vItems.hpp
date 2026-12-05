@@ -27,14 +27,14 @@ class VirtualShops {
         name = "STR_Shops_Rebel";
         side = "civ";
         conditions = "license_civ_rebel";
-        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "lockpick", "pickaxe", "toolkit", "fuelFull", "peach", "boltcutter", "blastingcharge" };
+        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "lockpick", "ziptie", "pickaxe", "toolkit", "fuelFull", "peach", "boltcutter", "blastingcharge" };
     };
 
     class gang {
         name = "STR_Shops_Gang";
         side = "civ";
         conditions = "";
-        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "lockpick", "pickaxe", "toolkit", "fuelFull", "peach", "boltcutter", "blastingcharge" };
+        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "lockpick", "ziptie", "pickaxe", "toolkit", "fuelFull", "peach", "boltcutter", "blastingcharge" };
     };
 
     class wongs {
@@ -242,6 +242,22 @@ class VirtualItems {
         itemType = "Contraband";
         itemTypeColour = "orange";
         itemDescription = "Use to break into vehicles and houses.";
+    };
+
+    class ziptie {
+        variable = "ziptie";
+        displayName = "STR_Item_Ziptie";
+        weight = 1;
+        buyPrice = 500;
+        sellPrice = 250;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_lockpick.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Illegal Tools";
+        itemTypeColour = "orange";
+        itemDescription = "STR_Item_Ziptie_Desc";
     };
 
     class goldbar {

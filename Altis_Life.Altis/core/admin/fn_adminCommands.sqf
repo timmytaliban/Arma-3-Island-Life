@@ -38,6 +38,7 @@ private _sections = [
     ["STR_Admin_Header_Powers", [
         ["STR_Admin_Invisible",  2, "[] call life_fnc_adminInvisible;", "isObjectHidden player"],
         ["STR_Admin_Teleport",   2, "[] call life_fnc_adminTeleport;", ""],
+        ["STR_CP_AdminCmd",      getNumber (missionConfigFile >> "Checkpoints" >> "adminLevel"), "[""open""] call life_fnc_cpAdminRemove;", ""],
         ["STR_Admin_Fly",        2, "[] call life_fnc_adminFly;", "life_admin_fly"],
         ["STR_Admin_God",        2, "[] call life_fnc_adminGodMode;", "life_god"],
         ["STR_Admin_DebugCam",   2, "[] call life_fnc_adminDebugCam;", ""],

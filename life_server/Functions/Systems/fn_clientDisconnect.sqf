@@ -12,6 +12,9 @@ params [
     "",
     ["_uid","",[""]]
 ];
+//Police Checkpoint Builder: their placed items go when they leave
+if !(_uid isEqualTo "") then {[objNull,"uid",_uid] call TON_fnc_checkpointRemove;};
+
 if (isNull _unit) exitWith {};
 
 //Save civilian position

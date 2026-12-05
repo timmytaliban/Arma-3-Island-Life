@@ -144,6 +144,14 @@ class Life_Client_Core {
         class teleport {};
     };
 
+    class Checkpoint {
+        file = "core\checkpoint";
+        class cpAdminRemove {};
+        class cpBuilder {};
+        class cpInZone {};
+        class cpResult {};
+    };
+
     class Esms {
         file = "core\esms";
         class esmsHud {};
@@ -176,6 +184,9 @@ class Life_Client_Core {
         class jailMe {};
         class knockedOut {};
         class knockoutAction {};
+        class civInteractionMenu {};
+        class ziptieAction {};
+        class ziptieDisarmed {};
         class removeLicenses {};
         class robPerson {};
         class robReceive {};

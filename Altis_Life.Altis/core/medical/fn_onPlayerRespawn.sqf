@@ -16,6 +16,8 @@ life_drop_inUse = false; //Reset drop lock (see fn_dropItem.sqf)
 _unit setVariable ["restrained",false,true];
 _unit setVariable ["Escorting",false,true];
 _unit setVariable ["transporting",false,true];
+_unit setVariable ["ziptied",false,true];
+_unit setVariable ["restrainedDown",false,true];
 _unit setVariable ["playerSurrender",false,true];
 _unit setVariable ["steam64id",getPlayerUID player,true]; //Reset the UID.
 _unit setVariable ["realname",profileName,true]; //Reset the players name.

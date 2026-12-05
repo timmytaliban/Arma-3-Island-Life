@@ -17,3 +17,4 @@ detach _unit;
 [_nearestVehicle] remoteExecCall ["life_fnc_moveIn",_unit];
 _unit setVariable ["Escorting",false,true];
 _unit setVariable ["transporting",true,true];
+_unit setVariable ["restrainedDown",false,true]; //Not lying down any more (fn_ziptieAction.sqf)

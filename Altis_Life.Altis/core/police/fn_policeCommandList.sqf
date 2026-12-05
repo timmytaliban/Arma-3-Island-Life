@@ -25,6 +25,7 @@ private _sections = [
         ["STR_Police_Cmd_Overview",  1, "[""overview""] call life_fnc_policePlaceholder;"],
         ["STR_ESMS_Command",         getNumber (missionConfigFile >> "ESMS" >> "copLevel"), "[""toggle""] call life_fnc_esmsPanel;"],
         ["STR_Police_Cmd_Patrol",    1, "[""toggle""] call life_fnc_policePatrol;"],
+        ["STR_CP_Command",           getNumber (missionConfigFile >> "Checkpoints" >> "copLevel"), "[""open""] spawn life_fnc_cpBuilder;"],
         ["STR_Police_Cmd_Database",  1, "[""toggle""] call life_fnc_policeDatabase;"],
         ["STR_Police_Cmd_Revoke",    2, "[""toggle""] call life_fnc_policeRevoke;"],
         ["STR_Police_Cmd_Wanted",    1, "closeDialog 0; [] call life_fnc_wantedMenu;"],

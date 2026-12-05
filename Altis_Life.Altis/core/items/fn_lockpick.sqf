@@ -79,6 +79,8 @@ if (!_isVehicle) then {
     _curTarget setVariable ["restrained",false,true];
     _curTarget setVariable ["Escorting",false,true];
     _curTarget setVariable ["transporting",false,true];
+    _curTarget setVariable ["ziptied",false,true];
+    _curTarget setVariable ["restrainedDown",false,true];
 } else {
     _dice = random(100);
     if (_dice < 30) then {

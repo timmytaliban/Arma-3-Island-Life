@@ -124,7 +124,10 @@ if (playerSide isEqualTo west) then {
         };
     };
 
-    _Btn4 ctrlShow false;
+    //Pull Out: restrained players only (zipties)
+    _Btn4 ctrlSetText localize "STR_vInAct_PullOut";
+    _Btn4 buttonSetAction "[""pullout"",life_vInact_curTarget] call life_fnc_ziptieAction; closeDialog 0;";
+    _Btn4 ctrlShow (playerSide isEqualTo civilian && {((crew _curTarget) findIf {_x getVariable ["restrained",false]}) > -1});
     _Btn5 ctrlShow false;
     _Btn6 ctrlShow false;
 };

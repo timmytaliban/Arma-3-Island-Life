@@ -34,6 +34,16 @@ _unit setVariable ["name",profileName,true]; //Set my name so they can say my na
 _unit setVariable ["restrained",false,true];
 _unit setVariable ["Escorting",false,true];
 _unit setVariable ["transporting",false,true];
+_unit setVariable ["ziptied",false,true];
+_unit setVariable ["restrainedDown",false,true];
+//Escorting someone: let go of them (they stay restrained)
+private _escorted = _unit getVariable ["escortingPlayer",objNull];
+if (!isNull _escorted) then {
+    detach _escorted;
+    _escorted setVariable ["Escorting",false,true];
+};
+_unit setVariable ["escortingPlayer",nil];
+_unit setVariable ["isEscorting",false];
 _unit setVariable ["playerSurrender",false,true];
 _unit setVariable ["steam64id",(getPlayerUID player),true]; //Set the UID.
 

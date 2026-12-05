@@ -318,13 +318,13 @@ class life_police_menu {
             x = PM_X(0.3535);
             y = PM_Y(0.245);
             w = 0.418 * safezoneW;
-            h = 0.22 * safezoneH;
+            h = 0.32 * safezoneH;
         };
         class EsmsState: Life_RscCombo {
             idc = 9986;
             tooltip = "$STR_ESMS_State_Tip";
             x = PM_X(0.3535);
-            y = PM_Y(0.475);
+            y = PM_Y(0.575);
             w = 0.418 * safezoneW;
             h = 0.03 * safezoneH;
         };
@@ -334,7 +334,7 @@ class life_police_menu {
             colorText[] = {0.71,0.71,0.71,1};
             sizeEx = 0.03;
             x = PM_X(0.3535);
-            y = PM_Y(0.512);
+            y = PM_Y(0.612);
             w = 0.418 * safezoneW;
             h = 0.022 * safezoneH;
         };
@@ -343,7 +343,7 @@ class life_police_menu {
             text = "";
             maxChars = 150;
             x = PM_X(0.3535);
-            y = PM_Y(0.536);
+            y = PM_Y(0.636);
             w = 0.418 * safezoneW;
             h = 0.03 * safezoneH;
         };
@@ -353,7 +353,7 @@ class life_police_menu {
             colorBackground[] = {0.15,0.6,0.2,0.75};
             onButtonClick = "[""declare""] spawn life_fnc_esmsPanel;";
             x = PM_X(0.3535);
-            y = PM_Y(0.576);
+            y = PM_Y(0.676);
             w = 0.205 * safezoneW;
             h = 0.03 * safezoneH;
         };

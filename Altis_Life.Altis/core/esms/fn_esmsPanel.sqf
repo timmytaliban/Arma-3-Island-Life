@@ -95,6 +95,14 @@ switch (_mode) do {
                 _text = _text + format ["<t color='#3BFF5C'>%1</t>",localize "STR_ESMS_CanEnd"];
             };
         };
+        //Police: when each state should be declared, first (STR_ESMS_PoliceGuide*)
+        if (_police) then {
+            _text = format ["<t color='#D0D0D0'>%1</t><br/><t color='%2' font='RobotoCondensedBold'>%3</t> = %4<br/><t color='%5' font='RobotoCondensedBold'>%6</t> = %7<br/><t color='%8' font='RobotoCondensedBold'>%9</t> = %10<br/><br/>",
+                localize "STR_ESMS_PoliceGuide",
+                ([1] call life_fnc_esmsState) select 2,([1] call life_fnc_esmsState) select 1,localize "STR_ESMS_PoliceGuide_Minor",
+                ([2] call life_fnc_esmsState) select 2,([2] call life_fnc_esmsState) select 1,localize "STR_ESMS_PoliceGuide_Major",
+                ([3] call life_fnc_esmsState) select 2,([3] call life_fnc_esmsState) select 1,localize "STR_ESMS_PoliceGuide_Martial"] + _text;
+        };
         (_display displayCtrl _idInfo) ctrlSetStructuredText parseText format ["<t size='0.9'>%1</t>",_text];
         //End: only once it's lasted minDuration
         (_display displayCtrl _idEnd) ctrlShow (_state > 0 && {_elapsed >= _minTime});

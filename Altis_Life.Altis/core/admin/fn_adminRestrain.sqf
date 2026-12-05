@@ -20,6 +20,8 @@ if (_unit getVariable ["restrained",false]) then {
     _unit setVariable ["restrained",false,true];
     _unit setVariable ["Escorting",false,true];
     _unit setVariable ["transporting",false,true];
+    _unit setVariable ["ziptied",false,true];
+    _unit setVariable ["restrainedDown",false,true];
     detach _unit;
     hint format [localize "STR_ANOTF_Unrestrained",_name];
 } else {

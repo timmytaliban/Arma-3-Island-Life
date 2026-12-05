@@ -5,7 +5,7 @@
     Description:
 
 */
-if (playerSide isEqualTo west || (isNull objectParent player)) exitWith {};
+if ((playerSide isEqualTo west && {!(player getVariable ["restrained",false])}) || (isNull objectParent player)) exitWith {}; //Restrained cops too (civilian zipties)
 if (player getVariable "restrained") then {
     detach player;
     player setVariable ["Escorting",false,true];

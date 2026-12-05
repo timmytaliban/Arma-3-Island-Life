@@ -22,6 +22,10 @@ publicVariable "life_server_isReady";
 life_esms = [0,"","",0,""];
 publicVariable "life_esms";
 
+//Police Checkpoint Builder: every placed item, for everyone (TON_fnc_checkpointPlace / TON_fnc_checkpointRemove)
+life_cp_objects = [];
+publicVariable "life_cp_objects";
+
 life_save_civilian_position = if (LIFE_SETTINGS(getNumber,"save_civilian_position") isEqualTo 0) then {false} else {true};
 fn_whoDoneIt = compile preprocessFileLineNumbers "\life_server\Functions\Systems\fn_whoDoneIt.sqf";
 

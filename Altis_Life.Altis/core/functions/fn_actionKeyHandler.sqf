@@ -13,6 +13,10 @@ if (life_action_inUse) exitWith {}; //Action is in use, exit to prevent spamming
 if (life_interrupted) exitWith {life_interrupted = false;};
 _isWater = surfaceIsWater (visiblePositionASL player);
 
+if (playerSide isEqualTo civilian && {player getVariable ["isEscorting",false]}) exitWith {
+    [] call life_fnc_civInteractionMenu; //Escorting: Stop Escorting / Put in Vehicle
+};
+
 if (playerSide isEqualTo west && {player getVariable ["isEscorting",false]}) exitWith {
     [] call life_fnc_copInteractionMenu;
 };
@@ -94,6 +98,10 @@ if (_curObject isKindOf "CAManBase" && {!alive _curObject}) exitWith {
 if (isPlayer _curObject && _curObject isKindOf "CAManBase") then {
     if ((_curObject getVariable ["restrained",false]) && !dialog && playerSide isEqualTo west) then {
         [_curObject] call life_fnc_copInteractionMenu;
+    };
+    //Civilians: their own interaction menu (zipties, escort, disarm...) on any living player
+    if (playerSide isEqualTo civilian && {alive _curObject} && {!dialog} && {player distance _curObject < 4}) then {
+        [_curObject] call life_fnc_civInteractionMenu;
     };
 } else {
     //OK, it wasn't a player so what is it?

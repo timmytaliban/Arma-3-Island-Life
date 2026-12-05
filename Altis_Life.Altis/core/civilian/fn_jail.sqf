@@ -20,6 +20,16 @@ _illegalItems = LIFE_SETTINGS(getArray,"jail_seize_vItems");
 player setVariable ["restrained",false,true];
 player setVariable ["Escorting",false,true];
 player setVariable ["transporting",false,true];
+player setVariable ["ziptied",false,true];
+player setVariable ["restrainedDown",false,true];
+//Escorting someone: let go of them (they stay restrained)
+private _escorted = player getVariable ["escortingPlayer",objNull];
+if (!isNull _escorted) then {
+    detach _escorted;
+    _escorted setVariable ["Escorting",false,true];
+};
+player setVariable ["escortingPlayer",nil];
+player setVariable ["isEscorting",false];
 
 titleText[localize "STR_Jail_Warn","PLAIN"];
 hint localize "STR_Jail_LicenseNOTF";

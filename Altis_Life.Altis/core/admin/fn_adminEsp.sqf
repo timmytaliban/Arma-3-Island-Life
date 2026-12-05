@@ -12,6 +12,7 @@
                                (cars, air, boats, static weapons)
         Objects        Yellow  Gear on the ground: what's in it, e.g. "MX 6.5 mm, Combat Fatigues +2"
                                (ground weapon holders, incl. what's left when someone dies)
+                       Orange  Police checkpoint items: "Checkpoint: Road Cone (by Name)"
         Virtual Items  Pink    Item name and quantity (dropped on the ground)
 
     Distance: slider or typed in (50 - 4000 m), measured from the camera
@@ -127,6 +128,14 @@ private _fnc_update = {
                                 if !(_label isEqualTo "") then {_cache pushBack [_x,[1,0.9,0.2,1],_label,0];};
                             };
                         } forEach _holders;
+
+                        //Police Checkpoint Builder items (orange): "Checkpoint: Road Cone (by Name)"
+                        {
+                            if (!isNull _x && {(_x distance _origin) <= _max}) then {
+                                (_x getVariable ["life_cp",["","?","?"]]) params ["","_by","_cpName"];
+                                _cache pushBack [_x,[1,0.6,0.15,1],format [localize "STR_Admin_EspCheckpoint",_cpName,_by],0.5];
+                            };
+                        } forEach (missionNamespace getVariable ["life_cp_objects",[]]);
                     };
 
                     //Virtual items (pink): dropped Altis Life items (objects with an "item" variable)

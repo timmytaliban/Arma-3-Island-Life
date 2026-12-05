@@ -29,5 +29,6 @@
 #include "federalReserve.hpp"
 #include "admin_debug.hpp"
 #include "police_menu.hpp"
+#include "checkpoint_builder.hpp"
 #include "FuelStat.hpp"
 #include "newsStation.hpp"

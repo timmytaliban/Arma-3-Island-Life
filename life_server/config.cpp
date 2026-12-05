@@ -79,6 +79,8 @@ class CfgFunctions {
             class adminCompensate {};
             class adminSetMoney {};
             class esmsSet {};
+            class checkpointPlace {};
+            class checkpointRemove {};
             class adminDebugExec {};
             class adminGiveItem {};
             class adminHeal {};

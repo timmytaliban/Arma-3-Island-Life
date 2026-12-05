@@ -72,6 +72,8 @@ if (player getVariable ["restrained",false]) then {
     player setVariable ["restrained",false,true];
     player setVariable ["Escorting",false,true];
     player setVariable ["transporting",false,true];
+    player setVariable ["ziptied",false,true];
+    player setVariable ["restrainedDown",false,true];
     detach player;
 };
 
