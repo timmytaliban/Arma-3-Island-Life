@@ -90,7 +90,7 @@ switch (_mode) do {
         if (_reason isEqualTo "") then {_reason = "Admin override";};
         life_esms = [_state,_name,_reason,serverTime,getPlayerUID _unit];
         publicVariable "life_esms";
-        [[0,1],"STR_ESMS_ForceDeclaredMsg",true,[[_state] call _fnc_stateName,_name,_reason]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+        [[4,1],"STR_ESMS_ForceDeclaredMsg",true,[[_state] call _fnc_stateName,_name,_reason]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, admin) FORCE declared %3. Reason: %4",_name,getPlayerUID _unit,[_state] call _fnc_stateName,_reason];
         [_unit,"Emergency State",format ["Force declared %1",[_state] call _fnc_stateName],_reason] call TON_fnc_adminLogWrite;
     };
@@ -100,7 +100,7 @@ switch (_mode) do {
         private _old = life_esms select 0;
         life_esms = [0,_name,"",serverTime,getPlayerUID _unit];
         publicVariable "life_esms";
-        [[0,1],"STR_ESMS_ForceResetMsg",true,[[_old] call _fnc_stateName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+        [[4,1],"STR_ESMS_ForceResetMsg",true,[[_old] call _fnc_stateName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, admin) FORCE reset %3 to Normal",_name,getPlayerUID _unit,[_old] call _fnc_stateName];
         [_unit,"Emergency State",format ["Force reset %1 to Normal",[_old] call _fnc_stateName],""] call TON_fnc_adminLogWrite;
     };

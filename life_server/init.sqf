@@ -149,6 +149,11 @@ life_radio_west = radioChannelCreate [[0, 0.95, 1, 0.8], "Side Channel", "%UNIT_
 life_radio_civ = radioChannelCreate [[0, 0.95, 1, 0.8], "Side Channel", "%UNIT_NAME", []];
 life_radio_indep = radioChannelCreate [[0, 0.95, 1, 0.8], "Side Channel", "%UNIT_NAME", []];
 
+/* Red "ADMIN" channel for admin notifications (shown with life_fnc_adminChat / broadcast type 4).
+   Every player is added in TON_fnc_manageSC. Last param = quick-chat only, so players can't type in it. */
+life_radio_admin = radioChannelCreate [[0.9, 0.1, 0.1, 1], "ADMIN", "SERVER", [], true];
+publicVariable "life_radio_admin";
+
 /* Set the amount of gold in the federal reserve at mission start */
 fed_bank setVariable ["safe",count playableUnits,true];
 [] spawn TON_fnc_federalUpdate;

@@ -34,7 +34,7 @@ if (_mode isEqualTo "charge") then {
 
     if (life_admin_wantedMode) then {
         private _crime = "STR_Crime_" + _code;
-        [0,"STR_ANOTF_AdminPardonedCharge",true,[_adminName,_name,[_code,localize _crime] select (isLocalized _crime)]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+        [4,"STR_ANOTF_AdminPardonedCharge",true,[_adminName,_name,[_code,localize _crime] select (isLocalized _crime)]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
     };
 } else {
     if (life_HC_isActive) then {
@@ -45,7 +45,7 @@ if (_mode isEqualTo "charge") then {
 
     //Opened from the admin menu (fn_adminWanted.sqf): tell the whole server an admin did it
     if (life_admin_wantedMode) then {
-        [0,"STR_ANOTF_AdminSetUnwanted",true,[_adminName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+        [4,"STR_ANOTF_AdminSetUnwanted",true,[_adminName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
     };
 };
 

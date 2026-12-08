@@ -2044,6 +2044,93 @@
         <Key ID="STR_Ziptie_NoneInVeh">
             <Original>Nobody restrained is in this vehicle.</Original>
         </Key>
+        <Key ID="STR_ESMS_PoliceGuide">
+            <Original>Police may change emergency state if there is rampant crime or other ongoing situations.</Original>
+        </Key>
+        <Key ID="STR_ESMS_PoliceGuide_Minor">
+            <Original>Multiple smaller crimes that are using most, but not all, of police resources.</Original>
+        </Key>
+        <Key ID="STR_ESMS_PoliceGuide_Major">
+            <Original>A major criminal situation, such as bank robbery or hostage taking, is using all police resources.</Original>
+        </Key>
+        <Key ID="STR_ESMS_PoliceGuide_Martial">
+            <Original>Multiple major situations, or total breakdown of civil order, threat to security, etc.</Original>
+        </Key>
+        <Key ID="STR_CP_Command">
+            <Original>Checkpoint Builder</Original>
+        </Key>
+        <Key ID="STR_CP_AdminCmd">
+            <Original>Remove Checkpoints</Original>
+        </Key>
+        <Key ID="STR_CP_Exit">
+            <Original>Exit</Original>
+        </Key>
+        <Key ID="STR_CP_Snap">
+            <Original>Snapping</Original>
+        </Key>
+        <Key ID="STR_CP_Help">
+            <Original>&lt;t size=&apos;0.8&apos; color=&apos;#B5B5B5&apos;&gt;Left click: place&lt;br/&gt;Right mouse (hold): pan camera&lt;br/&gt;W A S D: move (Shift: faster)&lt;br/&gt;Q / E: camera up / down&lt;br/&gt;Arrow Up / Down: raise / lower item&lt;br/&gt;Arrow Left / Right: rotate item&lt;br/&gt;G: snapping (green: on)&lt;br/&gt;Delete: remove item under mouse&lt;br/&gt;Esc: exit&lt;/t&gt;</Original>
+        </Key>
+        <Key ID="STR_CP_Placed_Count">
+            <Original>Placed: %1 / %2</Original>
+        </Key>
+        <Key ID="STR_CP_Bank">
+            <Original>Bank: $%1</Original>
+        </Key>
+        <Key ID="STR_CP_CanPlace">
+            <Original>Click to place</Original>
+        </Key>
+        <Key ID="STR_CP_PickItem">
+            <Original>Pick an item</Original>
+        </Key>
+        <Key ID="STR_CP_Wait">
+            <Original>Placing...</Original>
+        </Key>
+        <Key ID="STR_CP_Blocked">
+            <Original>Someone is in the way</Original>
+        </Key>
+        <Key ID="STR_CP_LimitShort">
+            <Original>Limit reached</Original>
+        </Key>
+        <Key ID="STR_CP_Limit">
+            <Original>You already have %1 checkpoint items placed.</Original>
+        </Key>
+        <Key ID="STR_CP_NoMoney">
+            <Original>Not enough money in the bank</Original>
+        </Key>
+        <Key ID="STR_CP_TooFar">
+            <Original>Too far from you</Original>
+        </Key>
+        <Key ID="STR_CP_InZone">
+            <Original>You cannot build here (building exclusion zone).</Original>
+        </Key>
+        <Key ID="STR_CP_NoRank">
+            <Original>Your rank is too low to use the Checkpoint Builder.</Original>
+        </Key>
+        <Key ID="STR_CP_CantNow">
+            <Original>You cannot use the Checkpoint Builder right now.</Original>
+        </Key>
+        <Key ID="STR_CP_HoverRemove">
+            <Original>%1 (by %2) - Delete to remove</Original>
+        </Key>
+        <Key ID="STR_CP_Placed">
+            <Original>Placed %1</Original>
+        </Key>
+        <Key ID="STR_CP_Removed">
+            <Original>Removed %1</Original>
+        </Key>
+        <Key ID="STR_CP_AdminSelect">
+            <Original>Click on the map: every checkpoint item within %1m is removed. Close the map to cancel.</Original>
+        </Key>
+        <Key ID="STR_CP_AdminCancelled">
+            <Original>Remove Checkpoints cancelled.</Original>
+        </Key>
+        <Key ID="STR_CP_AdminRemoved">
+            <Original>Removed %1 checkpoint item(s).</Original>
+        </Key>
+        <Key ID="STR_Admin_EspCheckpoint">
+            <Original>Checkpoint: %1 (by %2)</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

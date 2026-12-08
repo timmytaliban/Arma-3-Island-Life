@@ -12,6 +12,9 @@ _side = [_this,2,civilian,[west]] call BIS_fnc_param;
 
 if (isNull _unit) exitWith {};
 
+//Everyone is always in the ADMIN channel (admin notifications), whatever their side channel setting
+if (!isNil "life_radio_admin" && {alive _unit}) then {life_radio_admin radioChannelAdd [_unit];};
+
 switch (_side) do {
     case west: {
         if (_bool) then {

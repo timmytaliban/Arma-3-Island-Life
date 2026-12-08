@@ -16,7 +16,7 @@ private _crime = lbData [2407,lbCurSel 2407];
 
 if (life_admin_wantedMode) then {
     //Opened from the admin menu (fn_adminWanted.sqf): tell the whole server an admin did it
-    [0,"STR_ANOTF_AdminSetWanted",true,[player getVariable ["realname",profileName],_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,"STR_ANOTF_AdminSetWanted",true,[player getVariable ["realname",profileName],_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 } else {
     [1,"STR_Wanted_AddP",true,[_name,_crime,_uid]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };

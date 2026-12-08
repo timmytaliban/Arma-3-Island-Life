@@ -417,6 +417,7 @@ class Life_Client_Core {
 
     class Network {
         file = "core\functions\network";
+        class adminChat {};
         class broadcast {};
         class corpse {};
         class jumpFnc {};

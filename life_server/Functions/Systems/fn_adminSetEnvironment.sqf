@@ -49,7 +49,7 @@ if (_weather in [0,1,2,3]) then {
 
     //One message per weather so each client shows it in their own language
     private _msg = ["STR_ANOTF_Weather_Clear","STR_ANOTF_Weather_Overcast","STR_ANOTF_Weather_Rain","STR_ANOTF_Weather_Storm"] select _weather;
-    [0,_msg,true,[_adminName]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,_msg,true,[_adminName]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
 
 if (_minutes >= 0 && {_minutes < 1440}) then {
@@ -59,24 +59,24 @@ if (_minutes >= 0 && {_minutes < 1440}) then {
     setDate [_year,_month,_day,_hour,_minute];
 
     private _time = format ["%1:%2",[str _hour,"0" + str _hour] select (_hour < 10),[str _minute,"0" + str _minute] select (_minute < 10)];
-    [0,"STR_ANOTF_TimeChanged",true,[_adminName,_time]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,"STR_ANOTF_TimeChanged",true,[_adminName,_time]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
 
 if (_fog >= 0 && {_fog <= 1}) then {
     0 setFog _fog;
-    [0,"STR_ANOTF_FogChanged",true,[_adminName,format ["%1%2",round (_fog * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,"STR_ANOTF_FogChanged",true,[_adminName,format ["%1%2",round (_fog * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
 
 if (_lightning >= 0 && {_lightning <= 1}) then {
     0 setLightnings _lightning;
-    [0,"STR_ANOTF_LightningChanged",true,[_adminName,format ["%1%2",round (_lightning * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,"STR_ANOTF_LightningChanged",true,[_adminName,format ["%1%2",round (_lightning * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
 
 if (_wind >= 0 && {_wind <= 1}) then {
     0 setWindStr _wind;
     0 setWindForce _wind;
     0 setGusts _wind;
-    [0,"STR_ANOTF_WindChanged",true,[_adminName,format ["%1%2",round (_wind * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+    [4,"STR_ANOTF_WindChanged",true,[_adminName,format ["%1%2",round (_wind * 100),"%"]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
 };
 
 //Server RPT log: what changed

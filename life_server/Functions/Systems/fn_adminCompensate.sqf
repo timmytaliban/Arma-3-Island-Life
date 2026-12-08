@@ -34,4 +34,4 @@ private _targetName = _target getVariable ["realname",name _target];
 [_adminName,_amount,_mode] remoteExecCall ["life_fnc_adminCompReceive",owner _target];
 
 [_admin,"Comp",_target,format ["Gave $%1 (%2)",[_amount] call life_fnc_numberText,_mode]] call TON_fnc_adminLogWrite;
-[0,"STR_ANOTF_Compensated",true,[_adminName,_targetName,[_amount] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
+[4,"STR_ANOTF_Compensated",true,[_adminName,_targetName,[_amount] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",RCLIENT];

@@ -14,7 +14,7 @@
         Right mouse (hold)    Pan the camera
         W A S D               Move the camera (Shift: faster)
         Q / E                 Raise / lower the camera
-        Arrow Up / Down       Raise / lower the item (Snapping off)
+        Arrow Up / Down       Raise / lower the item
         Arrow Left / Right    Rotate the item
         G                     Snapping on / off (on: sits on the ground, follows the slope;
                               off: stays upright at the height you set)
@@ -62,6 +62,8 @@
 #define KEY_DOWN 208
 #define KEY_LEFT 203
 #define KEY_RIGHT 205
+#define KEY_G 34
+#define KEY_DEL 211
 
 disableSerialization;
 params [["_mode","",[""]],["_args",[],[[]]]];
@@ -95,18 +97,22 @@ private _fnc_touchesUnit = {
 };
 
 //Keys: return true for the ones the builder uses (handled before the switch so the value is returned)
+//(Also added to the item list, so it doesn't use the arrows / letters itself: a key can arrive
+//twice, so G and Delete only act when the key goes down, not again while it's held)
 if (_mode isEqualTo "key") exitWith {
     _args params ["","_key"];
     if (_key isEqualTo 1) exitWith {false}; //Esc: closes the builder
-    if (_key isEqualTo 34) exitWith {["snap"] call life_fnc_cpBuilder; true}; //G
-    if (_key isEqualTo 211) exitWith { //Delete: the checkpoint item under the mouse
-        if (!isNull life_cp_hover && {!life_cp_pending}) then {
+    if !(_key in [KEY_W,KEY_A,KEY_S,KEY_D,KEY_Q,KEY_E,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_G,KEY_DEL,42,54]) exitWith {false};
+    private _fresh = !(_key in life_cp_keys);
+    life_cp_keys pushBackUnique _key;
+    if (_fresh) then {
+        if (_key isEqualTo KEY_G) then {["snap"] call life_fnc_cpBuilder;};
+        //Delete: the checkpoint item under the mouse
+        if (_key isEqualTo KEY_DEL && {!isNull life_cp_hover} && {!life_cp_pending}) then {
             [player,"object",life_cp_hover] remoteExec ["TON_fnc_checkpointRemove",RSERV];
         };
-        true
     };
-    if (_key in [KEY_W,KEY_A,KEY_S,KEY_D,KEY_Q,KEY_E,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,42,54]) exitWith {life_cp_keys pushBackUnique _key; true};
-    false
+    true
 };
 if (_mode isEqualTo "keyup") exitWith {
     _args params ["","_key"];
@@ -172,6 +178,9 @@ switch (_mode) do {
         //Input
         _display displayAddEventHandler ["KeyDown","[""key"",_this] call life_fnc_cpBuilder"];
         _display displayAddEventHandler ["KeyUp","[""keyup"",_this] call life_fnc_cpBuilder"];
+        //The list keeps focus after you click it: stop it using the builder's keys (arrows would change the item)
+        _list ctrlAddEventHandler ["KeyDown","[""key"",_this] call life_fnc_cpBuilder"];
+        _list ctrlAddEventHandler ["KeyUp","[""keyup"",_this] call life_fnc_cpBuilder"];
         _display displayAddEventHandler ["MouseButtonDown","[""mousedown"",_this] call life_fnc_cpBuilder"];
         _display displayAddEventHandler ["MouseButtonUp","[""mouseup"",_this] call life_fnc_cpBuilder"];
         _display displayAddEventHandler ["MouseMoving","[""mousemove"",_this] call life_fnc_cpBuilder"];
@@ -213,10 +222,9 @@ switch (_mode) do {
         life_cp_item = _list lbData (lbCurSel _list);
         if !(isNull life_cp_ghost) then {deleteVehicle life_cp_ghost;};
         private _class = getText (_cfg >> "Items" >> life_cp_item >> "className");
-        life_cp_ghost = _class createVehicleLocal [0,0,0];
-        life_cp_ghost enableSimulation false;
-        life_cp_ghost allowDamage false;
-        life_cp_ghost disableCollisionWith player;
+        //Local simple object: only this officer sees it, and it has no physics, so it can't push anyone.
+        //The real item is only created (for everyone) by the server when it's placed.
+        life_cp_ghost = createSimpleObject [_class,[0,0,0],true];
         life_cp_bb = boundingBoxReal life_cp_ghost; //For the "touches someone" check
         life_cp_ghost hideObject true; //Shown once it has a spot (frame)
         life_cp_ghost setPosASL [0,0,-500];
@@ -342,7 +350,8 @@ switch (_mode) do {
         } else {
             private _up = if (life_cp_snap) then {surfaceNormal _hitPos} else {[0,0,1]};
             private _pos = +_hitPos;
-            if (!life_cp_snap) then {_pos set [2,(_pos select 2) + life_cp_lift];};
+            //Raised by the arrow keys: straight up, or along the slope's "up" when snapping
+            _pos = _pos vectorAdd (_up vectorMultiply life_cp_lift);
             private _d0 = [sin life_cp_objDir, cos life_cp_objDir, 0];
             private _side = _d0 vectorCrossProduct _up;
             private _vdir = _up vectorCrossProduct _side;

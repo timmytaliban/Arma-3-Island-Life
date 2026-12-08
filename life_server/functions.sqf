@@ -285,7 +285,7 @@ compileFinal "
             hint parseText format [""<t color='#ffcefe'><t size='2'><t align='center'>Admin Request<br/><br/><t color='#33CC33'><t align='left'><t size='1'>To: <t color='#ffffff'>Admins<br/><t color='#33CC33'>From: <t color='#ffffff'>%1<br/><t color='#33CC33'>Coords: <t color='#ffffff'>%2<br/><br/><t color='#33CC33'>Message:<br/><t color='#ffffff'>%3"",_from,_loc,_msg];
 
             [""AdminDispatch"",[format [""%1 Has Requested An Admin!"",_from]]] call bis_fnc_showNotification;
-            systemChat _message;
+            [_message] call life_fnc_adminChat;
         };
 
         case 3 : {
@@ -295,8 +295,8 @@ compileFinal "
             hint parseText format [""<t color='#FF0000'><t size='2'><t align='center'>Admin Message<br/><br/><t color='#33CC33'><t align='left'><t size='1'>To: <t color='#ffffff'>You<br/><t color='#33CC33'>From: <t color='#ffffff'>An Admin<br/><br/><t color='#33CC33'>Message:<br/><t color='#ffffff'>%1"",_msg];
 
             [""AdminMessage"",[""You Have Received A Message From An Admin!""]] call bis_fnc_showNotification;
-            systemChat _message;
-            if ((call life_adminlevel) > 0) then {systemChat _admin;};
+            [_message] call life_fnc_adminChat;
+            if ((call life_adminlevel) > 0) then {[_admin] call life_fnc_adminChat;};
         };
 
         case 4 : {
@@ -306,8 +306,8 @@ compileFinal "
             hint parseText format [""<t color='#FF0000'><t size='2'><t align='center'>Admin Message<br/><br/><t color='#33CC33'><t align='left'><t size='1'>To: <t color='#ffffff'>All Players<br/><t color='#33CC33'>From: <t color='#ffffff'>The Admins<br/><br/><t color='#33CC33'>Message:<br/><t color='#ffffff'>%1"",_msg];
 
             [""AdminMessage"",[""You Have Received A Message From An Admin!""]] call bis_fnc_showNotification;
-            systemChat _message;
-            if ((call life_adminlevel) > 0) then {systemChat _admin;};
+            [_message] call life_fnc_adminChat;
+            if ((call life_adminlevel) > 0) then {[_admin] call life_fnc_adminChat;};
         };
 
         case 5: {

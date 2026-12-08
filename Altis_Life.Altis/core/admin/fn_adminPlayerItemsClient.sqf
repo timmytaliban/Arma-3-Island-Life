@@ -44,7 +44,7 @@ if (_mode isEqualTo "remove" && {_amount > 0}) then {
 
     if !(_removed isEqualTo []) then {
         [3] call SOCK_fnc_updatePartial; //Save the inventory
-        systemChat format [localize "STR_NOTF_AdminRemovedItems",_admin getVariable ["realname",name _admin],_removed joinString ", ",_justification];
+        [format [localize "STR_NOTF_AdminRemovedItems",_admin getVariable ["realname",name _admin],_removed joinString ", ",_justification]] call life_fnc_adminChat;
     };
 };
 

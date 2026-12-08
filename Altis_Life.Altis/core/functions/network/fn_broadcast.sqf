@@ -29,6 +29,7 @@ if (_localize) exitWith {
                 case 0: {systemChat _msg;};
                 case 1: {hint _msg;};
                 case 2: {titleText[_msg,"PLAIN"];};
+                case 4: {[_msg] call life_fnc_adminChat;};
             };
             true
         } count _type;
@@ -37,6 +38,7 @@ if (_localize) exitWith {
             case 0: {systemChat _msg;};
             case 1: {hint _msg;};
             case 2: {titleText[_msg,"PLAIN"];};
+            case 4: {[_msg] call life_fnc_adminChat;};
         };
     };
 };
@@ -48,6 +50,7 @@ if (_type isEqualType []) then {
             case 1: {hint format ["%1", _message]};
             case 2: {titleText[format ["%1",_message],"PLAIN"];};
             case 3: {hint parseText format ["%1", _message]};
+            case 4: {[_message] call life_fnc_adminChat;};
         };
         true
     } count _type;
@@ -57,5 +60,6 @@ if (_type isEqualType []) then {
         case 1: {hint format ["%1", _message]};
         case 2: {titleText[format ["%1",_message],"PLAIN"];};
         case 3: {hint parseText format ["%1", _message]};
+        case 4: {[_message] call life_fnc_adminChat;};
     };
 };

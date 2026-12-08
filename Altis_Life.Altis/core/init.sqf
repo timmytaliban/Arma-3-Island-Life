@@ -76,6 +76,7 @@ diag_log "[Life Client] Executing client.fsm";
 
 (findDisplay 46) displayAddEventHandler ["KeyDown", "_this call life_fnc_keyHandler"];
 [player, life_settings_enableSidechannel, playerSide] remoteExecCall ["TON_fnc_manageSC", RSERV];
+if (!isNil "life_radio_admin") then {(life_radio_admin + 5) enableChannel [true,false];}; //ADMIN channel: no voice (text is quick-chat only)
 
 [] spawn life_fnc_survival;
 
