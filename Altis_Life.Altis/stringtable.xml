@@ -2131,6 +2131,54 @@
         <Key ID="STR_Admin_EspCheckpoint">
             <Original>Checkpoint: %1 (by %2)</Original>
         </Key>
+        <Key ID="STR_Admin_MsgCommand">
+            <Original>Admin Message</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgPlayer">
+            <Original>Player</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgPlayer_Tip">
+            <Original>Who Player Msg is sent to</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgText">
+            <Original>Message</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgText_Tip">
+            <Original>The message to send (max 400 characters)</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendPlayer">
+            <Original>Player Msg</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendPlayer_Tip">
+            <Original>Send the message to the selected player (pop-up + ADMIN chat)</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendChat">
+            <Original>Chat Msg</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendChat_Tip">
+            <Original>Send the message to everyone in the ADMIN chat channel only</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendServer">
+            <Original>Server Msg</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgSendServer_Tip">
+            <Original>Send the message to all players (pop-up + ADMIN chat)</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgOffline">
+            <Original>That player is no longer online.</Original>
+        </Key>
+        <Key ID="STR_Admin_MsgChatSent">
+            <Original>Admin chat message sent: %1</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsSearch_Tip">
+            <Original>Search items (name or class name)</Original>
+        </Key>
+        <Key ID="STR_Admin_VItemsNoMatch">
+            <Original>No items match your search</Original>
+        </Key>
+        <Key ID="STR_Admin_Dead">
+            <Original>Dead</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

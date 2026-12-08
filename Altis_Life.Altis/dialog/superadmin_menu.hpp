@@ -540,6 +540,18 @@ class life_superadmin_menu {
             idc = 3144;
         };
 
+        //Search box on the title bar, left of the side dropdown: filters the list as you type
+        class SpawnSearch_SA: Life_RscEdit {
+            idc = 3145;
+            text = "";
+            tooltip = "$STR_Admin_VItemsSearch_Tip";
+            onKeyUp = "[""filter""] call life_fnc_saSpawner;";
+            x = 0.522 * safezoneW + safezoneX;
+            y = 0.1285 * safezoneH + safezoneY;
+            w = 0.088 * safezoneW;
+            h = 0.021 * safezoneH;
+        };
+
         //Right: Online / All, search, player list
         class OnlineButton_SA: Life_RscButtonMenu {
             idc = 3105;
@@ -643,7 +655,7 @@ class life_superadmin_menu {
             idc = -1;
             text = "$STR_SA_ToAdminMenu";
             colorBackground[] = {0,0,0,0.5};
-            onButtonClick = "closeDialog 0; [] spawn {waitUntil {!dialog}; createDialog ""life_admin_menu"";};";
+            onButtonClick = "closeDialog 0; [] spawn {waitUntil {isNull (findDisplay 3100)}; createDialog ""life_admin_menu"";};";
             sizeEx = 0.03;
             x = 0.242 * safezoneW + safezoneX; //Right after the "Super Admin Menu" title text
             y = 0.098 * safezoneH + safezoneY;

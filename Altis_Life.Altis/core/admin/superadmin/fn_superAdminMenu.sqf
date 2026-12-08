@@ -24,7 +24,7 @@ if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {closeDialog 0; hin
 if (_mode isEqualTo "open") exitWith {
     closeDialog 0;
     [] spawn {
-        waitUntil {!dialog};
+        waitUntil {isNull (findDisplay 2900)}; //Not !dialog: the death screen may be open underneath
         createDialog "life_superadmin_menu";
     };
 };

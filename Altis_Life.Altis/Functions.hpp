@@ -85,6 +85,7 @@ class Life_Client_Core {
         class admininfo {};
         class adminMarkers {};
         class adminMenu {};
+        class adminMessage {};
         class adminQuery {};
         class adminSpectate {};
         class adminTeleport {};

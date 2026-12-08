@@ -20,5 +20,5 @@ if (_sa) then {
 };
 
 closeDialog 0;
-waitUntil {!dialog};
+waitUntil {isNull (findDisplay ([2900,3100] select _sa))}; //Not !dialog: the death screen may be open underneath
 createDialog (["life_admin_menu","life_superadmin_menu"] select _sa);

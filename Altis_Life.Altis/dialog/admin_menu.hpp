@@ -196,6 +196,18 @@ class life_admin_menu {
             h = 0.46 * safezoneH;
         };
 
+        //Search box on the right of the title bar: filters the list as you type (fn_adminVItems.sqf "filter")
+        class VItemSearch_Admin: Life_RscEdit {
+            idc = 3039;
+            text = "";
+            tooltip = "$STR_Admin_VItemsSearch_Tip";
+            onKeyUp = "[""filter""] call life_fnc_adminVItems;";
+            x = 0.51 * safezoneW + safezoneX;
+            y = 0.1905 * safezoneH + safezoneY;
+            w = 0.0895 * safezoneW;
+            h = 0.021 * safezoneH;
+        };
+
         class VItemAmount_Admin: Life_RscEdit {
             idc = 2914;
             text = "1";

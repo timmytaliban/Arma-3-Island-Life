@@ -8,7 +8,8 @@
     (fn_onPlayerRespawn.sqf), since they're attached to your old body.
 
     PARAMETERS:
-        0: STRING - "ammo"    Infinite Ammo: your magazine refills every time you fire
+        0: STRING - "ammo"    Infinite Ammo: your magazine refills every time you fire, with no reloading
+                              (single-shot launchers / grenade launchers and bolt actions included)
                     "recoil"  No Recoil: no recoil and no weapon sway
                     "stamina" No Stamina: no fatigue or stamina drain
 */
@@ -23,8 +24,38 @@ switch (_mode) do {
         life_admin_infAmmo = !life_admin_infAmmo;
         if (life_admin_infAmmo) then {
             life_admin_infAmmoEH = player addEventHandler ["Fired",{
-                params ["_unit","_weapon"];
-                _unit setAmmo [_weapon,1e6]; //Capped to the magazine size, i.e. a full magazine
+                params ["_unit","_weapon","_muzzle","","","_magazine"];
+                //Refill the muzzle that fired (so a rifle's grenade launcher refills too); capped to the magazine size
+                _unit setAmmo [_muzzle,1e6];
+                //Full auto / burst weapons keep their normal fire rate. Others: no wait between shots
+                //(bolt actions, launchers, grenade launchers). Worked out once per weapon + muzzle.
+                if (isNil "life_admin_infAmmoAuto") then {life_admin_infAmmoAuto = createHashMap;};
+                private _key = _weapon + "|" + _muzzle;
+                private _auto = life_admin_infAmmoAuto get _key;
+                if (isNil "_auto") then {
+                    private _cfg = configFile >> "CfgWeapons" >> _weapon;
+                    if !(_muzzle isEqualTo _weapon) then {_cfg = _cfg >> _muzzle;};
+                    _auto = (getArray (_cfg >> "modes")) findIf {
+                        private _mode = if (_x isEqualTo "this") then {_cfg} else {_cfg >> _x};
+                        (getNumber (_mode >> "autoFire")) isEqualTo 1 || {(getNumber (_mode >> "burst")) > 1}
+                    } > -1;
+                    life_admin_infAmmoAuto set [_key,_auto];
+                };
+                if (_auto) exitWith {}; //Full magazine every shot is enough for these
+                _unit setWeaponReloadingTime [_unit,_muzzle,0];
+
+                //Single-shot magazines (launchers, 1-round grenades): the engine may still start a reload / unload
+                //the empty magazine. Next frame: if it did, put a full magazine straight back in, no reload
+                [_unit,_weapon,_muzzle,_magazine] spawn {
+                    params ["_unit","_weapon","_muzzle","_magazine"];
+                    uiSleep 0.01;
+                    if (!life_admin_infAmmo || {!alive _unit}) exitWith {};
+                    if ((_unit ammo _muzzle) < 1 && {_weapon in (weapons _unit)}) then {
+                        _unit addWeaponItem [_weapon,[_magazine,getNumber (configFile >> "CfgMagazines" >> _magazine >> "count"),_muzzle],true]; //true = loaded instantly
+                    };
+                    _unit setAmmo [_muzzle,1e6];
+                    _unit setWeaponReloadingTime [_unit,_muzzle,0];
+                };
             }];
         } else {
             if (life_admin_infAmmoEH > -1) then {player removeEventHandler ["Fired",life_admin_infAmmoEH];};

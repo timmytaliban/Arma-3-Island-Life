@@ -54,9 +54,12 @@ private _fnc_update = {
                     if (!isNull _obj) then {
                         private _dist = _obj distance _origin;
                         if (_dist <= _max) then {
+                            //Height -1 = at the unit's eyes (players), following their animation like the name tags
+                            private _pos = _obj modelToWorldVisual [0,0,_height max 0];
+                            if (_height < 0) then {_pos set [2,(ASLToAGL (eyePos _obj)) select 2];};
                             drawIcon3D [
                                 "\A3\ui_f\data\map\markers\military\dot_CA.paa", _colour,
-                                _obj modelToWorldVisual [0,0,_height], 0.4, 0.4, 0,
+                                _pos, 0.4, 0.4, 0,
                                 format ["%1 [%2m]",_label,round _dist], 1, 0.032, "RobotoCondensed", "right"
                             ];
                         };
@@ -99,7 +102,7 @@ private _fnc_update = {
                     if (_players) then {
                         {
                             if (alive _x && {!(_x isEqualTo player)} && {!(_x isKindOf "HeadlessClient_F")} && {(_x distance _origin) <= _max}) then {
-                                _cache pushBack [_x,[0.2,1,0.2,1],_x getVariable ["realname",name _x],0]; //Centre of the body (like vehicles)
+                                _cache pushBack [_x,[0.2,1,0.2,1],_x getVariable ["realname",name _x],-1]; //At their eyes (-1, see the Draw3D handler)
                             };
                         } forEach allPlayers;
                     };

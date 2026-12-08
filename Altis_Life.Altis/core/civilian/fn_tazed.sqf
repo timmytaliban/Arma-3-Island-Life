@@ -41,7 +41,7 @@ if (_shooter isKindOf "CAManBase" && alive player) then {
         [player,"AinjPfalMstpSnonWnonDf_carried_fallwc"] remoteExecCall ["life_fnc_animSync",RCLIENT];
         [0,"STR_NOTF_Tazed",true,[profileName, _shooter getVariable ["realname",name _shooter]]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         _unit attachTo [_obj,[0,0,0]];
-        disableUserInput true;
+        //No disableUserInput: keys are blocked by fn_keyHandler.sqf while life_istazed (Escape / chat / voice / admin menu still work)
         sleep 15;
 
         [player,"AmovPpneMstpSrasWrflDnon"] remoteExecCall ["life_fnc_animSync",RCLIENT];
@@ -51,7 +51,7 @@ if (_shooter isKindOf "CAManBase" && alive player) then {
         };
         life_istazed = false;
         player allowDamage true;
-        disableUserInput false;
+        disableUserInput false; //In case an older version left it on
     };
 } else {
     _unit allowDamage true;

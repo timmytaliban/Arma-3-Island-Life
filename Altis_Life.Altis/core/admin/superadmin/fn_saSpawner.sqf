@@ -13,6 +13,7 @@
 
     PARAMETERS:
         0: STRING - "toggle" Open / close the panel
+                    "filter" Refill the list from the search box (3145, title bar)
                     "spawn" / "give"
 */
 #define MIN_ADMIN_LEVEL 4
@@ -29,21 +30,54 @@ if (_mode isEqualTo "toggle") exitWith {
     if (life_sa_panel isEqualTo "spawner") exitWith {["info"] call life_fnc_saSetPanel;};
     ["spawner"] call life_fnc_saSetPanel;
     (_display displayCtrl 3141) ctrlSetText "1";
+    ["filter"] call life_fnc_saSpawner;
+};
 
-    //[sort key, name, class, icon]
-    private _items = ("true" configClasses (missionConfigFile >> "VirtualItems")) apply {
-        private _name = getText (_x >> "displayName");
-        if (isLocalized _name) then {_name = localize _name;};
-        [toLower _name,_name,configName _x,getText (_x >> "icon")]
+//Fill the list with the items matching the search box (3145; name or class name, any case)
+if (_mode isEqualTo "filter") exitWith {
+    //Every item, once: [type lower, name lower, type, name, class, icon], by category (itemType) then name.
+    //Same list (and variable) as the admin menu's Virtual Items (fn_adminVItems.sqf)
+    if (isNil "life_admin_vitemsAll") then {
+        private _items = [];
+        {
+            private _type = getText (_x >> "itemType");
+            if (_type isEqualTo "") then {_type = "Item";};
+            if (isLocalized _type) then {_type = localize _type;};
+            private _name = getText (_x >> "displayName");
+            if (isLocalized _name) then {_name = localize _name;};
+            _items pushBack [toLower _type, toLower _name, _type, _name, configName _x, getText (_x >> "icon")];
+        } forEach ("true" configClasses (missionConfigFile >> "VirtualItems"));
+        _items sort true;
+        life_admin_vitemsAll = _items;
     };
-    _items sort true;
+
+    private _selected = if (lbCurSel _list < 0) then {""} else {_list lbData (lbCurSel _list)};
+    private _search = toLower (ctrlText (_display displayCtrl 3145));
+    while {(_search select [0,1]) isEqualTo " "} do {_search = _search select [1];};
+
     lbClear _list;
+    private _lastType = "";
     {
-        _x params ["","_name","_class","_icon"];
-        private _index = _list lbAdd _name;
-        _list lbSetData [_index,_class];
-        if !(_icon isEqualTo "") then {_list lbSetPicture [_index,_icon];};
-    } forEach _items;
+        _x params ["","_nameLower","_type","_name","_class","_icon"];
+        if (_search isEqualTo "" || {_nameLower find _search > -1} || {(toLower _class) find _search > -1}) then {
+            //Category header (not selectable as an item: no class)
+            if !(_type isEqualTo _lastType) then {
+                private _index = _list lbAdd format ["- %1 -",_type];
+                _list lbSetData [_index,""];
+                _list lbSetColor [_index,[0.3843,0.7019,0.8862,1]];
+                _lastType = _type;
+            };
+            private _index = _list lbAdd _name;
+            _list lbSetData [_index,_class];
+            if !(_icon isEqualTo "") then {_list lbSetPicture [_index,_icon];};
+            if (_class isEqualTo _selected) then {_list lbSetCurSel _index;};
+        };
+    } forEach life_admin_vitemsAll;
+    if (lbSize _list isEqualTo 0) then {
+        private _index = _list lbAdd localize "STR_Admin_VItemsNoMatch";
+        _list lbSetData [_index,""];
+        _list lbSetColor [_index,[0.6,0.6,0.6,1]];
+    };
 };
 
 private _item = if (lbCurSel _list < 0) then {""} else {_list lbData (lbCurSel _list)};

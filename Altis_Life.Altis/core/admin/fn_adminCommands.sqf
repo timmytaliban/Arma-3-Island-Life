@@ -49,6 +49,7 @@ private _sections = [
             "[""toggle"",""blacklist""] call life_fnc_saEdit;", "life_sa_panel isEqualTo ""edit"" && {life_sa_editMode isEqualTo ""blacklist""}"],
         ["STR_Admin_Compensate", 1, "[""toggle""] call life_fnc_adminCompensate;", "life_admin_compMode"],
         ["STR_ESMS_Command",     1, "[""toggle""] call life_fnc_esmsPanel;", "life_admin_esmsMode"],
+        ["STR_Admin_MsgCommand", 1, "[""toggle""] call life_fnc_adminMessage;", "life_admin_msgMode"],
         ["STR_Admin_KillLogs",   1, "[""toggle""] call life_fnc_adminKillLogs;", "life_admin_killLogsMode"],
         ["STR_Admin_SetCopLevel", 1, "[""toggle"",""cop""] call life_fnc_adminSetLevel;", "life_admin_levelMode isEqualTo ""cop""",
             "[""toggle"",""coplevel""] call life_fnc_saEdit;", "life_sa_panel isEqualTo ""edit"" && {life_sa_editMode isEqualTo ""coplevel""}"],

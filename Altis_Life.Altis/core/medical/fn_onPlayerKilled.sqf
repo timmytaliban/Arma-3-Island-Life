@@ -63,7 +63,7 @@ life_deathCamera camSetFOV .5;
 life_deathCamera camSetFocus [50,0];
 life_deathCamera camCommit 0;
 
-(findDisplay 7300) displaySetEventHandler ["KeyDown","if ((_this select 1) isEqualTo 1) then {true}"]; //Block the ESC menu
+(findDisplay 7300) displaySetEventHandler ["KeyDown","if ((_this select 1) isEqualTo 1) exitWith {true}; if ((_this select 1) isEqualTo 21 && {(call life_adminlevel) > 0}) exitWith {createDialog 'life_admin_menu'; true}; false"]; //Block the ESC menu. Admins: Y opens the admin menu (on top of the death screen)
 
 //"You were killed by: Name (Side)" / "Name (Civilian - Gang)"
 if (_killedBy) then {

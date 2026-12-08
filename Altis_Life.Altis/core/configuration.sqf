@@ -107,6 +107,7 @@ life_police_rvMode = false;
 life_police_patrolMode = false; //Patrol Missions panel open (fn_policePatrol.sqf)
 life_police_esmsMode = false;
 life_admin_esmsMode = false;
+life_admin_msgMode = false;
 life_esms_panelOpen = false;
 life_cp_active = false; //Checkpoint Builder open (core\checkpoint\fn_cpBuilder.sqf)
 life_cp_pending = false;

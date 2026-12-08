@@ -20,10 +20,31 @@ private _handled = false;
 private _interactionKey = if (actionKeys "User10" isEqualTo []) then {219} else {(actionKeys "User10") select 0};
 private _interruptionKeys = [17, 30, 31, 32]; //A,S,W,D
 
+//Admins: Y opens the admin menu straight away while restrained / tazed / knocked out (the Y menu itself is blocked then)
+if (_code isEqualTo 21 && {!_alt} && {!_ctrlKey} && {!dialog} && {FETCH_CONST(life_adminlevel) > 0}
+    && {(player getVariable ["restrained",false]) || life_istazed || life_isknocked}) exitWith {
+    createDialog "life_admin_menu";
+    true
+};
+
+//Tazed / knocked out: every key is blocked (this replaces disableUserInput, which also blocked Escape),
+//except Escape, chat and voice (push-to-talk, channel switching)
+if (life_istazed || life_isknocked) exitWith {
+    if (_code isEqualTo 1) exitWith {false};
+    if (({_code in (actionKeys _x)} count ["Chat","PushToTalk","PushToTalkAll","PushToTalkSide","PushToTalkCommand","PushToTalkGroup","PushToTalkVehicle","PushToTalkDirect","VoiceOverNet","NextChannel","PrevChannel"]) > 0) exitWith {false};
+    true
+};
+
 //Vault handling...
 if ((_code in (actionKeys "GetOver") || _code in (actionKeys "salute") || _code in (actionKeys "SitDown") || _code in (actionKeys "Throw") || _code in (actionKeys "GetIn") || _code in (actionKeys "GetOut") || _code in (actionKeys "Fire") || _code in (actionKeys "ReloadMagazine") || _code in [16,18]) && ((player getVariable ["restrained",false]) || (player getVariable ["playerSurrender",false]) || life_isknocked || life_istazed)) exitWith {
     true;
 };
+
+//Restrained (police / admin restraints or zipties): no keys that could get them out of a vehicle or run a
+//scroll-menu action (the scroll menu itself is blocked in core\init.sqf, inGameUISetEventHandler)
+if ((player getVariable ["restrained",false]) && {
+    ({_code in (actionKeys _x)} count ["Eject","GetOut","Action","ActionContext","ActionInMap","NextAction","PrevAction","MenuSelect","TurnIn","TurnOut"]) > 0
+}) exitWith {true};
 
 if (life_action_inUse) exitWith {
     if (!life_interrupted && _code in _interruptionKeys) then {life_interrupted = true};

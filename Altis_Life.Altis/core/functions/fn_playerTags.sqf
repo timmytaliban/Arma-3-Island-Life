@@ -34,7 +34,9 @@ private _index = -1;
         _pos = switch (typeOf _x) do {
             case "Land_Pallet_MilBoxes_F": {[visiblePosition _x select 0, visiblePosition _x select 1, (getPosATL _x select 2) + 1.5]};
             case "Land_Sink_F": {[visiblePosition _x select 0, visiblePosition _x select 1, (getPosATL _x select 2) + 2]};
-            default {[visiblePosition _x select 0, visiblePosition _x select 1, ((_x modelToWorld (_x selectionPosition "head")) select 2)+.5]};
+            //Height from eyePos, which follows the unit's current animation (the "head" selection can stay at
+            //its old height on other clients after a switchMove, e.g. restrained Lie Down / Stand Up)
+            default {[visiblePosition _x select 0, visiblePosition _x select 1, ((ASLToAGL (eyePos _x)) select 2) + .3]};
         };
         _sPos = worldToScreen _pos;
         _distance = _pos distance player;

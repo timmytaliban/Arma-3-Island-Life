@@ -75,6 +75,12 @@ diag_log "[Life Client] Past Settings Init";
 diag_log "[Life Client] Executing client.fsm";
 
 (findDisplay 46) displayAddEventHandler ["KeyDown", "_this call life_fnc_keyHandler"];
+
+//Restrained (police / admin restraints or zipties), tazed or knocked out: no scroll menu. It can't be scrolled or opened, and no
+//action can be run from it (Get Out, Eject, move to another seat, mission actions...). Returning true blocks it.
+{
+    inGameUISetEventHandler [_x, "(player getVariable ['restrained',false]) || life_istazed || life_isknocked"];
+} forEach ["PrevAction","NextAction","Action"];
 [player, life_settings_enableSidechannel, playerSide] remoteExecCall ["TON_fnc_manageSC", RSERV];
 if (!isNil "life_radio_admin") then {(life_radio_admin + 5) enableChannel [true,false];}; //ADMIN channel: no voice (text is quick-chat only)
 

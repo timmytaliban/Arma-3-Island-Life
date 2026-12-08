@@ -9,6 +9,7 @@
 
     PARAMETERS:
         0: STRING - "toggle" Switch the centre panel between player info and the item list
+                    "filter" Refill the list with the items matching the search box (3039, on the title bar)
                     "hide"   Switch back to player info (menu opening, and the "Close vItems List" button)
                     "spawn"  Drop the selected item & amount on the ground in front of you
                     "give"   Give the selected item & amount to the player selected on the right
@@ -30,10 +31,13 @@ switch (_mode) do {
         private _itemMode = !life_admin_vitemsMode;
         [["info","vitems"] select _itemMode] call life_fnc_adminSetPanel;
 
-        //Fill the list the first time it's shown
-        private _list = _display displayCtrl 2913;
-        if (_itemMode && {lbSize _list isEqualTo 0}) then {
-            //[itemType, name, class, icon] for every item
+        //Fill the list (filtered by the search box, which keeps its text)
+        if (_itemMode) then {["filter"] call life_fnc_adminVItems;};
+    };
+
+    case "filter": {
+        //Every item, once: [type lower, name lower, type, name, class, icon], by type then name
+        if (isNil "life_admin_vitemsAll") then {
             private _items = [];
             {
                 private _class = configName _x;
@@ -44,12 +48,22 @@ switch (_mode) do {
                 if (isLocalized _name) then {_name = localize _name;};
                 _items pushBack [toLower _type, toLower _name, _type, _name, _class, getText (_x >> "icon")];
             } forEach ("true" configClasses (missionConfigFile >> "VirtualItems"));
+            _items sort true; //Case-insensitive
+            life_admin_vitemsAll = _items;
+        };
 
-            _items sort true; //By type, then by name (case-insensitive)
+        //Keep the selected item selected if it's still shown
+        private _list = _display displayCtrl 2913;
+        private _selected = if (lbCurSel _list < 0) then {""} else {_list lbData (lbCurSel _list)};
+        private _search = toLower (ctrlText (_display displayCtrl 3039));
+        while {(_search select [0,1]) isEqualTo " "} do {_search = _search select [1];};
 
-            private _lastType = "";
-            {
-                _x params ["","","_type","_name","_class","_icon"];
+        lbClear _list;
+        private _lastType = "";
+        {
+            _x params ["","_nameLower","_type","_name","_class","_icon"];
+            //Matches the item's name or class name (e.g. "water" finds Water Bottle)
+            if (_search isEqualTo "" || {_nameLower find _search > -1} || {(toLower _class) find _search > -1}) then {
                 if !(_type isEqualTo _lastType) then {
                     private _index = _list lbAdd format ["- %1 -",_type];
                     _list lbSetData [_index,""];
@@ -59,7 +73,13 @@ switch (_mode) do {
                 private _index = _list lbAdd _name;
                 _list lbSetData [_index,_class];
                 if !(_icon isEqualTo "") then {_list lbSetPicture [_index,_icon];};
-            } forEach _items;
+                if (_class isEqualTo _selected) then {_list lbSetCurSel _index;};
+            };
+        } forEach life_admin_vitemsAll;
+        if (lbSize _list isEqualTo 0) then {
+            private _index = _list lbAdd localize "STR_Admin_VItemsNoMatch";
+            _list lbSetData [_index,""];
+            _list lbSetColor [_index,[0.6,0.6,0.6,1]];
         };
     };
 

@@ -411,6 +411,58 @@ class EsmsClose_Admin: AP_CloseBase {
     AP_CLOSE_POS
 };
 
+//--- Admin Message: pick a player, type a message, Player / Chat / Server Msg (fn_adminMessage.sqf)
+class MsgPlayerLabel_Admin: Life_RscText {
+    idc = 3031;
+    text = "$STR_Admin_MsgPlayer";
+    colorText[] = {0.71,0.71,0.71,1};
+    sizeEx = 0.03;
+    AP_POS(0,0,1,0.022)
+};
+class MsgPlayer_Admin: Life_RscCombo {
+    idc = 3032;
+    tooltip = "$STR_Admin_MsgPlayer_Tip";
+    AP_POS(0,0.024,1,0.03)
+};
+class MsgTextLabel_Admin: MsgPlayerLabel_Admin {
+    idc = 3033;
+    text = "$STR_Admin_MsgText";
+    AP_POS(0,0.064,1,0.022)
+};
+class MsgText_Admin: AP_EditBase {
+    idc = 3034;
+    style = 16; //Multi-line
+    maxChars = 400;
+    tooltip = "$STR_Admin_MsgText_Tip";
+    AP_POS(0,0.088,1,0.18)
+};
+class MsgSendPlayer_Admin: AP_ButtonBase {
+    idc = 3035;
+    text = "$STR_Admin_MsgSendPlayer";
+    tooltip = "$STR_Admin_MsgSendPlayer_Tip";
+    onButtonClick = "[""player""] call life_fnc_adminMessage;";
+    AP_POS(0,0.278,0.32,0.028)
+};
+class MsgSendChat_Admin: AP_ButtonBase {
+    idc = 3036;
+    text = "$STR_Admin_MsgSendChat";
+    tooltip = "$STR_Admin_MsgSendChat_Tip";
+    colorBackground[] = {0.7,0.15,0.15,0.75};
+    onButtonClick = "[""chat""] call life_fnc_adminMessage;";
+    AP_POS(0.34,0.278,0.32,0.028)
+};
+class MsgSendServer_Admin: AP_ButtonBase {
+    idc = 3037;
+    text = "$STR_Admin_MsgSendServer";
+    tooltip = "$STR_Admin_MsgSendServer_Tip";
+    onButtonClick = "[""server""] call life_fnc_adminMessage;";
+    AP_POS(0.68,0.278,0.32,0.028)
+};
+class MsgClose_Admin: AP_CloseBase {
+    idc = 3038;
+    AP_CLOSE_POS
+};
+
 //--- Jail: who, status (police / admin jail), minutes + reason, Jail, Release / Unjail (fn_adminJail.sqf)
 class JailInfo_Admin: AP_InfoBoxBase {
     idc = 3005;

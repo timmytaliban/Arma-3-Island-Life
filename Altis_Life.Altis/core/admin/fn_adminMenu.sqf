@@ -29,10 +29,10 @@ CONTROL(2900,3004) ctrlShow (FETCH_CONST(life_adminlevel) >= 4); //Super Admin M
 lbClear _list;
 
 {
-    _side = switch (side _x) do {case west: {"Cop"}; case civilian: {"Civ"}; case independent: {"Medic"}; default {"Unknown"};};
-    _list lbAdd format ["%1 - %2", _x getVariable ["realname",name _x],_side];
+    _side = switch (side group _x) do {case west: {"Cop"}; case civilian: {"Civ"}; case independent: {"Medic"}; default {"Unknown"};}; //side group: a dead unit's own side is civilian
+    _list lbAdd format ["%1 - %2%3", _x getVariable ["realname",name _x],_side,["",format [" (%1)",localize "STR_Admin_Dead"]] select !(alive _x)];
     _list lbSetdata [(lbSize _list)-1,str(_x)];
-} forEach playableUnits;
+} forEach (allPlayers - entities "HeadlessClient_F"); //Not playableUnits: that leaves out dead players (death / waiting for revive screen)
 
 //Refresh button (fn_adminReload.sqf): select the player who was selected before
 if !((missionNamespace getVariable ["life_admin_reloadSel",""]) isEqualTo "") then {

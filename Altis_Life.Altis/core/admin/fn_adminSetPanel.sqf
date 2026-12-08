@@ -26,6 +26,7 @@
                     "kills"    Killfeed Logs (fn_adminKillLogs.sqf)
                     "esms"     Emergency State (core/esms/fn_esmsPanel.sqf)
                     "jail"     Jail the selected player (fn_adminJail.sqf)
+                    "msg"      Admin Message (fn_adminMessage.sqf)
                     "none"     (Super Admin Menu) hide every admin panel, change nothing else
 */
 disableSerialization;
@@ -38,7 +39,7 @@ if (isNull _display) exitWith {};
 //[panel, header text, controls]
 private _panels = [
     ["info",     "STR_Admin_PlayerInfo", [2959,2960,2927,2928,2929,2930,2931,2932,2933,2934]],
-    ["vitems",   "STR_Admin_VItems",     [2913,2914,2915,2916,2918]],
+    ["vitems",   "STR_Admin_VItems",     [2913,2914,2915,2916,2918,3039]],
     ["licenses", "STR_Admin_Licenses",   [2919,2920,2921,2922]],
     ["blacklist","STR_Admin_Blacklist",  [2923,2924,2925,2926]],
     ["level",    "STR_Admin_LevelHeader", [2935,2936,2937,2938]],
@@ -50,6 +51,7 @@ private _panels = [
     ["logs",     "STR_Admin_Logs",        [2996,2998,2999,3000,3001,3002]],
     ["kills",    "STR_Admin_KillLogs",    [3015,3016,3017,3018,3020,3021]],
     ["esms",     "STR_ESMS_Command",      [3022,3023,3024,3025,3026,3027,3028,3029,3030]],
+    ["msg",      "STR_Admin_MsgCommand",  [3031,3032,3033,3034,3035,3036,3037,3038]],
     ["jail",     "STR_Admin_Jail",        [3005,3006,3007,3008,3009,3010,3011,3012,3013,3014]]
 ];
 private _known = (_panels findIf {(_x select 0) isEqualTo _panel}) > -1;
@@ -76,6 +78,7 @@ life_admin_killLogsMode = _panel isEqualTo "kills";
 life_admin_esmsMode = _panel isEqualTo "esms";
 if (!life_admin_esmsMode && {!life_police_esmsMode}) then {life_esms_panelOpen = false;};
 life_admin_jailMode = _panel isEqualTo "jail";
+life_admin_msgMode = _panel isEqualTo "msg";
 if !(_panel isEqualTo "money") then {life_admin_moneyMode = "";}; //Set to "cash" / "bank" by fn_adminMoney.sqf before opening
 
 if (_panel isEqualTo "none") exitWith {};

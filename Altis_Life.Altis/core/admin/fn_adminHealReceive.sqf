@@ -26,7 +26,7 @@ private _revived = false;
 private _corpse = missionNamespace getVariable ["life_corpse",objNull];
 if (!isNull (findDisplay 7300) && {!isNull _corpse}) then {
     [life_save_gear] spawn life_fnc_loadDeadGear;
-    closeDialog 0;
+    (findDisplay 7300) closeDisplay 2; //The death screen itself: closeDialog 0 would close the admin menu instead if it's open on top
     life_deathCamera cameraEffect ["TERMINATE","BACK"];
     camDestroy life_deathCamera;
 

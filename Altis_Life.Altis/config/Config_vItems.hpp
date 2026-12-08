@@ -1213,6 +1213,7 @@ class VirtualItems {
 
     class heroin_processed {
         variable = "heroinProcessed";
+        buff = "heroin"; //Config_Buffs.hpp
         displayName = "STR_Item_HeroinP";
         weight = 4;
         buyPrice = 3500;
@@ -1246,6 +1247,7 @@ class VirtualItems {
 
     class marijuana {
         variable = "marijuana";
+        buff = "marijuana"; //Config_Buffs.hpp
         displayName = "STR_Item_Marijuana";
         weight = 3;
         buyPrice = 2800;
@@ -1279,6 +1281,7 @@ class VirtualItems {
 
     class cocaine_processed {
         variable = "cocaineProcessed";
+        buff = "cocaine"; //Config_Buffs.hpp
         displayName = "STR_Item_CocaineP";
         weight = 4;
         buyPrice = -1;

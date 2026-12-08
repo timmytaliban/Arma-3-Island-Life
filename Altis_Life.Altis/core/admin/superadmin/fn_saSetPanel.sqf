@@ -66,7 +66,7 @@ private _panels = [
     ["info",     "STR_Admin_PlayerInfo", [3104,3111,3112,3113,3114]],
     ["licenses", "STR_Admin_Licenses",   [3120,3121,3122,3123]],
     ["items",    "STR_SA_ManageItems",   [3130,3131,3132,3133,3134,3135]],
-    ["spawner",  "STR_SA_Spawner",       [3140,3141,3142,3143,3144]],
+    ["spawner",  "STR_SA_Spawner",       [3140,3141,3142,3143,3144,3145]],
     ["vehicles", "STR_SA_ManageVehicles", [3160,3161,3162,3163,3164,3165]],
     ["houses",   "STR_SA_ManageHouses",   [3180,3181,3182,3183,3184,3185,3186,3187,3188,3189]], //Which of these show: fn_saHouses.sqf
     ["gangs",    "STR_SA_ManageGangs",    [3190,3191,3192,3193,3194]],

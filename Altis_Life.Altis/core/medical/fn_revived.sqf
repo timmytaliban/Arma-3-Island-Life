@@ -14,7 +14,7 @@ _reviveCost = LIFE_SETTINGS(getNumber,"revive_fee");
 
 hint format [localize "STR_Medic_RevivePay",_medic,[_reviveCost] call life_fnc_numberText];
 
-closeDialog 0;
+(findDisplay 7300) closeDisplay 2; //The death screen itself (an admin may have the admin menu open on top of it)
 life_deathCamera cameraEffect ["TERMINATE","BACK"];
 camDestroy life_deathCamera;
 

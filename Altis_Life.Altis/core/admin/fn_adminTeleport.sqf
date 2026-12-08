@@ -13,7 +13,7 @@ closeDialog 0;
 
 life_admin_tpPending = true; //Set back to false by fn_teleport.sqf once you've teleported
 openMap [true, false];
-onMapSingleClick "[_pos select 0, _pos select 1, _pos select 2] call life_fnc_teleport";
+onMapSingleClick "[_pos select 0, _pos select 1, _pos select 2] call life_fnc_teleport; true"; //Must return a bool (true = no default map click)
 hint localize "STR_ANOTF_TeleportSelect";
 
 //Cancel if the map is closed before a spot is picked
