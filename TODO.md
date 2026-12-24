@@ -35,7 +35,16 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] Workbench: $7,500 at the General Market (sell $3,750), weight 10, uses the toolkit icon. Adjust in `Config_vItems.hpp`.
 - [ ] Limits: no limit per house, but only one of each type (one workbench, ...).
 - [ ] Headless client: placeables are loaded by the server's `fn_fetchPlayerHouses.sqf` only. If the HC ever handles logins, hook `TON_fnc_placeableFetch` there too.
-- [ ] Crafting: the workbench's Use is a placeholder (`core/placeables/fn_workbenchUse.sqf`). Hook the crafting system in there (or change `onUse`).
+- [x] Crafting: the workbench's Use opens the crafting menu (see Crafting below).
 - [ ] **Placeable storage - Testing**: workbench (100 storage): Storage button and the T key open it, items stay after a relog, the house locked blocks people without keys, Pick Up refused until empty, police Search takes illegal items. Gear (`gearStorage = 1`): untested, uncomment the ammo crate example in `Config_Placeables.hpp` and add a `placeable_ammocrate` item to try it.
 - [ ] Placeable storage is separate from the house's storage box limit and is lost when the house is sold (like boxes).
 - [ ] **Admin Manage Houses - Testing (placeables)**: the house list shows the placeable count, Info lists each placeable after the boxes with its storage (Virtual Items / Arma Gear), Remove Items works on them (owner online and offline), Force Sale pays for the virtual items in them.
+
+## Crafting (workbench)
+- [ ] **Crafting - Testing**: Use on the workbench opens the menu. Move items Inventory > Tools / Ingredients and back (toolkit and pickaxe go to Tools, the rest to Ingredients). Pick a recipe (Description shows have / need in green / red), Max, Craft. Progress bar counts down, items appear in the Inventory, ingredients are used up, tools stay. Cancel stops it without using anything. Relog: Tools / Ingredients are still there. Two players at one workbench. Storage (T key) open by someone else: moves are refused, crafting waits.
+- [ ] Recipes in `Config_Crafting.hpp` are test ones with short times (5-20 s). Replace them with the real ones.
+- [ ] Workbench storage is 1000 for testing (`Config_Placeables.hpp`).
+- [ ] Crafting tools: `craftingTool = 1` in `Config_vItems.hpp` (toolkit, pickaxe for now).
+- [ ] Not done yet: recipe conditions (licences, levels), gear (Arma items) as ingredients or results, crafting XP / skill.
+- [ ] Admin Manage Houses shows a workbench's Inventory, but not its Tools / Ingredients (and Force Sale doesn't pay for them).
+- [ ] The queue isn't saved: a server restart empties it (nothing is lost, ingredients are only used when an item is made).

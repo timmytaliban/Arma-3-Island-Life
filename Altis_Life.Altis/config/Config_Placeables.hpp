@@ -34,6 +34,7 @@ class Placeables {
             useText      The Use button's text (stringtable key or text). "" = no Use button
             onUse        Code run by Use (_this = the object). Hook a system in here
             storage      Virtual item storage: weight it holds (like a storage box's vItemSpace). 0 = none
+            crafting     1 = a crafting station: Tools / Ingredients columns, saved with it (Config_Crafting.hpp)
             gearStorage  1 = also holds gear (weapons, clothes, magazines) in its normal inventory.
                          Only for objects that have gear space in Arma (ammo crates, lockers...): 0 for anything else
     */
@@ -44,7 +45,8 @@ class Placeables {
             className = "Land_Workbench_01_F";
             useText = "STR_Place_UseWorkbench";
             onUse = "[_this] call life_fnc_workbenchUse;";
-            storage = 100;
+            storage = 1000; //1000 for testing
+            crafting = 1;   //Its Use opens the crafting menu (Config_Crafting.hpp)
             gearStorage = 0;
         };
 

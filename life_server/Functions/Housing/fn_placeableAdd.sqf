@@ -71,6 +71,8 @@ private _ownerName = _unit getVariable ["realname",name _unit];
 _obj setVariable ["life_placeable",[-1,_type,_uid,_ownerName],true];
 //Storage: empty (ammo crates etc. come with things in them)
 _obj setVariable ["Trunk",[[],0],true];
+//Crafting stations (crafting = 1): Tools and Ingredients columns (Config_Crafting.hpp)
+if ((getNumber (_typeCfg >> "crafting")) isEqualTo 1) then {_obj setVariable ["life_craft_slots",[[],[]],true];};
 clearWeaponCargoGlobal _obj;
 clearMagazineCargoGlobal _obj;
 clearItemCargoGlobal _obj;

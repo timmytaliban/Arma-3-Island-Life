@@ -145,6 +145,8 @@ class VirtualShops {
 *        itemType = Item Type text shown in the player menu Item Info panel (plain text or a STR_ key)
 *        itemTypeColour = Colour of the Item Type text: "white" (normal), "orange" (barely legal), "red" (illegal), or a hex code like "#FF0000"
 *        itemDescription = Item Description shown in the player menu Item Info panel (plain text or a STR_ key)
+*        craftingTool = 1: a crafting tool. At a workbench it goes in the Tools column (needed by recipes, never used up)
+*                       instead of Ingredients (Config_Crafting.hpp). Not the same as the "Tools" itemType. Leave out = 0
 */
 class VirtualItems {
 //Virtual Items
@@ -162,6 +164,7 @@ class VirtualItems {
         itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Used to mine resources.";
+        craftingTool = 1;
     };
 
     class toolkit {
@@ -178,6 +181,7 @@ class VirtualItems {
         itemType = "Tools";
         itemTypeColour = "white";
         itemDescription = "Use to repair a vehicle in a pinch.";
+        craftingTool = 1;
     };
 
     class fuelEmpty {

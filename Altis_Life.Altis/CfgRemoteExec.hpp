@@ -146,6 +146,7 @@ class CfgRemoteExec {
         F(TON_fnc_placeableRemove,SERVER)
         F(TON_fnc_placeableHouseSold,SERVER)
         F(TON_fnc_placeableSave,SERVER)
+        F(TON_fnc_craft,SERVER)
         F(TON_fnc_adminPlayerList,SERVER)
         F(TON_fnc_adminPlayerInfo,SERVER)
         F(TON_fnc_adminPlayerEdit,SERVER)

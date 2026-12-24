@@ -16,6 +16,10 @@ if (count _containerInfo isEqualTo 0) exitWith {hint localize "STR_Cop_Container
 
 _value = 0;
 _illegalValue = 0;
+//Workbenches (crafting placeables): their Tools / Ingredients are searched too. Illegal items there are taken (legal ones stay)
+private _slots = +(_container getVariable ["life_craft_slots",[]]);
+private _slotItems = [];
+{_slotItems append _x;} forEach _slots;
 {
     _var = _x select 0;
     _val = _x select 1;
@@ -29,13 +33,16 @@ _illegalValue = 0;
 
         _illegalValue = _illegalValue + (round(_val * _illegalPrice / 2));
     };
-} forEach (_containerInfo select 0);
+} forEach ((_containerInfo select 0) + _slotItems);
 _value = _illegalValue;
 if (_value > 0) then {
     [0,"STR_NOTF_ContainerContraband",true,[[_value] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
     BANK = BANK + _value;
     [1] call SOCK_fnc_updatePartial;
     _container setVariable ["Trunk",[[],0],true];
+    if !(_slots isEqualTo []) then {
+        _container setVariable ["life_craft_slots",_slots apply {_x select {!((M_CONFIG(getNumber,"VirtualItems",(_x select 0),"illegal")) isEqualTo 1)}},true];
+    };
     if ((_container getVariable ["life_placeable",[]]) isEqualTo []) then {
         [_container] remoteExecCall ["TON_fnc_updateHouseTrunk",2];
     } else {

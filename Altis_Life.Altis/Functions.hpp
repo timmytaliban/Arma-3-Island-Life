@@ -136,6 +136,10 @@ class Life_Client_Core {
 
     class Placeables {
         file = "core\placeables";
+        class craftList {};
+        class craftMax {};
+        class craftMenu {};
+        class craftWeight {};
         class placeable {};
         class placeableMenu {};
         class placeableResult {};

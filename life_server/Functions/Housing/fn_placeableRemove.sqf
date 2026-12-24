@@ -4,7 +4,7 @@
 
     Description:
     House Placeables: the owner picks one up (client: core\placeables\fn_placeableMenu.sqf).
-    Only when its storage (virtual items and gear) is empty. Deletes it from the world
+    Only when its storage (virtual items, gear, and a workbench's Tools / Ingredients) is empty. Deletes it from the world
     and the database; the player's game gets the item back
     (life_fnc_placeableResult).
 
@@ -32,7 +32,8 @@ private _typeCfg = missionConfigFile >> "Placeables" >> "Objects" >> _type;
 //Only when its storage is empty (nothing is lost)
 private _hasItems = count ((_obj getVariable ["Trunk",[[],0]]) param [0,[]]) > 0;
 private _hasGear = (getNumber (_typeCfg >> "gearStorage")) isEqualTo 1 && {([getItemCargo _obj,getMagazineCargo _obj,getWeaponCargo _obj,getBackpackCargo _obj] findIf {count (_x param [0,[]]) > 0}) > -1};
-if (_hasItems || {_hasGear}) exitWith {["STR_Place_NotEmpty"] call _fnc_fail;};
+private _hasCraft = ((_obj getVariable ["life_craft_slots",[[],[]]]) findIf {count _x > 0}) > -1;
+if (_hasItems || {_hasGear} || {_hasCraft}) exitWith {["STR_Place_NotEmpty"] call _fnc_fail;};
 private _name = getText (_typeCfg >> "displayName");
 if (isLocalized _name) then {_name = localize _name;};
 

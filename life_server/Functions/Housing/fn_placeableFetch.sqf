@@ -13,7 +13,7 @@
 params [["_uid","",[""]]];
 if (_uid isEqualTo "") exitWith {};
 
-private _rows = [format ["SELECT id, type, pos, dir, inventory, gear FROM placeables WHERE pid='%1'",_uid],2,true] call DB_fnc_asyncCall;
+private _rows = [format ["SELECT id, type, pos, dir, inventory, gear, data FROM placeables WHERE pid='%1'",_uid],2,true] call DB_fnc_asyncCall;
 
 //Saved storage (fn_placeableSave.sqf) back to an array; anything unreadable (empty / NULL) = the default
 private _fnc_array = {
@@ -31,7 +31,7 @@ private _unit = allPlayers param [allPlayers findIf {getPlayerUID _x isEqualTo _
 private _ownerName = if (isNull _unit) then {""} else {_unit getVariable ["realname",name _unit]};
 
 {
-    _x params ["_id","_type","_pos","_dir","_inv","_gear"];
+    _x params ["_id","_type","_pos","_dir","_inv","_gear",["_craftData",""]];
     if (_id isEqualType "") then {_id = parseNumber _id;};
     private _typeCfg = missionConfigFile >> "Placeables" >> "Objects" >> _type;
     private _class = getText (_typeCfg >> "className");
@@ -52,6 +52,12 @@ private _ownerName = if (isNull _unit) then {""} else {_unit getVariable ["realn
         private _trunk = [_inv,[[],0]] call _fnc_array;
         if (count _trunk < 2) then {_trunk = [[],0];};
         _obj setVariable ["Trunk",_trunk,true];
+        //Crafting stations: Tools / Ingredients columns (Config_Crafting.hpp)
+        if ((getNumber (_typeCfg >> "crafting")) isEqualTo 1) then {
+            private _c = [_craftData,[[],[]]] call _fnc_array;
+            if !(count _c isEqualTo 2 && {(_c select 0) isEqualType []} && {(_c select 1) isEqualType []}) then {_c = [[],[]];};
+            _obj setVariable ["life_craft_slots",_c,true];
+        };
         clearWeaponCargoGlobal _obj;
         clearMagazineCargoGlobal _obj;
         clearItemCargoGlobal _obj;

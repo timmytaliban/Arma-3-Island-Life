@@ -3,7 +3,8 @@
 
     Description:
     House Placeables: the workbench's Use (Config_Placeables.hpp onUse).
-    Not connected to anything yet: this is where the crafting system will open.
+    Opens the crafting menu (fn_craftMenu.sqf, recipes in Config_Crafting.hpp).
+    The interaction menu only offers Use to the owner and people with the house's keys.
 
     PARAMETERS:
         0: OBJECT - The workbench
@@ -11,4 +12,4 @@
 params [["_bench",objNull,[objNull]]];
 if (isNull _bench) exitWith {};
 
-hint localize "STR_Place_WorkbenchSoon";
+["open",_bench] call life_fnc_craftMenu;

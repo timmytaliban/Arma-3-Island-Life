@@ -2410,6 +2410,126 @@
         <Key ID="STR_SA_HouseNoGear">
             <Original>(holds no gear)</Original>
         </Key>
+        <Key ID="STR_Craft_Title">
+            <Original>Workbench</Original>
+        </Key>
+        <Key ID="STR_Craft_Inventory">
+            <Original>Inventory</Original>
+        </Key>
+        <Key ID="STR_Craft_Tools">
+            <Original>Tools</Original>
+        </Key>
+        <Key ID="STR_Craft_Ingredients">
+            <Original>Ingredients</Original>
+        </Key>
+        <Key ID="STR_Craft_Description">
+            <Original>Description</Original>
+        </Key>
+        <Key ID="STR_Craft_Queue">
+            <Original>Crafting Queue</Original>
+        </Key>
+        <Key ID="STR_Craft_RecipeBook">
+            <Original>Recipe Book</Original>
+        </Key>
+        <Key ID="STR_Craft_Craft">
+            <Original>Craft</Original>
+        </Key>
+        <Key ID="STR_Craft_Max">
+            <Original>Max</Original>
+        </Key>
+        <Key ID="STR_Craft_Cancel">
+            <Original>Cancel</Original>
+        </Key>
+        <Key ID="STR_Craft_Amount_Tip">
+            <Original>How many to craft</Original>
+        </Key>
+        <Key ID="STR_Craft_Max_Tip">
+            <Original>The most you can craft with what&apos;s in Tools and Ingredients</Original>
+        </Key>
+        <Key ID="STR_Craft_MoveAmount_Tip">
+            <Original>How many to move</Original>
+        </Key>
+        <Key ID="STR_Craft_MoveIn_Tip">
+            <Original>Move the selected Inventory item to Tools (crafting tools) or Ingredients</Original>
+        </Key>
+        <Key ID="STR_Craft_MoveOut_Tip">
+            <Original>Move the selected Tools or Ingredients item back to the Inventory</Original>
+        </Key>
+        <Key ID="STR_Craft_Empty">
+            <Original>(empty)</Original>
+        </Key>
+        <Key ID="STR_Craft_NoRecipes">
+            <Original>No recipes.</Original>
+        </Key>
+        <Key ID="STR_Craft_Other">
+            <Original>Other</Original>
+        </Key>
+        <Key ID="STR_Craft_None">
+            <Original>None</Original>
+        </Key>
+        <Key ID="STR_Craft_SelectRecipe">
+            <Original>Select a recipe from the Recipe Book.</Original>
+        </Key>
+        <Key ID="STR_Craft_ToolsNeeded">
+            <Original>Tools (not used up):</Original>
+        </Key>
+        <Key ID="STR_Craft_IngredientsNeeded">
+            <Original>Ingredients (each):</Original>
+        </Key>
+        <Key ID="STR_Craft_Makes">
+            <Original>Makes:</Original>
+        </Key>
+        <Key ID="STR_Craft_Time">
+            <Original>Time (each):</Original>
+        </Key>
+        <Key ID="STR_Craft_CanMake">
+            <Original>You can make:</Original>
+        </Key>
+        <Key ID="STR_Craft_Idle">
+            <Original>Nothing is being crafted.</Original>
+        </Key>
+        <Key ID="STR_Craft_Crafting">
+            <Original>Crafting %1 (%2 of %3) - %4 left</Original>
+        </Key>
+        <Key ID="STR_Craft_QueueEntry">
+            <Original>[%1/%2] %3 - %4</Original>
+        </Key>
+        <Key ID="STR_Craft_QueueEmpty">
+            <Original>The queue is empty.</Original>
+        </Key>
+        <Key ID="STR_Craft_Weight">
+            <Original>Storage: %1 / %2</Original>
+        </Key>
+        <Key ID="STR_Craft_TooFar">
+            <Original>You&apos;re too far from the workbench.</Original>
+        </Key>
+        <Key ID="STR_Craft_StorageInUse">
+            <Original>Someone has this workbench&apos;s storage open. Try again in a moment.</Original>
+        </Key>
+        <Key ID="STR_Craft_Unknown">
+            <Original>That recipe doesn&apos;t exist any more.</Original>
+        </Key>
+        <Key ID="STR_Craft_MaxAmount">
+            <Original>You can craft at most %1 at a time.</Original>
+        </Key>
+        <Key ID="STR_Craft_QueueFull">
+            <Original>The crafting queue is full (%1).</Original>
+        </Key>
+        <Key ID="STR_Craft_NotEnough">
+            <Original>Not enough tools or ingredients. You can make %1.</Original>
+        </Key>
+        <Key ID="STR_Craft_Cancelled">
+            <Original>Crafting cancelled.</Original>
+        </Key>
+        <Key ID="STR_Craft_Missing">
+            <Original>Crafting %1 stopped: tools or ingredients are missing.</Original>
+        </Key>
+        <Key ID="STR_Craft_Full">
+            <Original>Crafting %1 stopped: the workbench&apos;s storage is full.</Original>
+        </Key>
+        <Key ID="STR_Craft_Done">
+            <Original>Crafted %1x %2.</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

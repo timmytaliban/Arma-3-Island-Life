@@ -119,6 +119,8 @@ class CfgFunctions {
             class updateHouseTrunk {};
             class houseCleanup {};
             class houseGarage {};
+            class craft {};
+            class craftLoop {};
             class placeableAdd {};
             class placeableCleanup {};
             class placeableFetch {};
