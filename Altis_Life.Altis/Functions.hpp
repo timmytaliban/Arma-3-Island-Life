@@ -139,6 +139,8 @@ class Life_Client_Core {
         class craftList {};
         class craftMax {};
         class craftMenu {};
+        class craftSources {};
+        class craftStock {};
         class craftWeight {};
         class placeable {};
         class placeableMenu {};

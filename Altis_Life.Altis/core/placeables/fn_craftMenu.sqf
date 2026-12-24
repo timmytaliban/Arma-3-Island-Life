@@ -5,9 +5,12 @@
     Description:
     The workbench (crafting) menu, dialog\workbench.hpp. Recipes: config\Config_Crafting.hpp.
     It only shows the workbench and sends requests: everything that changes it
-    (moving items, crafting, cancelling) is done by the server (life_server
+    (crafting, cancelling) is done by the server (life_server
     Functions\Housing\fn_craft.sqf / fn_craftLoop.sqf), which publishes the
-    workbench's Trunk, life_craft_slots, life_craft_queue and life_craft_current.
+    workbench's Trunk, life_craft_queue and life_craft_current.
+    Inventory is everything in the workbench and the other storages of its house
+    (fn_craftSources.sqf: storage boxes, placeables with storage). Tools lists the crafting tools in it
+    (craftingTool = 1, Config_vItems.hpp). Recipes use the storage directly.
     While open, the menu redraws whenever those change, and updates the progress
     bar 5 times a second. Closes if you walk away or the workbench is gone.
 
@@ -15,9 +18,6 @@
         0: STRING - "open" (1: the workbench)
                     "draw"      Redraw the lists, queue and description
                     "recipe"    A recipe was picked in the Recipe Book
-                    "pickSlot"  (1: 0 = Tools, 1 = Ingredients) an item was picked there
-                    "moveIn"    Inventory -> Tools / Ingredients (the amount in the box)
-                    "moveOut"   Tools / Ingredients -> Inventory
                     "max"       Put the most you can make in the craft amount box
                     "craft"     Craft the selected recipe
                     "cancel"    Cancel the selected queue entry
@@ -64,10 +64,13 @@ private _fnc_plain = {
     params ["_s"];
     (_s splitString "<>") joinString ""
 };
-private _fnc_slots = {
-    private _s = _bench getVariable ["life_craft_slots",[[],[]]];
-    [_s param [0,[]],_s param [1,[]]]
+//The storages it crafts from (refreshed every second while open), and everything in them
+private _fnc_sources = {
+    if (isNil "life_craft_sources" || {!(life_craft_sources param [0,objNull] isEqualTo _bench)}) then {life_craft_sources = [_bench] call life_fnc_craftSources;};
+    life_craft_sources select {!isNull _x}
 };
+private _fnc_inv = {[call _fnc_sources] call life_fnc_craftStock};
+private _fnc_snap = {[(call _fnc_sources) apply {_x getVariable ["Trunk",[[],0]]},_bench getVariable ["life_craft_queue",[]]]};
 private _fnc_amount = {
     params ["_idc"];
     private _text = ctrlText (_display displayCtrl _idc);
@@ -86,8 +89,8 @@ switch (_mode) do {
         if (!(_arg isEqualType objNull) || {isNull _arg} || {(_arg getVariable ["life_placeable",[]]) isEqualTo []}) exitWith {};
         if (dialog) then {closeDialog 0;};
         life_craft_bench = _arg;
-        life_craft_slot = -1;
         life_craft_snapshot = [];
+        life_craft_sources = [_arg] call life_fnc_craftSources;
         life_craft_drawing = false;
         if !(createDialog "life_workbench_menu") exitWith {};
         _display = findDisplay IDD;
@@ -125,9 +128,12 @@ switch (_mode) do {
         [] spawn {
             disableSerialization;
             private _bench = life_craft_bench;
+            private _tick = 0;
             while {!isNull (findDisplay IDD)} do {
                 if (isNull _bench || {!alive player} || {(player distance _bench) > 6} || {(_bench getVariable ["life_placeable",[]]) isEqualTo []}) exitWith {closeDialog 0;};
-                private _snap = [_bench getVariable ["Trunk",[[],0]],_bench getVariable ["life_craft_slots",[[],[]]],_bench getVariable ["life_craft_queue",[]]];
+                _tick = _tick + 1;
+                if ((_tick mod 5) isEqualTo 0) then {life_craft_sources = [_bench] call life_fnc_craftSources;};
+                private _snap = [(life_craft_sources select {!isNull _x}) apply {_x getVariable ["Trunk",[[],0]]},_bench getVariable ["life_craft_queue",[]]];
                 if !(_snap isEqualTo life_craft_snapshot) then {["draw"] call life_fnc_craftMenu;};
 
                 //Progress bar: the item being made now
@@ -136,15 +142,23 @@ switch (_mode) do {
                 private _queue = _bench getVariable ["life_craft_queue",[]];
                 private _first = _queue param [0,[]];
                 if (!(_cur isEqualTo []) && {!(_first isEqualTo [])} && {(_cur select 0) isEqualTo (_first select 0)}) then {
-                    _cur params ["","_recipe","_start","_end"];
+                    _cur params ["","_recipe","_start","_end",["_status",""]];
                     _first params ["","","_total","_made"];
                     private _name = getText (missionConfigFile >> "Crafting" >> "Recipes" >> _recipe >> "displayName");
                     if (isLocalized _name) then {_name = localize _name;};
                     private _left = ceil ((_end - serverTime) max 0);
                     private _leftText = if (_left < 60) then {format ["%1s",_left]} else {format ["%1:%2%3",floor (_left / 60),["","0"] select ((_left mod 60) < 10),_left mod 60]};
-                    (_display displayCtrl 3820) ctrlSetText format [localize "STR_Craft_Crafting",_name,(_made + 1) min _total,_total,_leftText];
+                    if (_status isEqualTo "") then {
+                        (_display displayCtrl 3820) ctrlSetTextColor [1,1,1,1];
+                        (_display displayCtrl 3820) ctrlSetText format [localize "STR_Craft_Crafting",_name,(_made + 1) min _total,_total,_leftText];
+                    } else {
+                        //Waiting: the workbench is full / a storage is open (fn_craftLoop.sqf)
+                        (_display displayCtrl 3820) ctrlSetTextColor [1,0.35,0.31,1];
+                        (_display displayCtrl 3820) ctrlSetText format [localize _status,_name,(_made + 1) min _total,_total];
+                    };
                     (_display displayCtrl 3821) progressSetPosition (((serverTime - _start) / ((_end - _start) max 0.01)) min 1 max 0);
                 } else {
+                    (_display displayCtrl 3820) ctrlSetTextColor [1,1,1,1];
                     (_display displayCtrl 3820) ctrlSetText localize "STR_Craft_Idle";
                     (_display displayCtrl 3821) progressSetPosition 0;
                 };
@@ -156,8 +170,8 @@ switch (_mode) do {
     case "draw": {
         if (isNull _display || {isNull _bench}) exitWith {};
         life_craft_drawing = true;
-        life_craft_snapshot = [_bench getVariable ["Trunk",[[],0]],_bench getVariable ["life_craft_slots",[[],[]]],_bench getVariable ["life_craft_queue",[]]];
-        private _slots = call _fnc_slots;
+        life_craft_snapshot = call _fnc_snap;
+        private _inv = call _fnc_inv;
 
         //[[item, amount], ...] into a list, alphabetical, keeping the selected item selected
         private _fnc_fill = {
@@ -186,9 +200,9 @@ switch (_mode) do {
                 if (_i > -1) then {_ctrl lbSetCurSel _i;};
             };
         };
-        [3801,(_bench getVariable ["Trunk",[[],0]]) param [0,[]],true] call _fnc_fill;
-        [3802,_slots select 0,life_craft_slot isEqualTo 0] call _fnc_fill;
-        [3803,_slots select 1,life_craft_slot isEqualTo 1] call _fnc_fill;
+        [3801,_inv,true] call _fnc_fill;
+        //Tools: the crafting tools in the storage (nothing is moved, it only lists them)
+        [3802,_inv select {(getNumber (missionConfigFile >> "VirtualItems" >> (_x param [0,""]) >> "craftingTool")) isEqualTo 1},true] call _fnc_fill;
 
         //Storage used
         private _w = [_bench] call life_fnc_vehicleWeight;
@@ -229,7 +243,7 @@ switch (_mode) do {
         private _out = if (_recipe isEqualTo "" || {!isClass _rCfg}) then {
             format ["<t color='%1' size='0.9'>%2</t>",LABEL,localize "STR_Craft_SelectRecipe"]
         } else {
-            private _slots = call _fnc_slots;
+            private _inv = call _fnc_inv;
             private _fnc_have = {
                 params ["_list","_item"];
                 private _i = _list findIf {(_x param [0,""]) isEqualTo _item};
@@ -251,12 +265,12 @@ switch (_mode) do {
             private _cat = getText (_rCfg >> "category");
             if (isLocalized _cat) then {_cat = localize _cat;};
             (getArray (_rCfg >> "result")) params [["_rItem",""],["_rQty",1]];
-            private _can = ([_slots select 0,_slots select 1,_recipe] call life_fnc_craftMax) min (getNumber (missionConfigFile >> "Crafting" >> "maxAmount"));
+            private _can = ([_inv,_recipe] call life_fnc_craftMax) min (getNumber (missionConfigFile >> "Crafting" >> "maxAmount"));
 
             format ["<t size='1.1' font='RobotoCondensedBold'>%1</t> <t color='%2'>(%3)</t><br/><t color='#E0E0E0' size='0.9'>%4</t><br/><br/>",
                 [[_recipe] call _fnc_recipeName] call _fnc_plain,LABEL,[_cat] call _fnc_plain,[_desc] call _fnc_plain]
-            + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_ToolsNeeded"] + ([getArray (_rCfg >> "tools"),_slots select 0] call _fnc_lines)
-            + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_IngredientsNeeded"] + ([getArray (_rCfg >> "ingredients"),_slots select 1] call _fnc_lines)
+            + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_ToolsNeeded"] + ([getArray (_rCfg >> "tools"),_inv] call _fnc_lines)
+            + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_IngredientsNeeded"] + ([getArray (_rCfg >> "ingredients"),_inv] call _fnc_lines)
             + format ["<t color='%1'>%2</t><br/>  <img image='%3'/> %4x %5<br/>",LABEL,localize "STR_Craft_Makes",[_rItem] call _fnc_itemIcon,_rQty,[[_rItem] call _fnc_itemName] call _fnc_plain]
             + format ["<t color='%1'>%2</t> %3<br/>",LABEL,localize "STR_Craft_Time",[getNumber (_rCfg >> "time")] call _fnc_time]
             + format ["<t color='%1'>%2</t> <t color='%3'>%4</t>",LABEL,localize "STR_Craft_CanMake",[BAD,GOOD] select (_can > 0),_can]
@@ -272,48 +286,13 @@ switch (_mode) do {
         (_display displayCtrl 3808) ctrlEnable !(_recipe isEqualTo "");
     };
 
-    case "pickSlot": {
-        //Picking in Tools clears Ingredients' selection and the other way round (not while redrawing)
-        if (isNull _display || {missionNamespace getVariable ["life_craft_drawing",false]}) exitWith {};
-        private _col = [_arg,0] select !(_arg isEqualType 0);
-        private _ctrl = _display displayCtrl ([3802,3803] select _col);
-        if (lbCurSel _ctrl < 0) exitWith {};
-        life_craft_slot = _col;
-        life_craft_drawing = true;
-        (_display displayCtrl ([3803,3802] select _col)) lbSetCurSel -1;
-        life_craft_drawing = false;
-    };
-
-    case "moveIn": {
-        if (isNull _display || {isNull _bench}) exitWith {};
-        private _ctrl = _display displayCtrl 3801;
-        private _item = if (lbCurSel _ctrl < 0) then {""} else {_ctrl lbData (lbCurSel _ctrl)};
-        if (_item isEqualTo "") exitWith {hint localize "STR_Global_NoSelection";};
-        private _qty = [3812] call _fnc_amount;
-        if (_qty < 1) exitWith {hint localize "STR_MISC_WrongNumFormat";};
-        if !(call _fnc_canSend) exitWith {};
-        ["move",player,_bench,[_item,_qty,true]] remoteExecCall ["TON_fnc_craft",RSERV];
-    };
-
-    case "moveOut": {
-        if (isNull _display || {isNull _bench}) exitWith {};
-        if !(life_craft_slot in [0,1]) exitWith {hint localize "STR_Global_NoSelection";};
-        private _ctrl = _display displayCtrl ([3802,3803] select life_craft_slot);
-        private _item = if (lbCurSel _ctrl < 0) then {""} else {_ctrl lbData (lbCurSel _ctrl)};
-        if (_item isEqualTo "") exitWith {hint localize "STR_Global_NoSelection";};
-        private _qty = [3812] call _fnc_amount;
-        if (_qty < 1) exitWith {hint localize "STR_MISC_WrongNumFormat";};
-        if !(call _fnc_canSend) exitWith {};
-        ["move",player,_bench,[_item,_qty,false,life_craft_slot]] remoteExecCall ["TON_fnc_craft",RSERV];
-    };
-
     case "max": {
         if (isNull _display || {isNull _bench}) exitWith {};
         private _list = _display displayCtrl 3804;
         private _recipe = if (lbCurSel _list < 0) then {""} else {_list lbData (lbCurSel _list)};
         if (_recipe isEqualTo "") exitWith {hint localize "STR_Craft_SelectRecipe";};
-        private _slots = call _fnc_slots;
-        private _can = ([_slots select 0,_slots select 1,_recipe] call life_fnc_craftMax) min (getNumber (missionConfigFile >> "Crafting" >> "maxAmount"));
+        private _inv = call _fnc_inv;
+        private _can = ([_inv,_recipe] call life_fnc_craftMax) min (getNumber (missionConfigFile >> "Crafting" >> "maxAmount"));
         (_display displayCtrl 3807) ctrlSetText str (_can max 1);
     };
 
@@ -327,8 +306,8 @@ switch (_mode) do {
         //The server checks all of this again
         private _maxAmount = getNumber (missionConfigFile >> "Crafting" >> "maxAmount");
         if (_qty > _maxAmount) exitWith {hint format [localize "STR_Craft_MaxAmount",_maxAmount];};
-        private _slots = call _fnc_slots;
-        private _can = [_slots select 0,_slots select 1,_recipe] call life_fnc_craftMax;
+        private _inv = call _fnc_inv;
+        private _can = [_inv,_recipe] call life_fnc_craftMax;
         if (_can < _qty) exitWith {hint format [localize "STR_Craft_NotEnough",_can min _maxAmount];};
         if !(call _fnc_canSend) exitWith {};
         ["start",player,_bench,[_recipe,_qty]] remoteExecCall ["TON_fnc_craft",RSERV];

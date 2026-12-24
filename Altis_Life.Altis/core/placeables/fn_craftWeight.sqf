@@ -3,8 +3,7 @@
 
     Description:
     Crafting: the weight of a list of virtual items (Config_vItems.hpp weight x amount).
-    Used for the workbench's storage space: Inventory + Tools + Ingredients
-    (fn_vehicleWeight.sqf, server fn_craft.sqf / fn_craftLoop.sqf).
+    Used for the storages a workbench crafts from (fn_placeableFetch.sqf, fn_craftLoop.sqf).
 
     PARAMETERS:
         0: ARRAY - [[virtual item, amount], ...]

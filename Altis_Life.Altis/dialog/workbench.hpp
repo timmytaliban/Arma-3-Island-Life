@@ -1,8 +1,8 @@
 /*
     The workbench (crafting) menu. Opened by a workbench's Use (core\placeables\fn_workbenchUse.sqf),
     run by core\placeables\fn_craftMenu.sqf. Recipes: config\Config_Crafting.hpp.
-        Inventory (3801)  |  > < and amount (3810-3812)  |  Tools (3802) / Ingredients (3803)
-        Centre:  Description (3805) with amount (3807), Max (3809), Craft (3808)
+        Inventory (3801, the storage)  |  Tools (3802, the crafting tools in the storage)
+        Centre (60 / 40):  Description (3805) with amount (3807), Max (3809), Craft (3808)
                  Crafting Queue: progress text (3820) and bar (3821), queue (3822), Cancel (3823)
         Right:   Recipe Book (3804)
     Title bar: storage used (3830).
@@ -67,19 +67,13 @@ class life_workbench_menu {
             text = "$STR_Craft_Inventory";
             x = WB_X(0.108);
             y = WB_Y(0.128);
-            w = WB_W(0.14);
+            w = WB_W(0.16);
             h = WB_H(0.022);
         };
 
         class ToolsHeader: InventoryHeader {
             text = "$STR_Craft_Tools";
-            x = WB_X(0.296);
-        };
-
-        class IngredientsHeader: InventoryHeader {
-            text = "$STR_Craft_Ingredients";
-            x = WB_X(0.296);
-            y = WB_Y(0.5);
+            x = WB_X(0.276);
         };
 
         class DescriptionHeader: InventoryHeader {
@@ -91,7 +85,7 @@ class life_workbench_menu {
         class QueueHeader: InventoryHeader {
             text = "$STR_Craft_Queue";
             x = WB_X(0.444);
-            y = WB_Y(0.364);
+            y = WB_Y(0.576);
             w = WB_W(0.296);
         };
 
@@ -108,7 +102,7 @@ class life_workbench_menu {
             x = WB_X(0.444);
             y = WB_Y(0.152);
             w = WB_W(0.296);
-            h = WB_H(0.17);
+            h = WB_H(0.38);
         };
     };
 
@@ -119,67 +113,23 @@ class life_workbench_menu {
             sizeEx = 0.033;
             x = WB_X(0.108);
             y = WB_Y(0.152);
-            w = WB_W(0.14);
+            w = WB_W(0.16);
             h = WB_H(0.718);
         };
 
-        //--- Move between Inventory and Tools / Ingredients
-        class MoveAmount: Life_RscEdit {
-            idc = 3812;
-            text = "1";
-            sizeEx = 0.03;
-            tooltip = "$STR_Craft_MoveAmount_Tip";
-            x = WB_X(0.254);
-            y = WB_Y(0.44);
-            w = WB_W(0.036);
-            h = WB_H(0.026);
-        };
-
-        class MoveIn: Life_RscButtonMenu {
-            idc = 3810;
-            text = "  >";
-            tooltip = "$STR_Craft_MoveIn_Tip";
-            colorBackground[] = {WB_COLOUR, 0.5};
-            onButtonClick = "[""moveIn""] call life_fnc_craftMenu;";
-            x = WB_X(0.254);
-            y = WB_Y(0.472);
-            w = WB_W(0.036);
-            h = WB_H(0.028);
-        };
-
-        class MoveOut: MoveIn {
-            idc = 3811;
-            text = "  <";
-            tooltip = "$STR_Craft_MoveOut_Tip";
-            onButtonClick = "[""moveOut""] call life_fnc_craftMenu;";
-            y = WB_Y(0.506);
-        };
-
-        //--- Tools (top) / Ingredients (bottom). Selecting in one clears the other
-        class ToolsList: Life_RscListBox {
+        //--- Tools: the crafting tools in the storage (a list only)
+        class ToolsList: InventoryList {
             idc = 3802;
-            sizeEx = 0.033;
-            onLBSelChanged = "[""pickSlot"",0] call life_fnc_craftMenu;";
-            x = WB_X(0.296);
-            y = WB_Y(0.152);
-            w = WB_W(0.14);
-            h = WB_H(0.342);
+            x = WB_X(0.276);
         };
 
-        class IngredientsList: ToolsList {
-            idc = 3803;
-            onLBSelChanged = "[""pickSlot"",1] call life_fnc_craftMenu;";
-            y = WB_Y(0.524);
-            h = WB_H(0.346);
-        };
-
-        //--- Centre, top third: the selected recipe
+        //--- Centre, top 60%: the selected recipe
         class DescriptionGroup: Life_RscControlsGroup {
             idc = 3806;
             x = WB_X(0.444);
             y = WB_Y(0.152);
             w = WB_W(0.296);
-            h = WB_H(0.17);
+            h = WB_H(0.38);
 
             class controls {
                 class DescriptionText: Life_RscStructuredText {
@@ -188,7 +138,7 @@ class life_workbench_menu {
                     x = 0.005;
                     y = 0.005;
                     w = WB_W(0.296) - 0.03;
-                    h = WB_H(0.17) - 0.01;
+                    h = WB_H(0.38) - 0.01;
                 };
             };
         };
@@ -199,7 +149,7 @@ class life_workbench_menu {
             sizeEx = 0.03;
             tooltip = "$STR_Craft_Amount_Tip";
             x = WB_X(0.444);
-            y = WB_Y(0.328);
+            y = WB_Y(0.538);
             w = WB_W(0.05);
             h = WB_H(0.028);
         };
@@ -211,7 +161,7 @@ class life_workbench_menu {
             colorBackground[] = {WB_COLOUR, 0.5};
             onButtonClick = "[""max""] call life_fnc_craftMenu;";
             x = WB_X(0.498);
-            y = WB_Y(0.328);
+            y = WB_Y(0.538);
             w = WB_W(0.05);
             h = WB_H(0.028);
         };
@@ -225,13 +175,13 @@ class life_workbench_menu {
             w = WB_W(0.188);
         };
 
-        //--- Centre, bottom two thirds: the queue
+        //--- Centre, bottom 40%: the queue
         class ProgressText: Life_RscText {
             idc = 3820;
             text = "";
             sizeEx = 0.03;
             x = WB_X(0.444);
-            y = WB_Y(0.39);
+            y = WB_Y(0.6);
             w = WB_W(0.296);
             h = WB_H(0.022);
         };
@@ -239,7 +189,7 @@ class life_workbench_menu {
         class ProgressBar: Life_RscProgress {
             idc = 3821;
             x = WB_X(0.444);
-            y = WB_Y(0.414);
+            y = WB_Y(0.624);
             w = WB_W(0.296);
             h = WB_H(0.008);
         };
@@ -248,9 +198,9 @@ class life_workbench_menu {
             idc = 3822;
             sizeEx = 0.033;
             x = WB_X(0.444);
-            y = WB_Y(0.43);
+            y = WB_Y(0.638);
             w = WB_W(0.296);
-            h = WB_H(0.41);
+            h = WB_H(0.202);
         };
 
         class CancelButton: Life_RscButtonMenu {

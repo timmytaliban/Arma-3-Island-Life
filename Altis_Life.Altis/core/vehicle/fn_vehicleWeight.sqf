@@ -20,7 +20,4 @@ _weight = if ((_vehicle getVariable ["life_placeable",[]]) isEqualTo []) then {
 };
 
 if (isNil "_used") then {_used = 0};
-//Workbenches (crafting placeables): their Tools / Ingredients take up storage space too (Config_Crafting.hpp)
-private _slots = _vehicle getVariable ["life_craft_slots",[]];
-if !(_slots isEqualTo []) then {_used = _used + ([_slots param [0,[]]] call life_fnc_craftWeight) + ([_slots param [1,[]]] call life_fnc_craftWeight);};
 [_weight,_used];

@@ -87,8 +87,7 @@ switch (_mode) do {
         private _hasItems = count ((_obj getVariable ["Trunk",[[],0]]) param [0,[]]) > 0;
         private _hasGear = (getNumber (missionConfigFile >> "Placeables" >> "Objects" >> _type >> "gearStorage")) isEqualTo 1
             && {([getItemCargo _obj,getMagazineCargo _obj,getWeaponCargo _obj,getBackpackCargo _obj] findIf {count (_x param [0,[]]) > 0}) > -1};
-        private _hasCraft = ((_obj getVariable ["life_craft_slots",[[],[]]]) findIf {count _x > 0}) > -1; //Workbench Tools / Ingredients
-        if (_hasItems || {_hasGear} || {_hasCraft}) exitWith {hint localize "STR_Place_NotEmpty";};
+        if (_hasItems || {_hasGear}) exitWith {hint localize "STR_Place_NotEmpty";};
         private _item = getText (missionConfigFile >> "Placeables" >> "Objects" >> _type >> "item");
         if (([_item,1,life_carryWeight,life_maxWeight] call life_fnc_calWeightDiff) < 1) exitWith {hint localize "STR_Place_NoSpace";};
         life_placeable_pending = true;

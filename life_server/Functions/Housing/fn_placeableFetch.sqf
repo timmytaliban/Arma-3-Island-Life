@@ -51,13 +51,23 @@ private _ownerName = if (isNull _unit) then {""} else {_unit getVariable ["realn
         //Storage: virtual items, and gear for gearStorage objects
         private _trunk = [_inv,[[],0]] call _fnc_array;
         if (count _trunk < 2) then {_trunk = [[],0];};
-        _obj setVariable ["Trunk",_trunk,true];
-        //Crafting stations: Tools / Ingredients columns (Config_Crafting.hpp)
-        if ((getNumber (_typeCfg >> "crafting")) isEqualTo 1) then {
-            private _c = [_craftData,[[],[]]] call _fnc_array;
-            if !(count _c isEqualTo 2 && {(_c select 0) isEqualType []} && {(_c select 1) isEqualType []}) then {_c = [[],[]];};
-            _obj setVariable ["life_craft_slots",_c,true];
+        //Workbenches used to keep Tools / Ingredients columns in the data column: put those back in the storage
+        //(saved straight away below, which also empties the data column, so it only happens once)
+        private _old = [_craftData,[]] call _fnc_array;
+        private _merged = false;
+        if (_old isEqualType [] && {count _old isEqualTo 2} && {(_old select 0) isEqualType []} && {(_old select 1) isEqualType []}) then {
+            private _items = +(_trunk select 0);
+            {
+                {
+                    if (_x isEqualType [] && {count _x >= 2} && {(_x select 1) isEqualType 0} && {(_x select 1) > 0} && {isClass (missionConfigFile >> "VirtualItems" >> (_x select 0))}) then {
+                        _items = [_items,_x select 0,_x select 1] call life_fnc_craftList;
+                        _merged = true;
+                    };
+                } forEach _x;
+            } forEach _old;
+            if (_merged) then {_trunk = [_items,[_items] call life_fnc_craftWeight];};
         };
+        _obj setVariable ["Trunk",_trunk,true];
         clearWeaponCargoGlobal _obj;
         clearMagazineCargoGlobal _obj;
         clearItemCargoGlobal _obj;
@@ -73,6 +83,7 @@ private _ownerName = if (isNull _unit) then {""} else {_unit getVariable ["realn
             };
         };
         life_placeables pushBack _obj;
+        if (_merged) then {[_obj] spawn TON_fnc_placeableSave;};
         private _house = nearestObject [_pos,"House"];
         if (!isNull _house) then {
             private _list = (_house getVariable ["placeables",[]]) select {!isNull _x};
