@@ -2,12 +2,11 @@
     File: fn_adminDisplay.sqf
 
     Description:
-    The menu the admin panels are in right now: the Super Admin Menu (3100)
-    if it's open, otherwise the admin menu (2900). Used by the admin panels
-    the Super Admin Menu also has (ESP, Comp, Weather / Time, Admin Logs, Jail).
+    The admin menu's display (idd 3100, dialog\admin_menu.hpp). Used by the admin panels
+    (ESP, Comp, Weather / Time, Admin Logs, Jail, ...: dialog\admin_panels.hpp).
+    (Not idd 2900: that's the settings menu, dialog\settings.hpp.)
 
     RETURNS:
-        DISPLAY - displayNull if neither is open
+        DISPLAY - displayNull if it isn't open
 */
-private _sa = findDisplay 3100;
-if (isNull _sa) then {findDisplay 2900} else {_sa}
+findDisplay 3100

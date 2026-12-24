@@ -1,10 +1,10 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saHouseRemoved.sqf
+    File: fn_adminHouseRemoved.sqf
 
     Description:
     Runs on a player whose house a super admin force sold or deleted (Super
-    Admin Menu, Manage Houses; sent by TON_fnc_saPlayerEdit, so it's only
+    Admin Menu, Manage Houses; sent by TON_fnc_adminPlayerEdit, so it's only
     accepted from the server). Same clean-up as selling it yourself
     (fn_sellHouse.sqf): the house is no longer in your keys / house list,
     its map marker goes, and a force sale pays you into the bank (saved).

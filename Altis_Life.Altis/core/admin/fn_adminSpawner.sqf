@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saSpawner.sqf
+    File: fn_adminSpawner.sqf
 
     Description:
     The Super Admin Menu's Virtual Item Spawner (centre): every virtual item
@@ -9,14 +9,14 @@
         Give  - to the player selected on the right, for the side picked in
                 the title bar dropdown. Online and playing that side: straight
                 into their inventory (only if it all fits). Otherwise: added to
-                their saved items for that side (TON_fnc_saPlayerEdit).
+                their saved items for that side (TON_fnc_adminPlayerEdit).
 
     PARAMETERS:
         0: STRING - "toggle" Open / close the panel
                     "filter" Refill the list from the search box (3145, title bar)
                     "spawn" / "give"
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 2 //Same as its command (fn_adminCommands.sqf; server: fn_adminPlayerEdit.sqf LEVEL_SPAWNER)
 
 disableSerialization;
 params [["_mode","",[""]]];
@@ -27,10 +27,10 @@ if (isNull _display) exitWith {};
 private _list = _display displayCtrl 3140;
 
 if (_mode isEqualTo "toggle") exitWith {
-    if (life_sa_panel isEqualTo "spawner") exitWith {["info"] call life_fnc_saSetPanel;};
-    ["spawner"] call life_fnc_saSetPanel;
+    if (life_sa_panel isEqualTo "spawner") exitWith {["info"] call life_fnc_adminMenuPanel;};
+    ["spawner"] call life_fnc_adminMenuPanel;
     (_display displayCtrl 3141) ctrlSetText "1";
-    ["filter"] call life_fnc_saSpawner;
+    ["filter"] call life_fnc_adminSpawner;
 };
 
 //Fill the list with the items matching the search box (3145; name or class name, any case)
@@ -104,6 +104,6 @@ switch (_mode) do {
 
     case "give": {
         if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
-        [player,life_sa_selected,life_sa_side,"itemsGive",[_item,_amount]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,"itemsGive",[_item,_amount]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 };

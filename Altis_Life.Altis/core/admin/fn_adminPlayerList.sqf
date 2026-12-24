@@ -1,15 +1,15 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saPlayerList.sqf
+    File: fn_adminPlayerList.sqf
 
     Description:
     The Super Admin Menu's player list (right, 3102).
         Online - players in the server now: "Name - Civ"
         All    - everyone saved in the database, A-Z (from the server,
-                 TON_fnc_saPlayerList). Online ones are green.
+                 TON_fnc_adminPlayerList). Online ones are green.
     The Name / Steam ID button (3115) picks what the list shows and the search
     box (3107) searches, as you type.
-    Selecting a player loads their record in the centre (fn_saPlayerInfo.sqf).
+    Selecting a player loads their record in the centre (fn_adminPlayerInfo.sqf).
 
     PARAMETERS:
         0: STRING - "online"  Show online players
@@ -18,7 +18,7 @@
                     "receive" From the server (1: ARRAY - [[uid, name, last seen], ...])
                     "searchby" Switch between showing / searching names and Steam IDs
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1 //The admin menu: every admin level (commands / panels check their own level)
 
 disableSerialization;
 params [["_mode","",[""]],["_data",[],[[]]]];
@@ -49,16 +49,17 @@ switch (_mode) do {
         life_sa_rows = _online apply {[_x select 0,_x select 1,_x select 2,true,_x select 0]};
         life_sa_rows = [life_sa_rows,[],{toLower (_x select 1)},"ASCEND"] call BIS_fnc_sortBy;
         _count ctrlSetText format [localize "STR_SA_CountOnline",count life_sa_rows];
-        ["fill"] call life_fnc_saPlayerList;
+        ["fill"] call life_fnc_adminPlayerList;
     };
 
     case "all": {
+        if (FETCH_CONST(life_adminlevel) < 3) exitWith {}; //Every saved player: admin level 3+ (button greyed out below, fn_adminMenu.sqf)
         life_sa_listMode = "all";
         call _fnc_buttons;
         lbClear _list;
         _list lbAdd localize "STR_ANOTF_Query";
         _count ctrlSetText "";
-        [player] remoteExec ["TON_fnc_saPlayerList",RSERV];
+        [player] remoteExec ["TON_fnc_adminPlayerList",RSERV];
     };
 
     case "receive": {
@@ -70,13 +71,13 @@ switch (_mode) do {
             [_uid,_name,"",_isOnline,format ["%1  |  %2 %3",_uid,localize "STR_SA_LastSeen",_seen]]
         };
         _count ctrlSetText format [localize "STR_SA_CountAll",count life_sa_rows,{_x select 3} count life_sa_rows];
-        ["fill"] call life_fnc_saPlayerList;
+        ["fill"] call life_fnc_adminPlayerList;
     };
 
     case "searchby": {
         life_sa_searchBy = ["uid","name"] select (life_sa_searchBy isEqualTo "uid");
         (_display displayCtrl 3115) ctrlSetText localize (["STR_SA_ByName","STR_SA_ByUID"] select (life_sa_searchBy isEqualTo "uid"));
-        ["fill"] call life_fnc_saPlayerList;
+        ["fill"] call life_fnc_adminPlayerList;
     };
 
     case "fill": {

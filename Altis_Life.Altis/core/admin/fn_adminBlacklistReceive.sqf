@@ -3,7 +3,7 @@
 
     Description:
     Runs on a player when an admin blacklists them from BLUFOR (or removes
-    it) through the admin menu. Sent by TON_fnc_adminBlacklist on the server,
+    it) through the admin menu. Sent by TON_fnc_adminPlayerEdit on the server,
     so it's only accepted from the server.
     If they're playing as a cop right now and get blacklisted, they're sent
     out of the cop slot, the same as joining as a blacklisted cop (fn_initCop.sqf).

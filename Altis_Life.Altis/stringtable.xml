@@ -575,10 +575,10 @@
             <Original>Admin Powers</Original>
         </Key>
         <Key ID="STR_Admin_Header_Commands">
-            <Original>Player</Original>
+            <Original>Player Commands</Original>
         </Key>
         <Key ID="STR_Admin_Header_Menus">
-            <Original>Menu</Original>
+            <Original>Admin Menu</Original>
         </Key>
         <Key ID="STR_Admin_Fly">
             <Original>Fly Mode</Original>
@@ -666,9 +666,6 @@
         </Key>
         <Key ID="STR_Admin_Kill">
             <Original>Kill</Original>
-        </Key>
-        <Key ID="STR_Admin_HealSelf">
-            <Original>Heal (Self)</Original>
         </Key>
         <Key ID="STR_Admin_Invisible">
             <Original>Invisible</Original>
@@ -908,7 +905,7 @@
             <Original>Takes the amount off what they have now (never below 0)</Original>
         </Key>
         <Key ID="STR_SA_Title">
-            <Original>Super Admin Menu</Original>
+            <Original>Admin Menu</Original>
         </Key>
         <Key ID="STR_SA_AdminLevelSelf">
             <Original>You can't change your own admin level (so you can't lock yourself out). Another level 5 admin can.</Original>
@@ -929,7 +926,7 @@
             <Original>Wanted:</Original>
         </Key>
         <Key ID="STR_SA_WrongSideWarn">
-            <Original>Warning: Player is offline or not playing as this side!</Original>
+            <Original>Warning: Player offline or incorrect side selected</Original>
         </Key>
         <Key ID="STR_SA_AddMoney">
             <Original>Add Money</Original>
@@ -2178,6 +2175,30 @@
         </Key>
         <Key ID="STR_Admin_Dead">
             <Original>Dead</Original>
+        </Key>
+        <Key ID="STR_SA_OnlineLabel">
+            <Original>Online:</Original>
+        </Key>
+        <Key ID="STR_SA_SteamName">
+            <Original>Steam Name:</Original>
+        </Key>
+        <Key ID="STR_Admin_CompReason">
+            <Original>Justification:</Original>
+        </Key>
+        <Key ID="STR_Admin_CompReasonOptional">
+            <Original>Justification (optional):</Original>
+        </Key>
+        <Key ID="STR_Admin_CompReason_Tip">
+            <Original>Why you're compensating (shown in the ADMIN chat and the admin logs)</Original>
+        </Key>
+        <Key ID="STR_Admin_CompNoReason">
+            <Original>You must enter a justification.</Original>
+        </Key>
+        <Key ID="STR_ANOTF_CompensatedReason">
+            <Original>Admin %1 has compensated %2 an amount of $%3. Reason: %4</Original>
+        </Key>
+        <Key ID="STR_Admin_Header_AdminCmds">
+            <Original>Admin Commands</Original>
         </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>

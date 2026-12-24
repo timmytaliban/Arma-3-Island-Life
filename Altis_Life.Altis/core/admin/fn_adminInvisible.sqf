@@ -19,5 +19,5 @@ private _hide = !(isObjectHidden player);
     private _timeout = diag_tickTime + 5;
     waitUntil {(isObjectHidden player) isEqualTo _hide || {diag_tickTime > _timeout}};
     ["STR_Admin_Invisible",isObjectHidden player] call life_fnc_adminToggleMsg;
-    if (!isNull (findDisplay 2900)) then {[] call life_fnc_adminCommandList;};
+    if (!isNull (findDisplay 3100)) then {[] call life_fnc_adminCommandList;};
 };

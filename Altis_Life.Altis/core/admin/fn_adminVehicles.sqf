@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saVehicles.sqf
+    File: fn_adminVehicles.sqf
 
     Description:
     The Super Admin Menu's Manage Vehicles (centre, Super Admin Menu only):
@@ -12,8 +12,8 @@
         Refuel  - full tank
         Delete  - removed from their garage for good (asks to confirm). If one is
                   out in the world it's removed there too (anyone inside is put out).
-    Done on the server (TON_fnc_saPlayerEdit, level 5) in the database, and on
-    the vehicle itself if it's out. The list comes back to fn_saPanelData.sqf.
+    Done on the server (TON_fnc_adminPlayerEdit, level 5) in the database, and on
+    the vehicle itself if it's out. The list comes back to fn_adminPanelData.sqf.
 
     PARAMETERS:
         0: STRING - "toggle"  Open / close the panel
@@ -37,9 +37,9 @@ private _list = _display displayCtrl 3160;
 
 switch (_mode) do {
     case "toggle": {
-        if (life_sa_panel isEqualTo "vehicles") exitWith {["info"] call life_fnc_saSetPanel;};
-        ["vehicles"] call life_fnc_saSetPanel;
-        ["refresh"] call life_fnc_saVehicles;
+        if (life_sa_panel isEqualTo "vehicles") exitWith {["info"] call life_fnc_adminMenuPanel;};
+        ["vehicles"] call life_fnc_adminMenuPanel;
+        ["refresh"] call life_fnc_adminVehicles;
     };
 
     case "refresh": {
@@ -48,7 +48,7 @@ switch (_mode) do {
         lbClear _list;
         if (life_sa_selected isEqualTo "") exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
         _list lbAdd localize "STR_Wanted_Loading";
-        [player,life_sa_selected,life_sa_side,"vehicles",[]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,"vehicles",[]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "tick": {
@@ -79,14 +79,14 @@ switch (_mode) do {
             private _parts = _x splitString ":";
             [parseNumber (_parts select 0),(_parts select [1]) joinString ":"]
         };
-        [player,life_sa_selected,life_sa_side,"vehItemsRemove",[_pairs]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,"vehItemsRemove",[_pairs]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "repair";
     case "refuel": {
         if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
         if (life_sa_vehChecked isEqualTo []) exitWith {hint localize "STR_SA_VehNoneTicked";};
-        [player,life_sa_selected,life_sa_side,["vehRefuel","vehRepair"] select (_mode isEqualTo "repair"),[+life_sa_vehChecked]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,["vehRefuel","vehRepair"] select (_mode isEqualTo "repair"),[+life_sa_vehChecked]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "delete": {
@@ -103,6 +103,6 @@ switch (_mode) do {
             localize "STR_Global_No"
         ] call BIS_fnc_guiMessage;
         if (!_yes) exitWith {hint localize "STR_NOTF_ActionCancel";};
-        [player,_uid,_flag,"vehDelete",[_ids]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,_uid,_flag,"vehDelete",[_ids]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 };

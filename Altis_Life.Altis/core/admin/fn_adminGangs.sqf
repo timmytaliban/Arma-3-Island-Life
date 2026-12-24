@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saGangs.sqf
+    File: fn_adminGangs.sqf
 
     Description:
     The Super Admin Menu's Manage Gangs (centre, Server section): every gang
@@ -9,8 +9,8 @@
         Force Disband        - the gang of the selected row
         Kick Player          - the selected member (not the leader: promote someone else first)
         Promote to Leader    - the selected member
-    Each asks to confirm. Done on the server (TON_fnc_saGangs, level 5), which
-    sends back the updated list (fn_saGangsData.sqf).
+    Each asks to confirm. Done on the server (TON_fnc_adminGangs, level 5), which
+    sends back the updated list (fn_adminGangsData.sqf).
 
     PARAMETERS:
         0: STRING - "toggle"  Open / close the panel
@@ -45,15 +45,15 @@ private _fnc_confirm = {
 
 switch (_mode) do {
     case "toggle": {
-        if (life_sa_panel isEqualTo "gangs") exitWith {["info"] call life_fnc_saSetPanel;};
-        ["gangs"] call life_fnc_saSetPanel;
-        ["refresh"] call life_fnc_saGangs;
+        if (life_sa_panel isEqualTo "gangs") exitWith {["info"] call life_fnc_adminMenuPanel;};
+        ["gangs"] call life_fnc_adminMenuPanel;
+        ["refresh"] call life_fnc_adminGangs;
     };
 
     case "refresh": {
         lbClear _list;
         _list lbAdd localize "STR_Wanted_Loading";
-        [player,"list"] remoteExec ["TON_fnc_saGangs",RSERV];
+        [player,"list"] remoteExec ["TON_fnc_adminGangs",RSERV];
     };
 
     case "render": {
@@ -94,7 +94,7 @@ switch (_mode) do {
         if (_gang isEqualTo []) exitWith {hint localize "STR_SA_GangSelect";};
         _gang params ["_id","_name","","_members"];
         if !([format [localize "STR_SA_GangDisbandConfirm",_name,count _members],localize "STR_SA_GangDisband"] call _fnc_confirm) exitWith {hint localize "STR_NOTF_ActionCancel";};
-        [player,"disband",_id] remoteExec ["TON_fnc_saGangs",RSERV];
+        [player,"disband",_id] remoteExec ["TON_fnc_adminGangs",RSERV];
     };
 
     case "kick";
@@ -106,6 +106,6 @@ switch (_mode) do {
         private _mName = (_members param [_members findIf {(_x select 0) isEqualTo _uid},[_uid,_uid]]) select 1;
         private _kick = _mode isEqualTo "kick";
         if !([format [localize (["STR_SA_GangPromoteConfirm","STR_SA_GangKickConfirm"] select _kick),_mName,_name],localize (["STR_SA_GangPromote","STR_SA_GangKick"] select _kick)] call _fnc_confirm) exitWith {hint localize "STR_NOTF_ActionCancel";};
-        [player,_mode,_id,_uid] remoteExec ["TON_fnc_saGangs",RSERV];
+        [player,_mode,_id,_uid] remoteExec ["TON_fnc_adminGangs",RSERV];
     };
 };

@@ -4,7 +4,7 @@
 
     Description:
     Runs on the player in the admin menu's Player Virtual Items. Sent by
-    TON_fnc_adminPlayerItems on the server (after it checked the admin's
+    TON_fnc_adminPlayerEdit on the server (after it checked the admin's
     level), so it's only accepted from the server.
         "query"  - Send the admin this player's virtual items
         "remove" - Remove up to the given amount of each item, save, tell
@@ -23,7 +23,7 @@ params [
     ["_classes",[],[[]]],
     ["_amount",0,[0]],
     ["_justification","",[""]],
-    ["_reply","",[""]] //"sa" = reply to the Super Admin Menu (life_fnc_saPanelData)
+    ["_reply","",[""]] //(Unused: always replies to the admin menu, life_fnc_adminPanelData)
 ];
 
 if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
@@ -51,8 +51,5 @@ if (_mode isEqualTo "remove" && {_amount > 0}) then {
 //What they have now -> the admin's list
 private _items = ("true" configClasses (missionConfigFile >> "VirtualItems")) apply {[configName _x, ITEM_VALUE(configName _x)]};
 _items = _items select {(_x select 1) > 0};
-if (_reply isEqualTo "sa") exitWith {
-    private _flag = switch (playerSide) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
-    ["items",getPlayerUID player,_flag,_items,false,[life_carryWeight,life_maxWeight]] remoteExecCall ["life_fnc_saPanelData",_admin];
-};
-[player,_items,[life_carryWeight,life_maxWeight]] remoteExecCall ["life_fnc_adminPlayerItemsList",_admin];
+private _flag = switch (playerSide) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
+["items",getPlayerUID player,_flag,_items,false,[life_carryWeight,life_maxWeight]] remoteExecCall ["life_fnc_adminPanelData",_admin];

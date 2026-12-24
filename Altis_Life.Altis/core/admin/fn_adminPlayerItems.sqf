@@ -3,54 +3,49 @@
     File: fn_adminPlayerItems.sqf
 
     Description:
-    The admin menu's Player Virtual Items panel. Lists the virtual items the
-    player selected on the right is carrying, with tick boxes (double-click
-    a row to tick / untick). Enter a quantity and a short justification and
-    press Remove: that quantity of each ticked item is removed (never more
-    than they have).
-
-    Virtual items live on the player's own machine, so requests go through
-    the server (TON_fnc_adminPlayerItems, which checks your admin level).
-    Their game removes the items, saves, tells them in chat, and sends back
-    what they have left (fn_adminPlayerItemsList.sqf).
+    The Super Admin Menu's Manage Virtual Items (centre): the selected
+    player's virtual items for the side picked in the title bar dropdown,
+    with tick boxes (double-click a row). Enter a quantity and a short
+    justification and press Remove: that quantity of each ticked item is
+    removed (never more than they have).
+    Works online and offline (TON_fnc_adminPlayerEdit): if they're online and
+    playing that side their game removes them (and tells them in chat);
+    otherwise their saved items for that side are changed in the database.
+    The list comes back to fn_adminPanelData.sqf.
 
     PARAMETERS:
         0: STRING - "toggle"  Open / close the panel
-                    "refresh" Load the selected player's items
+                    "refresh" Load the selected player's items for the side picked
                     "tick"    A row was double-clicked: tick / untick it
                     "remove"  Remove the ticked items
 */
-#define MIN_ADMIN_LEVEL 3
+#define MIN_ADMIN_LEVEL 3 //Same as its command (fn_adminCommands.sqf)
 #define TICK_ON "\A3\ui_f\data\GUI\RscCommon\RscCheckBox\CheckBox_checked_ca.paa"
 #define TICK_OFF "\A3\ui_f\data\GUI\RscCommon\RscCheckBox\CheckBox_unchecked_ca.paa"
 
 disableSerialization;
 params [["_mode","",[""]]];
 
-private _display = findDisplay 2900;
+if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {};
+private _display = findDisplay 3100;
 if (isNull _display) exitWith {};
-if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
-
-private _list = _display displayCtrl 2961;
-private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
+private _list = _display displayCtrl 3130;
 
 switch (_mode) do {
     case "toggle": {
-        if (life_admin_pitemsMode) exitWith {["info"] call life_fnc_adminSetPanel;};
-        ["pitems"] call life_fnc_adminSetPanel;
-        (_display displayCtrl 2962) ctrlSetText "1";
-        (_display displayCtrl 2966) ctrlSetText "";
+        if (life_sa_panel isEqualTo "items") exitWith {["info"] call life_fnc_adminMenuPanel;};
+        ["items"] call life_fnc_adminMenuPanel;
+        (_display displayCtrl 3131) ctrlSetText "1";
+        (_display displayCtrl 3133) ctrlSetText "";
         ["refresh"] call life_fnc_adminPlayerItems;
     };
 
     case "refresh": {
-        life_admin_piTarget = _target;
-        life_admin_piChecked = [];
+        life_sa_itemsChecked = [];
         lbClear _list;
-        if (isNull _target) exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
-
+        if (life_sa_selected isEqualTo "") exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
         _list lbAdd localize "STR_Wanted_Loading";
-        [player,_target,"query"] remoteExec ["TON_fnc_adminPlayerItems",RSERV];
+        [player,life_sa_selected,life_sa_side,"items",[]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "tick": {
@@ -59,29 +54,29 @@ switch (_mode) do {
         private _class = _list lbData _index;
         if (_class isEqualTo "") exitWith {};
 
-        if (_class in life_admin_piChecked) then {
-            life_admin_piChecked deleteAt (life_admin_piChecked find _class);
+        if (_class in life_sa_itemsChecked) then {
+            life_sa_itemsChecked deleteAt (life_sa_itemsChecked find _class);
             _list lbSetPictureRight [_index,TICK_OFF];
         } else {
-            life_admin_piChecked pushBack _class;
+            life_sa_itemsChecked pushBack _class;
             _list lbSetPictureRight [_index,TICK_ON];
         };
     };
 
     case "remove": {
-        if (isNull life_admin_piTarget) exitWith {hint localize "STR_ANOTF_SelectPlayer";};
-        if (life_admin_piChecked isEqualTo []) exitWith {hint localize "STR_Admin_PItemsNoneTicked";};
+        if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
+        if (life_sa_itemsChecked isEqualTo []) exitWith {hint localize "STR_Admin_PItemsNoneTicked";};
 
-        private _text = ctrlText (_display displayCtrl 2962);
+        private _text = ctrlText (_display displayCtrl 3131);
         if !([_text] call TON_fnc_isnumber) exitWith {hint localize "STR_NOTF_notNumberFormat";};
         private _amount = parseNumber _text;
         if (_amount <= 0) exitWith {hint localize "STR_NOTF_notNumberFormat";};
 
-        private _justification = ctrlText (_display displayCtrl 2966);
+        private _justification = ctrlText (_display displayCtrl 3133);
         while {(_justification select [0,1]) isEqualTo " "} do {_justification = _justification select [1];};
         if (_justification isEqualTo "") exitWith {hint localize "STR_Police_RvNoJustification";};
 
-        [player,life_admin_piTarget,"remove",+life_admin_piChecked,_amount,_justification] remoteExec ["TON_fnc_adminPlayerItems",RSERV];
-        (_display displayCtrl 2966) ctrlSetText "";
+        [player,life_sa_selected,life_sa_side,"itemsRemove",[+life_sa_itemsChecked,_amount,_justification]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
+        (_display displayCtrl 3133) ctrlSetText "";
     };
 };

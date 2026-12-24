@@ -3,55 +3,46 @@
     File: fn_adminLicenses.sqf
 
     Description:
-    The admin menu's License Menu. Shows the selected player's licenses in
-    the centre column: "Current Licenses" (ones they have) and "Available
-    Licenses" (the rest for their side), each A-Z, for the side they're playing
-    now. Select one and press Give / Remove.
-
-    Licenses live on the player's own machine, so every request goes
-    through the server (TON_fnc_adminLicense, which checks your admin
-    level). The player's game makes the change, saves it, and sends its
-    current licenses back (fn_adminLicenseList.sqf), which refreshes the list.
+    The Super Admin Menu's License Menu (centre): the selected player's
+    licenses for the side picked in the title bar dropdown, "Current" and
+    "Available" (A-Z). Select one and press Give / Remove.
+    Works online and offline (TON_fnc_adminPlayerEdit): if they're online and
+    playing that side their game changes it; otherwise it's saved in the
+    database for next time they play that side. The list comes back to
+    fn_adminPanelData.sqf.
 
     PARAMETERS:
-        0: STRING - "toggle"  Open / close the license panel
-                    "refresh" Ask the selected player for their licenses
-                    "give"    Give the selected license
-                    "remove"  Remove the selected license
+        0: STRING - "toggle"  Open / close the panel
+                    "refresh" Load the selected player's licenses for the side picked
+                    "give" / "remove"  The selected license
 */
-#define MIN_ADMIN_LEVEL 3
+#define MIN_ADMIN_LEVEL 3 //Same as its command (fn_adminCommands.sqf)
 
 disableSerialization;
 params [["_mode","",[""]]];
 
-private _display = findDisplay 2900;
+if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {};
+private _display = findDisplay 3100;
 if (isNull _display) exitWith {};
-if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {hint localize "STR_ANOTF_ErrorLevel";};
-
-private _list = _display displayCtrl 2919;
-private _target = [] call life_fnc_adminTarget; //Selected player (admin menu list, or the Super Admin Menu's if that's open)
+private _list = _display displayCtrl 3120;
 
 switch (_mode) do {
     case "toggle": {
-        if (life_admin_licenseMode) exitWith {["info"] call life_fnc_adminSetPanel;};
-        ["licenses"] call life_fnc_adminSetPanel;
+        if (life_sa_panel isEqualTo "licenses") exitWith {["info"] call life_fnc_adminMenuPanel;};
+        ["licenses"] call life_fnc_adminMenuPanel;
         ["refresh"] call life_fnc_adminLicenses;
     };
 
     case "refresh": {
         lbClear _list;
-        life_admin_licTarget = _target;
-        if (isNull _target) exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
-
-        //Always the side they're playing (other sides: the Super Admin Menu's License Menu)
-        life_admin_licSide = switch (side _target) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
+        if (life_sa_selected isEqualTo "") exitWith {_list lbAdd localize "STR_ANOTF_SelectPlayer";};
         _list lbAdd localize "STR_Admin_LicenseLoading";
-        [player,_target,"query","",life_admin_licSide] remoteExec ["TON_fnc_adminLicense",RSERV];
+        [player,life_sa_selected,life_sa_side,"licenses",[]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "give";
     case "remove": {
-        if (isNull _target) exitWith {hint localize "STR_ANOTF_SelectPlayer";};
+        if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
         private _index = lbCurSel _list;
         private _license = if (_index < 0) then {""} else {_list lbData _index};
         if (_license isEqualTo "") exitWith {hint localize "STR_Admin_LicenseNone";};
@@ -61,7 +52,6 @@ switch (_mode) do {
         if (_mode isEqualTo "give" && _owned) exitWith {hint localize "STR_Admin_LicenseAlreadyHas";};
         if (_mode isEqualTo "remove" && !_owned) exitWith {hint localize "STR_Admin_LicenseDoesntHave";};
 
-        life_admin_licTarget = _target;
-        [player,_target,_mode,_license,life_admin_licSide] remoteExec ["TON_fnc_adminLicense",RSERV];
+        [player,life_sa_selected,life_sa_side,["licenseRemove","licenseGive"] select (_mode isEqualTo "give"),[_license]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 };

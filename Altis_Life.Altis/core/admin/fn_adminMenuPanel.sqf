@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saSetPanel.sqf
+    File: fn_adminMenuPanel.sqf
 
     Description:
     Switches what the Super Admin Menu's centre column shows, and handles
@@ -9,13 +9,13 @@
 
     PARAMETERS:
         0: STRING - "info"      Player Information (default)
-                    "licenses"  License Menu (fn_saLicenses.sqf)
-                    "items"     Manage Virtual Items (fn_saItems.sqf)
-                    "spawner"   Virtual Item Spawner (fn_saSpawner.sqf)
-                    "vehicles"  Manage Vehicles (fn_saVehicles.sqf)
-                    "houses"    Manage Houses (fn_saHouses.sqf)
-                    "gangs"     Manage Gangs (fn_saGangs.sqf)
-                    "edit"      Set Cop / Indep Level, Set Bank / Cash Money, Blacklist (fn_saEdit.sqf)
+                    "licenses"  License Menu (fn_adminLicenses.sqf)
+                    "items"     Manage Virtual Items (fn_adminPlayerItems.sqf)
+                    "spawner"   Virtual Item Spawner (fn_adminSpawner.sqf)
+                    "vehicles"  Manage Vehicles (fn_adminVehicles.sqf)
+                    "houses"    Manage Houses (fn_adminHouses.sqf)
+                    "gangs"     Manage Gangs (fn_adminGangs.sqf)
+                    "edit"      Set Cop / Indep Level, Set Bank / Cash Money, Blacklist (fn_adminEdit.sqf)
                     "admin"     Hide these panels: an admin menu panel is showing (fn_adminSetPanel.sqf)
                     "side"      The side dropdown changed: refresh the open panel
                     "sides"     Fill the side dropdown (menu opened)
@@ -52,25 +52,25 @@ if (_panel isEqualTo "side") exitWith {
     if (_flag isEqualTo "" || {_flag isEqualTo life_sa_side}) exitWith {};
     life_sa_side = _flag;
     call _fnc_dot;
-    [] call life_fnc_saStatus;
+    [] call life_fnc_adminStatus;
     switch (life_sa_panel) do {
-        case "info":     {["render"] call life_fnc_saPlayerInfo;};
-        case "licenses": {["refresh"] call life_fnc_saLicenses;};
-        case "items":    {["refresh"] call life_fnc_saItems;};
-        case "vehicles": {["refresh"] call life_fnc_saVehicles;};
+        case "info":     {["render"] call life_fnc_adminPlayerInfo;};
+        case "licenses": {["refresh"] call life_fnc_adminLicenses;};
+        case "items":    {["refresh"] call life_fnc_adminPlayerItems;};
+        case "vehicles": {["refresh"] call life_fnc_adminVehicles;};
     };
 };
 
 //[panel, header text, controls]
 private _panels = [
-    ["info",     "STR_Admin_PlayerInfo", [3104,3111,3112,3113,3114]],
+    ["info",     "STR_Admin_PlayerInfo", [3104,3111,3112,3113,3114,3117,3118]],
     ["licenses", "STR_Admin_Licenses",   [3120,3121,3122,3123]],
     ["items",    "STR_SA_ManageItems",   [3130,3131,3132,3133,3134,3135]],
     ["spawner",  "STR_SA_Spawner",       [3140,3141,3142,3143,3144,3145]],
     ["vehicles", "STR_SA_ManageVehicles", [3160,3161,3162,3163,3164,3165]],
-    ["houses",   "STR_SA_ManageHouses",   [3180,3181,3182,3183,3184,3185,3186,3187,3188,3189]], //Which of these show: fn_saHouses.sqf
+    ["houses",   "STR_SA_ManageHouses",   [3180,3181,3182,3183,3184,3185,3186,3187,3188,3189]], //Which of these show: fn_adminHouses.sqf
     ["gangs",    "STR_SA_ManageGangs",    [3190,3191,3192,3193,3194]],
-    ["edit",     "STR_SA_Blacklist",     [3150,3151,3152,3153,3154,3155,3156,3157,3158]] //Header + which of these show: fn_saEdit.sqf
+    ["edit",     "STR_SA_Blacklist",     [3150,3151,3152,3153,3154,3155,3156,3157,3158]] //Header + which of these show: fn_adminEdit.sqf
 ];
 //"admin": an admin menu panel (ESP, Comp, Weather / Time, Admin Logs, Jail) is showing instead (fn_adminSetPanel.sqf)
 if ((_panels findIf {(_x select 0) isEqualTo _panel}) < 0 && {!(_panel isEqualTo "admin")}) then {_panel = "info";};
@@ -86,5 +86,5 @@ if !(_panel isEqualTo "admin") then {["none"] call life_fnc_adminSetPanel;};
 
 life_sa_panel = _panel;
 (_display displayCtrl 3170) ctrlShow (_panel in ["licenses","items","vehicles","spawner"]); //Status line: LIVE / OFFLINE + side
-[] call life_fnc_saStatus;
-[] call life_fnc_saCommandList; //Open panel's command shows green
+[] call life_fnc_adminStatus;
+[] call life_fnc_adminCommandList; //Open panel's command shows green

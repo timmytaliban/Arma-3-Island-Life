@@ -77,26 +77,18 @@ class Life_Client_Core {
         file = "core\admin";
         class adminCompensate {};
         class adminDebugCon {};
-        class adminExecute {};
         class adminFreeze {};
-        class admingetID {};
         class adminGodMode {};
-        class adminid {};
         class admininfo {};
         class adminMarkers {};
-        class adminMenu {};
         class adminMessage {};
-        class adminQuery {};
         class adminSpectate {};
         class adminTeleport {};
         class adminTpHere {};
         class adminHeal {};
-        class adminHealSelf {};
-        class adminKill {};
         class adminInvisible {};
         class adminTpToPlayer {};
         class adminArsenal {};
-        class adminCommandList {};
         class adminCompReceive {};
         class adminEnvironment {};
         class adminCommands {};
@@ -116,29 +108,18 @@ class Life_Client_Core {
         class adminKillLogs {};
         class adminKillLogList {};
         class adminLogs {};
-        class adminMoney {};
         class adminMoneyReceive {};
         class adminDebugExec {};
         class adminDebugResult {};
         class adminDebugRun {};
-        class adminVItems {};
         class adminItemReceive {};
         class adminSetPanel {};
         class adminHealReceive {};
         class adminRestrain {};
-        class adminLicenses {};
         class adminLicenseClient {};
-        class adminLicenseList {};
         class adminSelfToggle {};
         class adminWanted {};
-        class adminBlacklist {};
-        class adminBlacklistInfo {};
         class adminBlacklistReceive {};
-        class adminWantedResult {};
-        class adminSetLevel {};
-        class adminLevelInfo {};
-        class adminPlayerItems {};
-        class adminPlayerItemsList {};
         class adminPlayerItemsClient {};
         class adminFly {};
         class adminDebugCam {};
@@ -311,26 +292,26 @@ class Life_Client_Core {
         class moveIn {};
     };
 
-    //Super Admin Menu (admin level 5)
-    class SuperAdmin {
-        file = "core\admin\superadmin";
-        class saCommandList {};
-        class saExecute {};
-        class saPlayerInfo {};
-        class saPlayerList {};
-        class saPanelData {};
-        class saSetPanel {};
-        class saLicenses {};
-        class saItems {};
-        class saSpawner {};
-        class saEdit {};
-        class saVehicles {};
-        class saHouses {};
-        class saHouseRemoved {};
-        class saGangs {};
-        class saGangsData {};
-        class saStatus {};
-        class superAdminMenu {};
+    //The admin menu (dialog\admin_menu.hpp; it used to be the Super Admin Menu). Same folder as the other admin functions
+    class AdminMenu {
+        file = "core\admin";
+        class adminMenu {};
+        class adminCommandList {};
+        class adminExecute {};
+        class adminMenuPanel {};
+        class adminPlayerInfo {};
+        class adminPlayerList {};
+        class adminPanelData {};
+        class adminStatus {};
+        class adminLicenses {};
+        class adminPlayerItems {};
+        class adminSpawner {};
+        class adminEdit {};
+        class adminVehicles {};
+        class adminHouses {};
+        class adminHouseRemoved {};
+        class adminGangs {};
+        class adminGangsData {};
     };
 
     //Timed item effects (config\Config_Buffs.hpp)

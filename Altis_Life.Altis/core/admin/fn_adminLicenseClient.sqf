@@ -4,7 +4,7 @@
 
     Description:
     Runs on the player whose licenses an admin is viewing / changing in the
-    admin menu's License Menu. Sent by TON_fnc_adminLicense on the server
+    admin menu's License Menu. Sent by TON_fnc_adminPlayerEdit on the server
     (after it checked the admin's level), so it's only accepted from the server.
     Gives or removes the license (and saves it), then sends this player's
     licenses back to the admin.
@@ -20,7 +20,7 @@ params [
     ["_mode","query",[""]],
     ["_license","",[""]],
     ["_side","",[""]],
-    ["_reply","",[""]] //"sa" = reply to the Super Admin Menu (life_fnc_saPanelData)
+    ["_reply","",[""]] //(Unused: always replies to the admin menu, life_fnc_adminPanelData)
 ];
 
 if (!isRemoteExecuted || {!(remoteExecutedOwner isEqualTo 2)}) exitWith {};
@@ -50,5 +50,4 @@ private _entries = [];
     _entries pushBack [configName _x, LICENSE_VALUE(configName _x,_flag)];
 } forEach (format ["getText(_x >> 'side') isEqualTo '%1'",_flag] configClasses (missionConfigFile >> "Licenses"));
 
-if (_reply isEqualTo "sa") exitWith {["licenses",getPlayerUID player,_flag,_entries,false] remoteExecCall ["life_fnc_saPanelData",_admin];};
-[player,_entries,_flag,false] remoteExecCall ["life_fnc_adminLicenseList",_admin];
+["licenses",getPlayerUID player,_flag,_entries,false] remoteExecCall ["life_fnc_adminPanelData",_admin];

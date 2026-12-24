@@ -1,13 +1,14 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saPlayerInfo.sqf
+    File: fn_adminPlayerInfo.sqf
 
     Description:
     The Super Admin Menu's Player Information panel (centre): the selected
-    player's saved record, read from the database (TON_fnc_saPlayerInfo),
+    player's saved record, read from the database (TON_fnc_adminPlayerInfo),
     so it works for online and offline players.
-        Top      - Name and Steam ID in read-only boxes (select + Ctrl+C to copy)
-        General  - online status, joined / last seen, other names, cash, bank, admin / donor level
+        Top      - Name, Steam ID and Steam name in read-only boxes (select + Ctrl+C to copy)
+        General  - gang, status ("Online: (SIDE)" in the side's colour), other names, cash, bank, wanted,
+                   admin / donor level (admin level 3+ only), first joined, last seen
         Side     - only the side picked in the title bar dropdown (life_sa_side):
                    Civilian: saved life, arrested, last position, health / hunger / thirst, playtime, vehicles, licenses
                    BLUFOR:   level, blacklisted, health / hunger / thirst, playtime, vehicles, licenses
@@ -20,8 +21,13 @@
                     "receive" From the server (1: STRING - UID, 2: ARRAY - record, [] = not found)
                     "render"  Show life_sa_record (e.g. the side dropdown changed)
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1 //The admin menu: every admin level (commands / panels check their own level)
 #define LABEL "#B5B5B5"
+//Side colours, same as the circle by the side dropdown (fn_adminMenuPanel.sqf)
+#define COLOUR_COP "#3380FF"
+#define COLOUR_MED "#33D94D"
+#define COLOUR_CIV "#B34DE6"
+#define LEVELS_SEEN_AT 3 //Admin / donor level shown to admin level 3+
 
 disableSerialization;
 params [["_mode","",[""]],["_uid","",[""]],["_record",[],[[]]]];
@@ -57,14 +63,15 @@ switch (_mode) do {
             private _onSide = switch (side _onUnit) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};};
             if !(_onSide isEqualTo life_sa_side) then {
                 life_sa_side = _onSide;
-                ["sides"] call life_fnc_saSetPanel; //Dropdown + coloured circle
+                ["sides"] call life_fnc_adminMenuPanel; //Dropdown + coloured circle
             };
         };
         life_sa_record = [];
         (_display displayCtrl 3112) ctrlSetText "";
         (_display displayCtrl 3114) ctrlSetText _selUid;
+        (_display displayCtrl 3118) ctrlSetText "";
         [format ["<t color='#9A9A9A'>%1</t>",localize "STR_ANOTF_Query"]] call _fnc_show;
-        [player,_selUid] remoteExec ["TON_fnc_saPlayerInfo",RSERV];
+        [player,_selUid] remoteExec ["TON_fnc_adminPlayerInfo",RSERV];
         //Online: their own game sends live info (Steam name, virtual items) to fn_adminInfo.sqf
         life_sa_live = [];
         private _liveUnit = allPlayers param [allPlayers findIf {getPlayerUID _x isEqualTo _selUid},objNull];
@@ -72,14 +79,14 @@ switch (_mode) do {
         //Admin menu panels shown here that use the selected player
         if (life_admin_compMode) then {["select"] spawn life_fnc_adminCompensate;};
         if (life_admin_jailMode) then {["select"] call life_fnc_adminJail;};
-        [] call life_fnc_saStatus;
+        [] call life_fnc_adminStatus;
 
         switch (life_sa_panel) do {
-            case "licenses": {["refresh"] call life_fnc_saLicenses;};
-            case "items":    {["refresh"] call life_fnc_saItems;};
-            case "vehicles": {["refresh"] call life_fnc_saVehicles;};
-            case "houses":   {["refresh"] call life_fnc_saHouses;};
-            case "edit":     {["refresh"] call life_fnc_saEdit;}; //"Querying..." until the record arrives
+            case "licenses": {["refresh"] call life_fnc_adminLicenses;};
+            case "items":    {["refresh"] call life_fnc_adminPlayerItems;};
+            case "vehicles": {["refresh"] call life_fnc_adminVehicles;};
+            case "houses":   {["refresh"] call life_fnc_adminHouses;};
+            case "edit":     {["refresh"] call life_fnc_adminEdit;}; //"Querying..." until the record arrives
         };
     };
 
@@ -90,8 +97,8 @@ switch (_mode) do {
             [format ["<t color='#FF4D4D'>%1</t>",localize "STR_SA_NotFound"]] call _fnc_show;
         };
         life_sa_record = _record;
-        if (life_sa_panel isEqualTo "edit") then {["refresh"] call life_fnc_saEdit;};
-        ["render"] call life_fnc_saPlayerInfo;
+        if (life_sa_panel isEqualTo "edit") then {["refresh"] call life_fnc_adminEdit;};
+        ["render"] call life_fnc_adminPlayerInfo;
     };
 
     case "render": {
@@ -107,10 +114,10 @@ switch (_mode) do {
         //--- Helpers
         private _fnc_clean = {params ["_t"]; toString ((toArray (str _t)) - [60,62,38,34])}; //No < > & " (would break the formatting)
         private _fnc_line = {params ["_label","_value"]; format ["<t color='%1'>%2</t> %3<br/>",LABEL,_label,_value]};
-        private _fnc_header = { //Side title; orange warning next to it if they're not online on this side (_liveSide)
-            params ["_text"];
+        private _fnc_header = { //Side title in the side's colour; orange warning next to it if they're not online on this side (_liveSide)
+            params ["_text","_colour"];
             private _warn = if (_liveSide) then {""} else {format ["  <t size='0.8' font='RobotoCondensed' color='#FFB347'>%1</t>",localize "STR_SA_WrongSideWarn"]};
-            format ["<br/><t size='1.1' font='RobotoCondensedBold' color='#62B3E2'>%1</t>%2<br/>",_text,_warn]
+            format ["<br/><t size='1.1' font='RobotoCondensedBold' color='%3'>%1</t>%2<br/>",_text,_warn,_colour]
         };
         private _fnc_yesNo = {
             params ["_yes","_yesIsBad"];
@@ -157,30 +164,41 @@ switch (_mode) do {
         //Wanted (and bounty), from their record
         (life_sa_record param [19,[false,0]]) params [["_isWanted",false],["_bounty",0]];
         private _wantedText = if (_isWanted) then {format ["<t color='#FF3B3B'>%1 ($%2)</t>",localize "STR_Global_Yes",[_bounty] call life_fnc_numberText]} else {format ["<t color='#3BFF5C'>%1</t>",localize "STR_Global_No"]};
+        //"Online: (BLUFOR)", the side in its colour (same colours as the side titles and the title bar's circle)
         private _status = if (isNull _unit) then {
             format ["<t color='#9A9A9A'>%1</t>",localize "STR_SA_Offline"]
         } else {
-            format ["<t color='#3BFF5C'>%1</t>",format [localize "STR_SA_OnlineAs",
-                localize (switch (side _unit) do {case west: {"STR_Admin_LicenseSideCop"}; case independent: {"STR_Admin_LicenseSideMed"}; default {"STR_Admin_LicenseSideCiv"};})]]
+            (switch (side group _unit) do {
+                case west: {["STR_Admin_LicenseSideCop",COLOUR_COP]};
+                case independent: {["STR_Admin_LicenseSideMed",COLOUR_MED]};
+                default {["STR_Admin_LicenseSideCiv",COLOUR_CIV]};
+            }) params ["_sideKey","_sideColour"];
+            format ["<t color='#3BFF5C'>%1</t> <t color='%2'>(%3)</t>",localize "STR_SA_OnlineLabel",_sideColour,localize _sideKey]
         };
 
-        //--- General
+        //Steam name box: only known while they're online (their game sends it)
+        (_display displayCtrl 3118) ctrlSetText (if ((life_sa_live param [0,""]) isEqualTo _uid) then {life_sa_live select 1} else {
+            localize (["STR_SA_SteamOffline","STR_ANOTF_Query"] select !(isNull _unit))
+        });
+
+        //--- General (Name, Steam ID and Steam name are in the boxes above)
         private _otherNames = (_aliases apply {[_x] call _fnc_clean}) select {!(_x isEqualTo ([_name] call _fnc_clean))};
-        //Steam name: only known while they're online (their game sends it)
-        private _steam = if ((life_sa_live param [0,""]) isEqualTo _uid) then {toString ((toArray (life_sa_live select 1)) - [60,62,38])} else {
-            format ["<t color='#9A9A9A'>%1</t>",localize (["STR_SA_SteamOffline","STR_ANOTF_Query"] select !(isNull _unit))]
-        };
-        private _general = ([localize "STR_SA_Status",_status] call _fnc_line)
-            + ([localize "STR_Admin_InfoSteam",_steam] call _fnc_line)
-            + ([localize "STR_Admin_InfoGang",[format ["<t color='#9A9A9A'>%1</t>",localize "STR_Admin_LicenseEmpty"],[life_sa_record param [20,""]] call _fnc_clean] select !((life_sa_record param [20,""]) isEqualTo "")] call _fnc_line)
-            + ([localize "STR_SA_FirstJoined",[_created] call _fnc_clean] call _fnc_line)
-            + ([localize "STR_SA_LastSeen",[_lastSeen] call _fnc_clean] call _fnc_line)
+        private _gang = life_sa_record param [20,""];
+        private _general = ([localize "STR_Admin_InfoGang",[format ["<t color='#9A9A9A'>%1</t>",localize "STR_Admin_LicenseEmpty"],[_gang] call _fnc_clean] select !(_gang isEqualTo "")] call _fnc_line)
+            + ([localize "STR_SA_Status",_status] call _fnc_line)
             + ([localize "STR_SA_Aliases",[_otherNames joinString ", ",localize "STR_Admin_LicenseEmpty"] select (_otherNames isEqualTo [])] call _fnc_line)
             + ([localize "STR_SA_Cash",[_cash] call _fnc_money] call _fnc_line)
             + ([localize "STR_SA_Bank",[_bank] call _fnc_money] call _fnc_line)
-            + ([localize "STR_SA_Wanted",_wantedText] call _fnc_line)
-            + ([localize "STR_SA_AdminLevel",_adminLvl] call _fnc_line)
-            + ([localize "STR_SA_DonorLevel",_donorLvl] call _fnc_line);
+            + ([localize "STR_SA_Wanted",_wantedText] call _fnc_line);
+        //Admin / donor level: admin level 3+ only
+        if (FETCH_CONST(life_adminlevel) >= LEVELS_SEEN_AT) then {
+            _general = _general
+                + ([localize "STR_SA_AdminLevel",_adminLvl] call _fnc_line)
+                + ([localize "STR_SA_DonorLevel",_donorLvl] call _fnc_line);
+        };
+        _general = _general
+            + ([localize "STR_SA_FirstJoined",[_created] call _fnc_clean] call _fnc_line)
+            + ([localize "STR_SA_LastSeen",[_lastSeen] call _fnc_clean] call _fnc_line);
         if !(isNull _unit) then {_general = _general + format ["<t color='#9A9A9A' size='0.8'>%1</t><br/>",localize "STR_SA_SavedNote"];};
 
         //--- The side picked. Playtime is saved as [BLUFOR, INDEP, Civilian]
@@ -192,7 +210,7 @@ switch (_mode) do {
 
         private _side = switch (life_sa_side) do {
             case "cop": {
-                ([localize "STR_Admin_LicenseSideCop"] call _fnc_header)
+                ([localize "STR_Admin_LicenseSideCop",COLOUR_COP] call _fnc_header)
                 + ([localize "STR_SA_Level",_copLvl] call _fnc_line)
                 + ([localize "STR_SA_Blacklisted",[_blacklist,true] call _fnc_yesNo] call _fnc_line)
                 + ([localize "STR_SA_Stats",[_copStats] call _fnc_stats] call _fnc_line)
@@ -201,7 +219,7 @@ switch (_mode) do {
                 + _licLabel + ([_copLic,"cop"] call _fnc_licenses)
             };
             case "med": {
-                ([localize "STR_Admin_LicenseSideMed"] call _fnc_header)
+                ([localize "STR_Admin_LicenseSideMed",COLOUR_MED] call _fnc_header)
                 + ([localize "STR_SA_Level",_medLvl] call _fnc_line)
                 + ([localize "STR_SA_Stats",[_medStats] call _fnc_stats] call _fnc_line)
                 + ([localize "STR_SA_Playtime",[_medTime] call _fnc_time] call _fnc_line)
@@ -210,7 +228,7 @@ switch (_mode) do {
             };
             default {
                 private _posText = if (count _civPos >= 2 && {(_civPos select 0) isEqualType 0}) then {format ["%1 %2",localize "STR_SA_Grid",mapGridPosition _civPos]} else {"-"};
-                ([localize "STR_Admin_LicenseSideCiv"] call _fnc_header)
+                ([localize "STR_Admin_LicenseSideCiv",COLOUR_CIV] call _fnc_header)
                 + ([localize "STR_SA_Alive",[_civAlive,false] call _fnc_yesNo] call _fnc_line)
                 + ([localize "STR_SA_Arrested",[_arrested,true] call _fnc_yesNo] call _fnc_line)
                 + ([localize "STR_SA_Position",_posText] call _fnc_line)

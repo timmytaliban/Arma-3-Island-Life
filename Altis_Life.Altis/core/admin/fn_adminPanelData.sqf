@@ -1,11 +1,11 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saPanelData.sqf
+    File: fn_adminPanelData.sqf
 
     Description:
     Receives a player's licenses or virtual items for one side and fills the
     Super Admin Menu's License Menu (3120) or Manage Virtual Items (3130)
-    list. Sent by the server from the database (TON_fnc_saPlayerEdit), or by
+    list. Sent by the server from the database (TON_fnc_adminPlayerEdit), or by
     the player's own game when they're online and playing that side.
     Ignored if another player / side / panel was picked meanwhile.
 
@@ -31,12 +31,12 @@ params [
 ];
 
 //Comes from the server or from the selected player's own game. It only fills a list (changes always
-//go through TON_fnc_saPlayerEdit, which checks level 5), and only for the player / side / panel open now
+//go through TON_fnc_adminPlayerEdit, which checks level 5), and only for the player / side / panel open now
 if !(_kind in ["licenses","items","vehicles","houses"]) exitWith {};
-if (FETCH_CONST(life_adminlevel) < 4) exitWith {};
+if (FETCH_CONST(life_adminlevel) < 1) exitWith {}; //Admin menu (each panel checks its own level)
 if (!(_uid isEqualTo life_sa_selected) || {!(_flag isEqualTo life_sa_side) && {!(_kind isEqualTo "houses")}} || {!(life_sa_panel isEqualTo _kind)}) exitWith {}; //Houses are civilian only, whatever side is picked
 private _display = findDisplay 3100;
-[] call life_fnc_saStatus; //Online / side may have changed since the panel opened
+[] call life_fnc_adminStatus; //Online / side may have changed since the panel opened
 if (isNull _display) exitWith {};
 
 private _fnc_header = {
@@ -79,10 +79,10 @@ if (_kind isEqualTo "licenses") exitWith {
 };
 
 //Houses: [[house id, house class, position, garage, [[box id, box class, virtual items, gear], ...]], ...]
-//Stored, then drawn by fn_saHouses.sqf (Houses list or one house's Info view)
+//Stored, then drawn by fn_adminHouses.sqf (Houses list or one house's Info view)
 if (_kind isEqualTo "houses") exitWith {
     life_sa_houseData = _data;
-    ["render"] call life_fnc_saHouses;
+    ["render"] call life_fnc_adminHouses;
 };
 
 //Vehicles: [id, classname, plate, out, fuel 0-1, damage 0-1, found in the world, trunk virtual items [[class, amount], ...]]

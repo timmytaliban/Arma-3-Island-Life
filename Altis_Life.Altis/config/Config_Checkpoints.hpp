@@ -16,7 +16,7 @@ class Checkpoints {
     cameraRange = 20;       //The builder camera can't go further than this from the officer (metres; keep it the same as placeRange)
     cameraMaxHeight = 10;   //...or more than this above the officer (metres)
 
-    adminLevel = 2;         //Admin level for the admin command "Remove Checkpoints"
+    adminLevel = 1;         //Admin level for the admin command "Remove Checkpoints"
     adminRemoveRadius = 50; //"Remove Checkpoints": removes every item within this many metres of the map click
 
     //Building exclusion zones: {marker name, radius in metres}. No items can be

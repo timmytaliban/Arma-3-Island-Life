@@ -6,7 +6,7 @@
     Sets THIS player's cash or bank to an exact amount, and saves it.
     No message to the player. Used by the admin menu's Modify Cash Money /
     Modify Bank Money (fn_adminMoney.sqf): called directly for yourself, or
-    sent by the server (TON_fnc_adminSetMoney, after it checked the admin's
+    sent by the server (TON_fnc_adminPlayerEdit, after it checked the admin's
     level). When remote executed, it's only accepted from the server.
 
     PARAMETERS:

@@ -1,6 +1,6 @@
 /*
     Admin panels shared by the admin menu (admin_menu.hpp) and the Super Admin Menu
-    (superadmin_menu.hpp): ESP, Comp, Weather / Time, Admin Logs, Jail. Same control ids in both,
+    (admin_menu.hpp): ESP, Comp, Weather / Time, Admin Logs, Jail. Same control ids in both,
     so the same scripts drive them (fn_adminDisplay.sqf picks the menu that's open).
     Hidden until their command runs (fn_adminSetPanel.sqf).
 
@@ -29,34 +29,45 @@ class CompAmount_Admin: AP_EditBase {
     tooltip = "$STR_Admin_Amount";
     AP_POS(0,0.11,1,0.03)
 };
-//"To me" only where AP_COMP_SELF is defined (the Super Admin Menu); the admin menu has Cash / Bank only
+//Justification: in the ADMIN chat message and the admin logs (required below admin level 4)
+class CompReasonLabel_Admin: Life_RscText {
+    idc = 3040;
+    text = "$STR_Admin_CompReason";
+    colorText[] = {0.71,0.71,0.71,1};
+    sizeEx = 0.03;
+    AP_POS(0,0.148,1,0.022)
+};
+class CompReason_Admin: AP_EditBase {
+    idc = 3041;
+    maxChars = 150;
+    tooltip = "$STR_Admin_CompReason_Tip";
+    AP_POS(0,0.172,1,0.03)
+};
+//Bank (every admin), then Cash and To me (admin level 3+; hidden below that by fn_adminCompensate.sqf)
+class CompBank_Admin: AP_ButtonBase {
+    idc = 2943;
+    text = "$STR_Admin_CompBank";
+    tooltip = "$STR_Admin_CompBank_Tip";
+    onButtonClick = "[""bank""] spawn life_fnc_adminCompensate;";
+    AP_POS(0,0.212,1,0.028)
+};
+class CompCash_Admin: AP_ButtonBase {
+    idc = 2942;
+    text = "$STR_Admin_CompCash";
+    tooltip = "$STR_Admin_CompCash_Tip";
+    onButtonClick = "[""cash""] spawn life_fnc_adminCompensate;";
+    AP_POS(0,0.247,1,0.028)
+};
+//"To me" only where AP_COMP_SELF is defined (the admin menu, admin_menu.hpp)
 #ifdef AP_COMP_SELF
 class CompSelf_Admin: AP_ButtonBase {
     idc = 2941;
     text = "$STR_Admin_CompSelf";
     tooltip = "$STR_Admin_CompSelf_Tip";
     onButtonClick = "[""self""] spawn life_fnc_adminCompensate;";
-    AP_POS(0,0.15,1,0.028)
+    AP_POS(0,0.282,1,0.028)
 };
-#define AP_COMP_Y 0.185
-#else
-#define AP_COMP_Y 0.15
 #endif
-class CompCash_Admin: AP_ButtonBase {
-    idc = 2942;
-    text = "$STR_Admin_CompCash";
-    tooltip = "$STR_Admin_CompCash_Tip";
-    onButtonClick = "[""cash""] spawn life_fnc_adminCompensate;";
-    AP_POS(0,AP_COMP_Y,1,0.028)
-};
-class CompBank_Admin: AP_ButtonBase {
-    idc = 2943;
-    text = "$STR_Admin_CompBank";
-    tooltip = "$STR_Admin_CompBank_Tip";
-    onButtonClick = "[""bank""] spawn life_fnc_adminCompensate;";
-    AP_POS(0,AP_COMP_Y + 0.035,1,0.028)
-};
-#undef AP_COMP_Y
 class CompClose_Admin: AP_CloseBase {
     idc = 2944;
     AP_CLOSE_POS

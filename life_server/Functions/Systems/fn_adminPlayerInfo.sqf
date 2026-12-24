@@ -1,11 +1,11 @@
 #include "\life_server\script_macros.hpp"
 /*
-    File: fn_saPlayerInfo.sqf
+    File: fn_adminPlayerInfo.sqf
 
     Description:
     Super Admin Menu: a player's whole saved record from the database (works
     whether they're online or not), every side. Admin level 5 only, checked
-    in the database. Sent back to life_fnc_saPlayerInfo ("receive").
+    in the database. Sent back to life_fnc_adminPlayerInfo ("receive").
 
     PARAMETERS:
         0: OBJECT - The admin's unit
@@ -22,13 +22,13 @@
          [wanted, bounty], gang name ("" = none)]
         or [] if there's no such player.
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1 //The admin menu: every admin level
 
 params [["_admin",objNull,[objNull]],["_uid","",[""]]];
 
 //Steam IDs are digits only (also keeps the query safe)
 if (_uid isEqualTo "" || {count _uid > 17} || {((toArray _uid) findIf {_x < 48 || {_x > 57}}) > -1}) exitWith {};
-if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_saPlayerInfo"] call TON_fnc_adminCheckLevel) exitWith {};
+if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_adminPlayerInfo"] call TON_fnc_adminCheckLevel) exitWith {};
 
 //Built with + (not format): the date pattern has % signs
 private _query = "SELECT name, aliases, cash, bankacc, coplevel, mediclevel, adminlevel, donorlevel, blacklist, arrested, civ_alive, civ_position, "
@@ -36,7 +36,7 @@ private _query = "SELECT name, aliases, cash, bankacc, coplevel, mediclevel, adm
     + "DATE_FORMAT(insert_time,'%Y-%m-%d %H:%i'), DATE_FORMAT(last_seen,'%Y-%m-%d %H:%i') "
     + "FROM players WHERE pid='" + _uid + "'";
 private _row = [_query,2] call DB_fnc_asyncCall;
-if (!(_row isEqualType []) || {_row isEqualTo []}) exitWith {["receive",_uid,[]] remoteExecCall ["life_fnc_saPlayerInfo",owner _admin];};
+if (!(_row isEqualType []) || {_row isEqualTo []}) exitWith {["receive",_uid,[]] remoteExecCall ["life_fnc_adminPlayerInfo",owner _admin];};
 
 private _fnc_array = { //Saved array text -> array ([] if it can't be read)
     params ["_value"];
@@ -88,4 +88,4 @@ private _record = [
     _gang
 ];
 
-["receive",_uid,_record] remoteExecCall ["life_fnc_saPlayerInfo",owner _admin];
+["receive",_uid,_record] remoteExecCall ["life_fnc_adminPlayerInfo",owner _admin];

@@ -1,6 +1,6 @@
 #include "\life_server\script_macros.hpp"
 /*
-    File: fn_saGangs.sqf
+    File: fn_adminGangs.sqf
 
     Description:
     Super Admin Menu "Manage Gangs" (admin level 5, checked in the database).
@@ -12,7 +12,7 @@
         "promote" - Promote a member to leader (database and the gang's group in game)
     Changes are made in the database and, if the gang is in the game right now
     (a member is online), on its group too, the same way the gang menu does.
-    Replies with the updated list (life_fnc_saGangsData).
+    Replies with the updated list (life_fnc_adminGangsData).
 
     PARAMETERS:
         0: OBJECT - The admin's unit
@@ -33,7 +33,7 @@ params [
 
 if !(_mode in ["list","disband","kick","promote"]) exitWith {};
 if (!(_memberUid isEqualTo "") && {count _memberUid > 17 || {((toArray _memberUid) findIf {_x < 48 || {_x > 57}}) > -1}}) exitWith {};
-if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_saGangs"] call TON_fnc_adminCheckLevel) exitWith {};
+if !([_admin,MIN_ADMIN_LEVEL,"TON_fnc_adminGangs"] call TON_fnc_adminCheckLevel) exitWith {};
 
 private _fnc_array = {
     params ["_v"];
@@ -134,4 +134,4 @@ private _out = _gangs apply {
     },_max,_bank]
 };
 
-[_out] remoteExecCall ["life_fnc_saGangsData",owner _admin];
+[_out] remoteExecCall ["life_fnc_adminGangsData",owner _admin];

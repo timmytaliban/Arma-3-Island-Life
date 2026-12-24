@@ -1,5 +1,5 @@
 /*
-    File: fn_saStatus.sqf
+    File: fn_adminStatus.sqf
 
     Description:
     The Super Admin Menu's status line (3170) above the side-based panels

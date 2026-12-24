@@ -3,38 +3,28 @@
     File: fn_adminExecute.sqf
 
     Description:
-    Runs the command selected in the admin menu's command list (idc 2912).
-    Called when a command is double-clicked or the Execute button is pressed.
-    The commands themselves are defined in fn_adminCommandList.sqf, and each
-    one still checks the admin level on its own.
+    Runs the command selected in the Super Admin Menu's command list (3101),
+    on double-click or Execute, and logs it ([ADMIN LOG], with the selected
+    player's UID). Commands are defined in fn_adminCommandList.sqf.
 */
+#define MIN_ADMIN_LEVEL 1 //The admin menu: every admin level (commands / panels check their own level)
+
 disableSerialization;
-if (FETCH_CONST(life_adminlevel) < 1) exitWith {closeDialog 0;};
+if (FETCH_CONST(life_adminlevel) < MIN_ADMIN_LEVEL) exitWith {closeDialog 0;};
 
-private _index = lbCurSel 2912;
+private _index = lbCurSel 3101;
 if (_index isEqualTo -1) exitWith {hint localize "STR_Admin_NoCommand";};
-
-private _code = lbData [2912,_index];
+private _code = lbData [3101,_index];
 if (_code isEqualTo "") exitWith {};
 
-//For the log: which section, its name, and its on / off condition (fn_adminCommandList.sqf)
-(life_admin_cmdMeta param [_index,[-1,"",""]]) params ["_section","_name","_isOn"];
-//Commands that act on the selected player (the Player section, except Markers)
-private _targeted = _section isEqualTo 0 && {!(_name isEqualTo "STR_Admin_Markers")};
-private _target = if (_targeted) then {[] call life_fnc_adminTarget} else {objNull};
-
+private _name = life_sa_cmdNames param [_index,""];
 call compile _code;
 
-//Log it in the server RPT: "[ADMIN LOG] Admin: ... | Action: Heal | Target: ..."
-//On / off toggles say ON / OFF, panels say Opened / Closed
-private _toggles = ["STR_Admin_Markers","STR_Admin_Invisible","STR_Admin_Fly","STR_Admin_God","STR_Admin_InfAmmo","STR_Admin_NoRecoil","STR_Admin_NoStamina"];
-private _details = "";
-if !(_isOn isEqualTo "") then {
-    private _on = call compile _isOn;
-    _details = if (_name in _toggles) then {["OFF","ON"] select _on} else {["Closed","Opened"] select _on};
+if !(_name isEqualTo "") then {
+    private _target = if (life_sa_selected isEqualTo "") then {""} else {
+        format ["%1 (%2)",life_sa_record param [0,"?"],life_sa_selected]
+    };
+    [_name,_target,"Super Admin Menu"] call life_fnc_adminLog;
 };
-if (_targeted && {isNull _target}) then {_details = "No player selected";};
-if !(_name isEqualTo "") then {[_name,_target,_details] call life_fnc_adminLog;};
 
-//If the menu is still open, refresh the list so toggles (God Mode etc.) show their new colour
-if (!isNull (findDisplay 2900)) then {[] call life_fnc_adminCommandList;};
+if (!isNull (findDisplay 3100)) then {[] call life_fnc_adminCommandList;};

@@ -332,7 +332,7 @@ class playerSettings {
         class ButtonAdminMenu: Life_RscButtonMenu {
             idc = 2021;
             text = "$STR_PM_AdminMenu";
-            onButtonClick = "closeDialog 0; createDialog ""life_admin_menu"";";
+            onButtonClick = "closeDialog 0; createDialog ""life_admin_menu"";"; //The admin menu (one menu for every admin level)
             x = PMENU_OFFSET_X + 0.1 + 0.2; //Next to the "Player Menu" title (room for longer translations)
             y = 0.2 + 0.002;
             w = (6.25 / 40);

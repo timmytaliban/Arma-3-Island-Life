@@ -4,7 +4,7 @@
 
     Description:
     Runs on the receiving player's machine when an admin uses Give in the
-    admin menu's Virtual Items mode. Sent by TON_fnc_adminGiveItem on the
+    admin menu's Virtual Items mode. Sent by TON_fnc_adminPlayerEdit ("itemsGive") on the
     server (after it checked the admin's level). The items are only added
     if ALL of them fit; the admin is told either way.
 

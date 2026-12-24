@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saEdit.sqf
+    File: fn_adminEdit.sqf
 
     Description:
     The Super Admin Menu's single-value commands (centre), for the player
@@ -12,7 +12,7 @@
         "cash"      Set Cash Money           amount + Set. Replaces the amount (not added)
         "blacklist" Blacklist from BLUFOR    Blacklist / Remove Blacklist
     Shows the current value from their saved record (life_sa_record).
-    Changes go through the server (TON_fnc_saPlayerEdit, level 5), which
+    Changes go through the server (TON_fnc_adminPlayerEdit, level 5), which
     sends back the updated record.
 
     PARAMETERS:
@@ -22,7 +22,7 @@
                     "blacklistOn" / "blacklistOff"
         1: STRING - Command (for "toggle")
 */
-#define MIN_ADMIN_LEVEL 4
+#define MIN_ADMIN_LEVEL 1 //The admin menu: every admin level (commands / panels check their own level)
 #define MAX_MONEY 999999999
 
 disableSerialization;
@@ -75,12 +75,12 @@ private _fnc_setup = {
 
 switch (_mode) do {
     case "toggle": {
-        if (life_sa_panel isEqualTo "edit" && {life_sa_editMode isEqualTo _type}) exitWith {["info"] call life_fnc_saSetPanel;};
+        if (life_sa_panel isEqualTo "edit" && {life_sa_editMode isEqualTo _type}) exitWith {["info"] call life_fnc_adminMenuPanel;};
         if !(_type in ["coplevel","medlevel","adminlevel","bank","cash","blacklist"]) exitWith {};
         life_sa_editMode = _type; //Before the panel opens, so the command shows green
-        ["edit"] call life_fnc_saSetPanel;
+        ["edit"] call life_fnc_adminMenuPanel;
         call _fnc_setup;
-        ["refresh"] call life_fnc_saEdit;
+        ["refresh"] call life_fnc_adminEdit;
     };
 
     case "refresh": {
@@ -157,7 +157,7 @@ switch (_mode) do {
             _action = format ["%1%2",_mode,["Cash","Bank"] select (life_sa_editMode isEqualTo "bank")]; //addCash, removeBank, ...
         };
         _info ctrlSetStructuredText parseText format ["<t color='#9A9A9A'>%1</t>",localize "STR_ANOTF_Query"];
-        [player,life_sa_selected,life_sa_side,_action,[_value]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,_action,[_value]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
         _edit ctrlSetText "";
     };
 
@@ -165,6 +165,6 @@ switch (_mode) do {
     case "blacklistOff": {
         if (life_sa_selected isEqualTo "") exitWith {hint localize "STR_ANOTF_SelectPlayer";};
         _info ctrlSetStructuredText parseText format ["<t color='#9A9A9A'>%1</t>",localize "STR_ANOTF_Query"];
-        [player,life_sa_selected,life_sa_side,"blacklist",[_mode isEqualTo "blacklistOn"]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,life_sa_side,"blacklist",[_mode isEqualTo "blacklistOn"]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 };

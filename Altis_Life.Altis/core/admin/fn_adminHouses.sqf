@@ -1,6 +1,6 @@
-#include "..\..\..\script_macros.hpp"
+#include "..\..\script_macros.hpp"
 /*
-    File: fn_saHouses.sqf
+    File: fn_adminHouses.sqf
 
     Description:
     The Super Admin Menu's Manage Houses (centre, Super Admin Menu only), for
@@ -18,9 +18,9 @@
                Enter an amount and press Remove Items: up to that many of each
                ticked item is removed. Back to Houses returns to the list.
 
-    Read / changed on the server (TON_fnc_saPlayerEdit "houses" / "houseItemsRemove",
+    Read / changed on the server (TON_fnc_adminPlayerEdit "houses" / "houseItemsRemove",
     level 5): boxes of an online owner are changed live in the world (and saved),
-    otherwise in the database. The data comes back to fn_saPanelData.sqf, which
+    otherwise in the database. The data comes back to fn_adminPanelData.sqf, which
     stores it (life_sa_houseData) and calls "render".
 
     PARAMETERS:
@@ -85,13 +85,13 @@ private _fnc_row = {
 
 switch (_mode) do {
     case "toggle": {
-        if (life_sa_panel isEqualTo "houses") exitWith {["info"] call life_fnc_saSetPanel;};
-        ["houses"] call life_fnc_saSetPanel;
+        if (life_sa_panel isEqualTo "houses") exitWith {["info"] call life_fnc_adminMenuPanel;};
+        ["houses"] call life_fnc_adminMenuPanel;
         life_sa_houseView = "list";
         life_sa_houseId = -1;
         life_sa_houseChecked = [];
         call _fnc_view;
-        ["refresh"] call life_fnc_saHouses;
+        ["refresh"] call life_fnc_adminHouses;
     };
 
     case "refresh": {
@@ -107,7 +107,7 @@ switch (_mode) do {
             call _fnc_view;
         };
         _list lbAdd localize "STR_Wanted_Loading";
-        [player,life_sa_selected,"civ","houses",[]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,"civ","houses",[]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "info": {
@@ -119,7 +119,7 @@ switch (_mode) do {
         life_sa_houseChecked = [];
         (_display displayCtrl 3185) ctrlSetText "1";
         call _fnc_view;
-        ["render"] call life_fnc_saHouses;
+        ["render"] call life_fnc_adminHouses;
     };
 
     case "select": {
@@ -151,20 +151,20 @@ switch (_mode) do {
             localize "STR_Global_No"
         ] call BIS_fnc_guiMessage;
         if (!_yes) exitWith {hint localize "STR_NOTF_ActionCancel";};
-        [player,_uid,"civ","houseSell",[_houseId,_sell]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,_uid,"civ","houseSell",[_houseId,_sell]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "back": {
         life_sa_houseView = "list";
         life_sa_houseChecked = [];
         call _fnc_view;
-        ["render"] call life_fnc_saHouses;
+        ["render"] call life_fnc_adminHouses;
     };
 
     case "show": {
         life_sa_houseShow = ["gear","virtual"] select (life_sa_houseShow isEqualTo "gear");
         call _fnc_view;
-        ["render"] call life_fnc_saHouses;
+        ["render"] call life_fnc_adminHouses;
     };
 
     case "tick": {
@@ -196,7 +196,7 @@ switch (_mode) do {
             private _kind = _parts select 1;
             [parseNumber (_parts select 0),[parseNumber _kind,"v"] select (_kind isEqualTo "v"),(_parts select [2]) joinString "|"]
         };
-        [player,life_sa_selected,"civ","houseItemsRemove",[_picks,_amount]] remoteExec ["TON_fnc_saPlayerEdit",RSERV];
+        [player,life_sa_selected,"civ","houseItemsRemove",[_picks,_amount]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
 
     case "render": {

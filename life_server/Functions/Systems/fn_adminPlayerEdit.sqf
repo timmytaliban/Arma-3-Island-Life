@@ -1,6 +1,6 @@
 #include "\life_server\script_macros.hpp"
 /*
-    File: fn_saPlayerEdit.sqf
+    File: fn_adminPlayerEdit.sqf
 
     Description:
     Super Admin Menu: a player's licenses and virtual items for one side,
@@ -9,7 +9,7 @@
       - Online AND playing that side: their game holds those values, so it
         makes the change and saves it (life_fnc_adminLicenseClient /
         life_fnc_adminPlayerItemsClient / life_fnc_adminItemReceive), and
-        replies to the Super Admin Menu (life_fnc_saPanelData).
+        replies to the Super Admin Menu (life_fnc_adminPanelData).
       - Offline, or playing another side: that side's columns in the
         database are read / changed directly (<side>_licenses, and the
         virtual items in <side>_gear). Their game only ever saves the side
@@ -38,11 +38,14 @@
                     "itemsGive"     (4: [item class, amount])
         4: ARRAY  - Arguments (see above)
 
-    REPLIES (database): ["licenses" or "items", uid, side, data, true] to life_fnc_saPanelData
+    REPLIES (database): ["licenses" or "items", uid, side, data, true] to life_fnc_adminPanelData
 */
 //Admin levels: the Super Admin Menu (licenses, items, levels, blacklist, ...), then its own commands.
-//Keep in step with its command list (mission: core/admin/superadmin/fn_saCommandList.sqf)
+//Keep in step with its command list (mission: core/admin/superadmin/fn_adminCommandList.sqf)
 #define MIN_ADMIN_LEVEL 4
+#define LEVEL_LEVELS_BLACKLIST 1 //Set BLUFOR / INDEP Level, BLUFOR Blacklist (mission: fn_adminCommands.sqf)
+#define LEVEL_LICENSES_ITEMS 3   //Manage Licenses, Virtual Items (Manager)
+#define LEVEL_SPAWNER 2          //Virtual Items (Spawner): giving items
 #define LEVEL_MANAGE_HOUSES 4
 #define LEVEL_MANAGE_VEHICLES 4
 #define LEVEL_SET_BANK 4
@@ -60,16 +63,19 @@ params [
 if (_uid isEqualTo "" || {count _uid > 17} || {((toArray _uid) findIf {_x < 48 || {_x > 57}}) > -1}) exitWith {};
 if !(_flag in ["civ","cop","med"]) exitWith {};
 if !(_action in ["licenses","licenseGive","licenseRemove","items","itemsRemove","itemsGive","setCopLevel","setMedLevel","setAdminLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist","vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove","houses","houseItemsRemove","houseSell"]) exitWith {};
-//Level needed: each command's (same as the Super Admin Menu's command list, fn_saCommandList.sqf)
+//Level needed: each command's (same as the Super Admin Menu's command list, fn_adminCommandList.sqf)
 private _needLevel = switch (true) do {
     case (_action in ["houses","houseItemsRemove","houseSell"]): {LEVEL_MANAGE_HOUSES};
     case (_action in ["vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove"]): {LEVEL_MANAGE_VEHICLES};
     case (_action in ["setBank","addBank","removeBank"]): {LEVEL_SET_BANK};
     case (_action in ["setCash","addCash","removeCash"]): {LEVEL_SET_CASH};
     case (_action isEqualTo "setAdminLevel"): {LEVEL_SET_ADMIN};
+    case (_action in ["setCopLevel","setMedLevel","blacklist"]): {LEVEL_LEVELS_BLACKLIST};
+    case (_action isEqualTo "itemsGive"): {LEVEL_SPAWNER};
+    case (_action in ["licenses","licenseGive","licenseRemove","items","itemsRemove"]): {LEVEL_LICENSES_ITEMS};
     default {MIN_ADMIN_LEVEL};
 };
-if !([_admin,_needLevel,"TON_fnc_saPlayerEdit"] call TON_fnc_adminCheckLevel) exitWith {};
+if !([_admin,_needLevel,"TON_fnc_adminPlayerEdit"] call TON_fnc_adminCheckLevel) exitWith {};
 
 private _unit = allPlayers param [allPlayers findIf {getPlayerUID _x isEqualTo _uid},objNull];
 
@@ -148,7 +154,7 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
         if (isNull _unit) then {
             if (_pay && {_total > 0}) then {[format ["UPDATE players SET bankacc = bankacc + %1 WHERE pid='%2'",_total,_uid],1] call DB_fnc_asyncCall;};
         } else {
-            [_house,str _hPos,_marker,[0,_total] select _pay,_admin getVariable ["realname",name _admin]] remoteExecCall ["life_fnc_saHouseRemoved",owner _unit];
+            [_house,str _hPos,_marker,[0,_total] select _pay,_admin getVariable ["realname",name _admin]] remoteExecCall ["life_fnc_adminHouseRemoved",owner _unit];
         };
 
         //The world: same as TON_fnc_sellHouse / TON_fnc_sellHouseContainer
@@ -309,7 +315,7 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
         _out pushBack [_id,if (isNull _house) then {""} else {typeOf _house},_pos,_garage isEqualTo 1,_inHouse];
     } forEach _houseRows;
 
-    ["houses",_uid,_flag,_out,true] remoteExecCall ["life_fnc_saPanelData",owner _admin];
+    ["houses",_uid,_flag,_out,true] remoteExecCall ["life_fnc_adminPanelData",owner _admin];
 };
 
 //--- Vehicles for that side (not destroyed): list, repair, refuel, delete. Always the database; vehicles
@@ -440,10 +446,10 @@ if (_action in ["vehicles","vehRepair","vehRefuel","vehDelete","vehItemsRemove"]
             format ["%1 vehicles: %2",_flag,(_rows apply {format ["%1 (id %2, plate %3)",_x select 2,_x select 0,_x select 1]}) joinString ", "]] call TON_fnc_adminLogWrite;
     };
 
-    ["vehicles",_uid,_flag,call _fnc_rows,true] remoteExecCall ["life_fnc_saPanelData",owner _admin];
+    ["vehicles",_uid,_flag,call _fnc_rows,true] remoteExecCall ["life_fnc_adminPanelData",owner _admin];
 };
 
-//--- Levels, money, blacklist (not per side). Afterwards the admin gets the fresh record (TON_fnc_saPlayerInfo)
+//--- Levels, money, blacklist (not per side). Afterwards the admin gets the fresh record (TON_fnc_adminPlayerInfo)
 if (_action in ["setCopLevel","setMedLevel","setAdminLevel","setCash","setBank","addCash","addBank","removeCash","removeBank","blacklist"]) exitWith {
     private _targetText = if (isNull _unit) then {format ["%1 (offline)",_uid]} else {_unit};
     private _adminName = _admin getVariable ["realname",name _admin];
@@ -515,7 +521,7 @@ if (_action in ["setCopLevel","setMedLevel","setAdminLevel","setCash","setBank",
         };
     };
 
-    [_admin,_uid] call TON_fnc_saPlayerInfo;
+    [_admin,_uid] call TON_fnc_adminPlayerInfo;
 };
 private _playing = if (isNull _unit) then {""} else {switch (side _unit) do {case west: {"cop"}; case independent: {"med"}; default {"civ"};}};
 private _live = _playing isEqualTo _flag;
@@ -575,7 +581,7 @@ private _fnc_read = { //Saved array column -> array
 };
 private _fnc_reply = {
     params ["_kind","_data"];
-    [_kind,_uid,_flag,_data,true] remoteExecCall ["life_fnc_saPanelData",owner _admin];
+    [_kind,_uid,_flag,_data,true] remoteExecCall ["life_fnc_adminPanelData",owner _admin];
 };
 
 if (_action in ["licenses","licenseGive","licenseRemove"]) exitWith {
