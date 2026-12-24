@@ -8,14 +8,17 @@
     set wanted for the plant's wantedCharge (mission Config_Planting.hpp).
     Harvest value = for each harvestItems: average amount x sellPrice (or, if it can't
     be sold, the sellPrice of its processedItem; Config_vItems.hpp).
-    The plant catches fire and smokes (life_fnc_plantBurnFx, on every player's game) and
-    slowly sinks into the ground over BURN_SECONDS, then it's deleted.
+    The plant catches fire and smokes (life_fnc_plantBurnFx, on every player's game). It
+    stays where it is until the smoke has cleared (BURN_SECONDS + SMOKE_SECONDS), then it's deleted.
 
     PARAMETERS:
         0: OBJECT - The player
         1: OBJECT - The plant
 */
-#define BURN_SECONDS 8
+//How long the fire burns
+#define BURN_SECONDS 30
+//How long the smoke lingers after the fire is out
+#define SMOKE_SECONDS 10
 params [["_unit",objNull,[objNull]],["_plant",objNull,[objNull]]];
 
 if (isNull _unit || {!isPlayer _unit} || {!alive _unit}) exitWith {};
@@ -45,20 +48,11 @@ _pos set [2,0];
 private _grid = mapGridPosition _plant;
 life_plants = (missionNamespace getVariable ["life_plants",[]]) select {!isNull _x && {!(_x isEqualTo _plant)}};
 
-//Fire and smoke for everyone (life_fnc_plantBurnFx), while the plant slowly sinks into the ground, then it's deleted
-[_pos,BURN_SECONDS] remoteExecCall ["life_fnc_plantBurnFx",0];
+//Fire and smoke for everyone (life_fnc_plantBurnFx); the plant stays until the smoke has cleared, then it's deleted
+[_pos,BURN_SECONDS,SMOKE_SECONDS] remoteExecCall ["life_fnc_plantBurnFx",0];
 [_plant] spawn {
     params ["_plant"];
-    private _bb = boundingBoxReal _plant;
-    private _depth = (((_bb select 1) select 2) - ((_bb select 0) select 2)) + 0.3; //Its height, so it's fully under
-    private _start = getPosATL _plant;
-    private _begin = diag_tickTime;
-    uiSleep 1; //Burns for a moment first
-    while {!isNull _plant && {(diag_tickTime - _begin) < BURN_SECONDS}} do {
-        private _pct = ((diag_tickTime - _begin - 1) / (BURN_SECONDS - 1)) min 1;
-        _plant setPosATL [_start select 0,_start select 1,(_start select 2) - (_depth * _pct)];
-        uiSleep 0.1;
-    };
+    uiSleep (BURN_SECONDS + SMOKE_SECONDS);
     deleteVehicle _plant;
 };
 

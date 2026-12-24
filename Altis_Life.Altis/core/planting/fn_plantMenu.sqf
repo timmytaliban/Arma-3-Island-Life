@@ -5,7 +5,7 @@
     Description:
     Planting System: the plant's interaction menu (dialog\plant_menu.hpp),
     opened with the interaction key next to a plant (fn_actionKeyHandler.sqf).
-        Plant Type, Growth Time (left until grown, counts down, mm:ss), Harvest Time
+        Plant Type, Growth Time (time since planting, counts up until it rots, mm:ss), Harvest Time
         (seconds from planting until it's grown: growTime, fixed), Rot Time (seconds from
         planting until it rots: rotTime, fixed), Ready to Harvest (Yes / No).
         Refreshed twice a second while open.
@@ -38,7 +38,7 @@ private _fnc_time = {
     format ["%1%2:%3%4",["","0"] select (_m < 10),_m,["","0"] select (_sec < 10),_sec]
 };
 
-//[plant config, seconds left until grown, ready] (or [] if it isn't a plant)
+//[plant config, seconds since planted (up to rotTime), ready] (or [] if it isn't a plant)
 private _fnc_state = {
     params ["_plant"];
     if (isNull _plant) exitWith {[]};
@@ -47,8 +47,8 @@ private _fnc_state = {
     _data params ["_type","","","_planted"];
     private _cfg = _cfgAll >> "Plants" >> _type;
     if !(isClass _cfg) exitWith {[]};
-    private _left = (getNumber (_cfg >> "growTime")) - (serverTime - _planted);
-    [_cfg,_left max 0,_left <= 0]
+    private _age = ((serverTime - _planted) max 0) min (getNumber (_cfg >> "rotTime"));
+    [_cfg,_age,_age >= getNumber (_cfg >> "growTime")]
 };
 
 //Can they harvest: grown, everything harvestRequired, and room for the most it can give (and a seed)
@@ -93,7 +93,7 @@ switch (_mode) do {
         if (isNull _display) exitWith {};
         private _state = [life_plant_target] call _fnc_state;
         if (_state isEqualTo []) exitWith {closeDialog 0;};
-        _state params ["_cfg","_left","_ready"];
+        _state params ["_cfg","_age","_ready"];
 
         private _name = getText (_cfg >> "displayName");
         if (isLocalized _name) then {_name = localize _name;};
@@ -101,7 +101,7 @@ switch (_mode) do {
         (_display displayCtrl IDC_INFO) ctrlSetStructuredText parseText format [
             "<t size='0.95'>%1 %2<br/>%3 %4<br/>%5 %6<br/>%7 %8<br/>%9 %10</t>",
             localize "STR_Plant_Type",_name,
-            localize "STR_Plant_GrowTime",[_left] call _fnc_time,
+            localize "STR_Plant_GrowTime",[_age] call _fnc_time,
             localize "STR_Plant_HarvestTime",[getNumber (_cfg >> "growTime")] call _fnc_time,
             localize "STR_Plant_RotTime",[getNumber (_cfg >> "rotTime")] call _fnc_time,
             localize "STR_Plant_Ready",_readyText
