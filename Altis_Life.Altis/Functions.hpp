@@ -134,6 +134,16 @@ class Life_Client_Core {
         class cpResult {};
     };
 
+    class Planting {
+        file = "core\planting";
+        class plantBurnFx {};
+        class plantCanPlace {};
+        class plantMenu {};
+        class plantProgress {};
+        class plantResult {};
+        class plantSeed {};
+    };
+
     class Esms {
         file = "core\esms";
         class esmsHud {};

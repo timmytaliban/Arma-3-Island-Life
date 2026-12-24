@@ -113,6 +113,8 @@ switch (_item) do {
     };
 
     default {
+        //Seeds (Config_Planting.hpp): plant it (fn_plantSeed.sqf)
+        if ([_item] call life_fnc_plantSeed) exitWith {};
         //Any other item with a buff (Config_vItems.hpp buff = "...") works the same way
         if !(M_CONFIG(getText,"VirtualItems",_item,"buff") isEqualTo "") then {
             [_item] call life_fnc_useBuffItem;

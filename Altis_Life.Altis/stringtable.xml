@@ -1886,10 +1886,10 @@
             <Original>Revoke License</Original>
         </Key>
         <Key ID="STR_ESMS_Command">
-            <Original>Emergency State</Original>
+            <Original>Emergency Status</Original>
         </Key>
         <Key ID="STR_ESMS_Title">
-            <Original>Emergency State:</Original>
+            <Original>Emergency Status:</Original>
         </Key>
         <Key ID="STR_ESMS_Normal">
             <Original>Normal</Original>
@@ -1940,13 +1940,13 @@
             <Original>Declare</Original>
         </Key>
         <Key ID="STR_ESMS_End">
-            <Original>End Emergency State</Original>
+            <Original>End Emergency Status</Original>
         </Key>
         <Key ID="STR_ESMS_DeclareConfirm">
-            <Original>Declare a %1 Emergency State?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
+            <Original>Declare a %1 Emergency Status?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
         </Key>
         <Key ID="STR_ESMS_EndConfirm">
-            <Original>End the %1 Emergency State and go back to Normal?</Original>
+            <Original>End the %1 Emergency Status and go back to Normal?</Original>
         </Key>
         <Key ID="STR_ESMS_PickState">
             <Original>Pick a state to declare.</Original>
@@ -1955,13 +1955,13 @@
             <Original>Enter a justification first.</Original>
         </Key>
         <Key ID="STR_ESMS_DeclaredMsg">
-            <Original>EMERGENCY STATE: %1 declared by %2. Reason: %3</Original>
+            <Original>EMERGENCY STATUS: %1 declared by %2. Reason: %3</Original>
         </Key>
         <Key ID="STR_ESMS_EndedMsg">
-            <Original>EMERGENCY STATE: %1 ended by %2. Back to Normal.</Original>
+            <Original>EMERGENCY STATUS: %1 ended by %2. Back to Normal.</Original>
         </Key>
         <Key ID="STR_ESMS_TooSoon">
-            <Original>The Emergency State can only be ended after 15 minutes.</Original>
+            <Original>The Emergency Status can only be ended after 15 minutes.</Original>
         </Key>
         <Key ID="STR_ESMS_ForceDeclare">
             <Original>Force Declare</Original>
@@ -1973,16 +1973,16 @@
             <Original>Admin override</Original>
         </Key>
         <Key ID="STR_ESMS_ForceDeclareConfirm">
-            <Original>Force the Emergency State to %1 now?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
+            <Original>Force the Emergency Status to %1 now?&lt;br/&gt;&lt;br/&gt;Reason: %2</Original>
         </Key>
         <Key ID="STR_ESMS_ForceResetConfirm">
-            <Original>Force the %1 Emergency State back to Normal now? (Skips the 15 minutes.)</Original>
+            <Original>Force the %1 Emergency Status back to Normal now? (Skips the 15 minutes.)</Original>
         </Key>
         <Key ID="STR_ESMS_ForceDeclaredMsg">
-            <Original>EMERGENCY STATE: %1 forced by admin %2. Reason: %3</Original>
+            <Original>EMERGENCY STATUS: %1 forced by admin %2. Reason: %3</Original>
         </Key>
         <Key ID="STR_ESMS_ForceResetMsg">
-            <Original>EMERGENCY STATE: %1 reset to Normal by admin %2.</Original>
+            <Original>EMERGENCY STATUS: %1 reset to Normal by admin %2.</Original>
         </Key>
         <Key ID="STR_Item_Ziptie">
             <Original>Ziptie</Original>
@@ -2042,7 +2042,7 @@
             <Original>Nobody restrained is in this vehicle.</Original>
         </Key>
         <Key ID="STR_ESMS_PoliceGuide">
-            <Original>Police may change emergency state if there is rampant crime or other ongoing situations.</Original>
+            <Original>Police may change emergency status if there is rampant crime or other ongoing situations.</Original>
         </Key>
         <Key ID="STR_ESMS_PoliceGuide_Minor">
             <Original>Multiple smaller crimes that are using most, but not all, of police resources.</Original>
@@ -2177,7 +2177,7 @@
             <Original>Dead</Original>
         </Key>
         <Key ID="STR_SA_OnlineLabel">
-            <Original>Online:</Original>
+            <Original>Online</Original>
         </Key>
         <Key ID="STR_SA_SteamName">
             <Original>Steam Name:</Original>
@@ -2199,6 +2199,132 @@
         </Key>
         <Key ID="STR_Admin_Header_AdminCmds">
             <Original>Admin Commands</Original>
+        </Key>
+        <Key ID="STR_Plant_Title">
+            <Original>Plant</Original>
+        </Key>
+        <Key ID="STR_Plant_Type">
+            <Original>Plant Type:</Original>
+        </Key>
+        <Key ID="STR_Plant_GrowTime">
+            <Original>Growth Time:</Original>
+        </Key>
+        <Key ID="STR_Plant_HarvestTime">
+            <Original>Harvest Time:</Original>
+        </Key>
+        <Key ID="STR_Plant_Ready">
+            <Original>Ready to Harvest:</Original>
+        </Key>
+        <Key ID="STR_Plant_Yes">
+            <Original>Yes</Original>
+        </Key>
+        <Key ID="STR_Plant_No">
+            <Original>No</Original>
+        </Key>
+        <Key ID="STR_Plant_Harvest">
+            <Original>Harvest</Original>
+        </Key>
+        <Key ID="STR_Plant_Burn">
+            <Original>Burn</Original>
+        </Key>
+        <Key ID="STR_Plant_Exit">
+            <Original>Exit</Original>
+        </Key>
+        <Key ID="STR_Plant_Planting">
+            <Original>Planting</Original>
+        </Key>
+        <Key ID="STR_Plant_Harvesting">
+            <Original>Harvesting</Original>
+        </Key>
+        <Key ID="STR_Plant_Burning">
+            <Original>Burning</Original>
+        </Key>
+        <Key ID="STR_Plant_Interrupted">
+            <Original>Interrupted</Original>
+        </Key>
+        <Key ID="STR_Plant_InBuilding">
+            <Original>You can&apos;t plant inside a building. Find open ground.</Original>
+        </Key>
+        <Key ID="STR_Plant_InZone">
+            <Original>You can&apos;t plant here.</Original>
+        </Key>
+        <Key ID="STR_Plant_OnRoad">
+            <Original>You can&apos;t plant on or next to a road. Move away from the road.</Original>
+        </Key>
+        <Key ID="STR_Plant_InWater">
+            <Original>You can&apos;t plant in water.</Original>
+        </Key>
+        <Key ID="STR_Plant_TooClose">
+            <Original>Too close to another plant. Move a little.</Original>
+        </Key>
+        <Key ID="STR_Plant_TooMany">
+            <Original>Too many plants around here. Move somewhere else.</Original>
+        </Key>
+        <Key ID="STR_Plant_Limit">
+            <Original>You already have %1 plants growing.</Original>
+        </Key>
+        <Key ID="STR_Plant_InVehicle">
+            <Original>You can&apos;t plant from a vehicle.</Original>
+        </Key>
+        <Key ID="STR_Plant_TooFar">
+            <Original>You&apos;re too far away.</Original>
+        </Key>
+        <Key ID="STR_Plant_Planted">
+            <Original>You planted %1.</Original>
+        </Key>
+        <Key ID="STR_Plant_NotReady">
+            <Original>This plant isn&apos;t ready to harvest yet.</Original>
+        </Key>
+        <Key ID="STR_Plant_Need">
+            <Original>You need %1 to harvest this.</Original>
+        </Key>
+        <Key ID="STR_Plant_NoSpace">
+            <Original>Not enough inventory space to harvest this.</Original>
+        </Key>
+        <Key ID="STR_Plant_Gone">
+            <Original>This plant is gone.</Original>
+        </Key>
+        <Key ID="STR_Plant_Harvested">
+            <Original>Harvested: %1</Original>
+        </Key>
+        <Key ID="STR_Plant_Burned">
+            <Original>You burned the plant.</Original>
+        </Key>
+        <Key ID="STR_Plant_BurnedReward">
+            <Original>You burned the plant. Reward: $%1</Original>
+        </Key>
+        <Key ID="STR_Plant_Marijuana">
+            <Original>Marijuana</Original>
+        </Key>
+        <Key ID="STR_Plant_Coca">
+            <Original>Coca</Original>
+        </Key>
+        <Key ID="STR_Plant_Poppy">
+            <Original>Poppy</Original>
+        </Key>
+        <Key ID="STR_Item_SeedMarijuana">
+            <Original>Marijuana Seed</Original>
+        </Key>
+        <Key ID="STR_Item_SeedCoca">
+            <Original>Coca Seed</Original>
+        </Key>
+        <Key ID="STR_Item_SeedPoppy">
+            <Original>Poppy Seed</Original>
+        </Key>
+        <Key ID="STR_Item_Seed_Desc">
+            <Original>Use it to plant it in front of you, on open ground away from roads, buildings and towns. Come back when it&apos;s grown to harvest it.</Original>
+        </Key>
+        <Key ID="STR_Crime_484">
+            <Original>Drug Production</Original>
+        </Key>
+        <Key ID="STR_Plant_RotTime">
+            <Original>Rot Time:</Original>
+        </Key>
+        <Key ID="STR_Plant_NotInZone">
+            <Original>You can only plant in a planting area.</Original>
+        </Key>
+        <Key ID="STR_Plant_Disabled">
+            <Original>Planting is disabled on this server.</Original>
         </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>

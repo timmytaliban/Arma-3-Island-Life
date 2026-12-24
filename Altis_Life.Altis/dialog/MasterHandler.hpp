@@ -29,5 +29,6 @@
 #include "admin_debug.hpp"
 #include "police_menu.hpp"
 #include "checkpoint_builder.hpp"
+#include "plant_menu.hpp"
 #include "FuelStat.hpp"
 #include "newsStation.hpp"

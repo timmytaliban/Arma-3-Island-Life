@@ -79,6 +79,10 @@ class CfgFunctions {
             class esmsSet {};
             class checkpointPlace {};
             class checkpointRemove {};
+            class plantBurn {};
+            class plantHarvest {};
+            class plantLoop {};
+            class plantPlace {};
             class adminDebugExec {};
             class adminHeal {};
             class policeDatabase {};

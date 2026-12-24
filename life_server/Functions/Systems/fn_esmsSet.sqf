@@ -3,8 +3,8 @@
     File: fn_esmsSet.sqf
 
     Description:
-    Emergency State Management System (ESMS): declares or ends the server's
-    emergency state (mission Config_ESMS.hpp). The state is shared with every
+    Emergency Status Management System (ESMS): declares or ends the server's
+    emergency status (mission Config_ESMS.hpp). The state is shared with every
     player (and players who join later) as life_esms:
         [state index, declared by (name), reason, declared at (serverTime), declared by (UID)]
     Who may do it:
@@ -68,7 +68,7 @@ switch (_mode) do {
         publicVariable "life_esms";
         [[0,1],"STR_ESMS_DeclaredMsg",true,[[_state] call _fnc_stateName,_name,_reason]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, %3) declared %4. Reason: %5",_name,getPlayerUID _unit,_source,[_state] call _fnc_stateName,_reason];
-        if (_source isEqualTo "admin") then {[_unit,"Emergency State",format ["Declared %1",[_state] call _fnc_stateName],_reason] call TON_fnc_adminLogWrite;};
+        if (_source isEqualTo "admin") then {[_unit,"Emergency Status",format ["Declared %1",[_state] call _fnc_stateName],_reason] call TON_fnc_adminLogWrite;};
     };
 
     case "end": {
@@ -82,7 +82,7 @@ switch (_mode) do {
         publicVariable "life_esms";
         [[0,1],"STR_ESMS_EndedMsg",true,[[_old] call _fnc_stateName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, %3) ended %4",_name,getPlayerUID _unit,_source,[_old] call _fnc_stateName];
-        if (_source isEqualTo "admin") then {[_unit,"Emergency State",format ["Ended %1",[_old] call _fnc_stateName],""] call TON_fnc_adminLogWrite;};
+        if (_source isEqualTo "admin") then {[_unit,"Emergency Status",format ["Ended %1",[_old] call _fnc_stateName],""] call TON_fnc_adminLogWrite;};
     };
 
     case "forcedeclare": {
@@ -92,7 +92,7 @@ switch (_mode) do {
         publicVariable "life_esms";
         [[4,1],"STR_ESMS_ForceDeclaredMsg",true,[[_state] call _fnc_stateName,_name,_reason]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, admin) FORCE declared %3. Reason: %4",_name,getPlayerUID _unit,[_state] call _fnc_stateName,_reason];
-        [_unit,"Emergency State",format ["Force declared %1",[_state] call _fnc_stateName],_reason] call TON_fnc_adminLogWrite;
+        [_unit,"Emergency Status",format ["Force declared %1",[_state] call _fnc_stateName],_reason] call TON_fnc_adminLogWrite;
     };
 
     case "forcereset": {
@@ -102,6 +102,6 @@ switch (_mode) do {
         publicVariable "life_esms";
         [[4,1],"STR_ESMS_ForceResetMsg",true,[[_old] call _fnc_stateName,_name]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
         diag_log format ["[ESMS] %1 (%2, admin) FORCE reset %3 to Normal",_name,getPlayerUID _unit,[_old] call _fnc_stateName];
-        [_unit,"Emergency State",format ["Force reset %1 to Normal",[_old] call _fnc_stateName],""] call TON_fnc_adminLogWrite;
+        [_unit,"Emergency Status",format ["Force reset %1 to Normal",[_old] call _fnc_stateName],""] call TON_fnc_adminLogWrite;
     };
 };

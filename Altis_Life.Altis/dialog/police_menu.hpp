@@ -310,7 +310,7 @@ class life_police_menu {
             x = PM_X(0.6365);
         };
 
-        //---------- Emergency State (hidden until the Emergency State command is run): state, pick one, justification, Declare / End (fn_esmsPanel.sqf) ----------
+        //---------- Emergency Status (hidden until the Emergency Status command is run): state, pick one, justification, Declare / End (fn_esmsPanel.sqf) ----------
         class EsmsInfo: Life_RscStructuredText {
             idc = 9985;
             text = "";

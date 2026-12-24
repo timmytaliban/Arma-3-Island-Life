@@ -28,6 +28,21 @@ if (LIFE_SETTINGS(getNumber,"global_ATM") isEqualTo 1) then{
     };
 };
 
+//Planting System: a plant next to the player opens its menu (core\planting\fn_plantMenu.sqf)
+if (!dialog && {isNull objectParent player} && {!(player getVariable ["restrained",false])} && {!life_istazed} && {!life_isknocked}) then {
+    private _range = getNumber (missionConfigFile >> "Planting" >> "useDistance");
+    private _classes = ("true" configClasses (missionConfigFile >> "Planting" >> "Plants")) apply {getText (_x >> "className")};
+    private _plants = (nearestObjects [player,_classes,_range + 2]) select {
+        !((_x getVariable ["life_plant",[]]) isEqualTo []) && {(player distance2D _x) <= _range}
+    };
+    if !(_plants isEqualTo []) then {
+        //The one being looked at, or the closest
+        private _plant = [_plants select 0,_curObject] select (_curObject in _plants);
+        ["open",_plant] call life_fnc_plantMenu;
+    };
+};
+if (!isNull (findDisplay 3700)) exitWith {};
+
 if (isNull _curObject) exitWith {
     if (_isWater) then {
         _fish = (nearestObjects[player,(LIFE_SETTINGS(getArray,"animaltypes_fish")),3]) select 0;

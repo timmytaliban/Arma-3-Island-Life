@@ -16,7 +16,7 @@
     the 3 icons (player_inv.hpp, 2040 - 2042; they set life_buff_hover) and the
     box (2043). Same order as the icons (fn_buffHud.sqf). Spawned when the menu
     opens (fn_p_openMenu.sqf); runs until it closes.
-    Also the Emergency State at the bottom right (2044 / 2045, life_buff_hover = 10).
+    Also the Emergency Status at the bottom right (2044 / 2045, life_buff_hover = 10).
 */
 #define HOVER_IDCS [2040,2041,2042]
 #define GREEN "#3BFF5C"
@@ -36,7 +36,7 @@ while {!isNull _display} do {
     //Spots only where there's a buff
     {(_display displayCtrl _x) ctrlShow (count life_buffs > _forEachIndex);} forEach HOVER_IDCS;
 
-    //Emergency State (hover spot 2044): its description, and who declared it, why and how long ago
+    //Emergency Status (hover spot 2044): its description, and who declared it, why and how long ago
     private _esmsBox = _display displayCtrl 2045;
     if (life_buff_hover isEqualTo 10) then {
         ([] call life_fnc_esmsState) params ["_state","_sName","_hex","_desc"];
@@ -54,7 +54,7 @@ while {!isNull _display} do {
         private _pos = ctrlPosition _esmsBox;
         private _h = (ctrlTextHeight _esmsBox) + 0.005;
         _pos set [3,_h];
-        _pos set [1,(0.962 * safezoneH + safezoneY) - _h]; //Bottom just above the Emergency State
+        _pos set [1,(0.962 * safezoneH + safezoneY) - _h]; //Bottom just above the Emergency Status
         _esmsBox ctrlSetPosition _pos;
         _esmsBox ctrlCommit 0;
         _esmsBox ctrlShow true;

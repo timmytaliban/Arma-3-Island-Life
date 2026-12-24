@@ -31,7 +31,7 @@ class playerHUD {
         Life_RscEsms
     };
 
-    /* Emergency State, bottom right (core\esms\fn_esmsHud.sqf). Hover it with Y open for details */
+    /* Emergency Status, bottom right (core\esms\fn_esmsHud.sqf). Hover it with Y open for details */
     class Life_RscEsms: Life_RscStructuredText {
         idc = 2220;
         text = "";

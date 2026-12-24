@@ -8,6 +8,7 @@
 */
 if (!alive player || dialog) exitWith {}; //Prevent them from opening this for exploits while dead.
 createDialog "playerSettings";
+[] call life_fnc_hudUpdate; //Health / hunger / thirst up to date while the menu is open
 [] spawn life_fnc_buffTooltips; //Hover the buff icons by the HUD to see what they are
 disableSerialization;
 

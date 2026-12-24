@@ -16,7 +16,7 @@
                     "esp"      ESP (fn_adminEsp.sqf)
                     "logs"     Admin Logs (fn_adminLogs.sqf)
                     "kills"    Killfeed Logs (fn_adminKillLogs.sqf)
-                    "esms"     Emergency State (core/esms/fn_esmsPanel.sqf)
+                    "esms"     Emergency Status (core/esms/fn_esmsPanel.sqf)
                     "jail"     Jail the selected player (fn_adminJail.sqf)
                     "msg"      Admin Message (fn_adminMessage.sqf)
                     "none"     Hide every shared panel, change nothing else (fn_adminMenuPanel.sqf)

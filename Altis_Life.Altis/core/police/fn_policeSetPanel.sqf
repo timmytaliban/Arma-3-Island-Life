@@ -11,7 +11,7 @@
                     "database" Database (fn_policeDatabase.sqf)
                     "revoke"   Revoke License (fn_policeRevoke.sqf)
                     "patrol"   Patrol Missions (fn_policePatrol.sqf)
-                    "esms"     Emergency State (core/esms/fn_esmsPanel.sqf)
+                    "esms"     Emergency Status (core/esms/fn_esmsPanel.sqf)
 */
 disableSerialization;
 params [["_panel","info",[""]]];

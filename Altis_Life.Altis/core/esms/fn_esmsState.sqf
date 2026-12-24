@@ -2,7 +2,7 @@
     File: fn_esmsState.sqf
 
     Description:
-    Details of an Emergency State (Config_ESMS.hpp), for the HUD, the hover box
+    Details of an Emergency Status (Config_ESMS.hpp), for the HUD, the hover box
     and the panels.
 
     PARAMETERS:

@@ -156,7 +156,7 @@ switch (_mode) do {
         //Camera: behind and above the officer, looking where they look
         life_cp_yaw = getDir player;
         life_cp_pitch = -30;
-        life_cp_alt = 6;
+        life_cp_alt = 6 min (getNumber (_cfg >> "cameraMaxHeight")); //Starting height (no higher than the limit)
         life_cp_cam = "camera" camCreate (player modelToWorld [0,-6,6]);
         life_cp_cam cameraEffect ["internal","back"];
         showCinemaBorder false;

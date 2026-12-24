@@ -3,8 +3,8 @@
     File: fn_esmsHud.sqf
 
     Description:
-    Draws the Emergency State at the bottom right of the HUD (hud_stats.hpp,
-    2220): "Emergency State: Normal", the state in its colour (Config_ESMS.hpp).
+    Draws the Emergency Status at the bottom right of the HUD (hud_stats.hpp,
+    2220): "Emergency Status: Normal", the state in its colour (Config_ESMS.hpp).
     The state comes from the server (life_esms, TON_fnc_esmsSet); this runs
     when it changes and whenever the HUD is updated (fn_hudUpdate.sqf).
     Hover it with the player menu (Y) open for the details (fn_buffTooltips.sqf).

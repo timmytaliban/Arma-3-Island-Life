@@ -392,7 +392,7 @@ class playerSettings {
             x = 0.5885 * safezoneW + safezoneX + 2 * (0.025 * safezoneH + 0.003 * safezoneW);
         };
 
-        //Hover spot over the HUD's Emergency State (hud_stats.hpp Life_RscEsms, same position) and its box above it
+        //Hover spot over the HUD's Emergency Status (hud_stats.hpp Life_RscEsms, same position) and its box above it
         class EsmsHover: BuffHover_1 {
             idc = 2044;
             onMouseEnter = "life_buff_hover = 10;";

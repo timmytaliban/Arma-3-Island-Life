@@ -62,7 +62,7 @@ class VirtualShops {
         name = "STR_Shops_DrugDealer";
         side = "civ";
         conditions = "";
-        items[] = { "cocaine_processed", "heroin_processed", "marijuana" };
+        items[] = { "cocaine_processed", "heroin_processed", "marijuana", "seed_marijuana", "seed_coca", "seed_poppy" };
     };
 
     class oil {
@@ -1294,5 +1294,56 @@ class VirtualItems {
         itemType = "Drugs";
         itemTypeColour = "red";
         itemDescription = "Item Description";
+    };
+
+    //Planting System seed (Config_Planting.hpp): Use it to plant
+    class seed_marijuana {
+        variable = "seedMarijuana";
+        displayName = "STR_Item_SeedMarijuana";
+        weight = 1;
+        buyPrice = 1000;
+        sellPrice = 250;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_cannabis.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "STR_Item_Seed_Desc";
+    };
+
+    //Planting System seed (Config_Planting.hpp): Use it to plant
+    class seed_coca {
+        variable = "seedCoca";
+        displayName = "STR_Item_SeedCoca";
+        weight = 1;
+        buyPrice = 2000;
+        sellPrice = 500;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_cocaineUnprocessed.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "STR_Item_Seed_Desc";
+    };
+
+    //Planting System seed (Config_Planting.hpp): Use it to plant
+    class seed_poppy {
+        variable = "seedPoppy";
+        displayName = "STR_Item_SeedPoppy";
+        weight = 1;
+        buyPrice = 1500;
+        sellPrice = 400;
+        illegal = true;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_heroinUnprocessed.paa";
+        dropModel = "Land_Suitcase_F";
+        itemType = "Drugs";
+        itemTypeColour = "red";
+        itemDescription = "STR_Item_Seed_Desc";
     };
 };

@@ -366,7 +366,7 @@ class KillsClose_Admin: AP_CloseBase {
     AP_CLOSE_POS
 };
 
-//--- Emergency State: state, pick one, justification, Declare / End (core\esms\fn_esmsPanel.sqf)
+//--- Emergency Status: state, pick one, justification, Declare / End (core\esms\fn_esmsPanel.sqf)
 class EsmsInfo_Admin: AP_InfoBoxBase {
     idc = 3022;
     AP_POS(0,0,1,0.2)

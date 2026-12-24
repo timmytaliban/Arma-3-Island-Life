@@ -17,7 +17,7 @@ _extDBNotLoaded = "";
 serv_sv_use = [];
 publicVariable "life_server_isReady";
 
-//Emergency State (ESMS): Normal at every start. [state, declared by, reason, declared at (serverTime), declared by (UID)]
+//Emergency Status (ESMS): Normal at every start. [state, declared by, reason, declared at (serverTime), declared by (UID)]
 //Changed only by TON_fnc_esmsSet; read anywhere with (life_esms select 0): 0 Normal, 1 Minor, 2 Major, 3 Martial Law
 life_esms = [0,"","",0,""];
 publicVariable "life_esms";

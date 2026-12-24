@@ -17,3 +17,14 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] Mouse look speed (hold right mouse): `CAM_SENS` at the top of `core/checkpoint/fn_cpBuilder.sqf` is a first guess. Raise / lower it if turning is too slow / fast.
 - [ ] Exclusion zones: the defaults are the civ spawns, `jail_marker` and the rebel outposts. Set the real list in `Config_Checkpoints.hpp`.
 - [ ] Item list and prices in `Config_Checkpoints.hpp` are first picks.
+
+## Planting System
+- [ ] **Planting - Testing**: plant each seed, the blocks (building, roof, road, water, exclusion zone, too close, too many, 10-plant limit; seed kept each time), growing out of the ground, the menu (timer, Ready Yes / No), harvest (amounts, 66% seed back, inventory full), civilian burn, police burn (reward, planter wanted), rotting, vehicles driving over plants.
+- [ ] Plant objects: the thistle test classnames in `Config_Planting.hpp` (`c_Thistle_High_Dead` isn't used). Check they can be spawned and seen, then swap in real plant models.
+- [ ] Drug Production (484, $1500 bounty) is the burn charge. Adjust the bounty in `crimes[]` in `Config_Master.hpp`.
+- [ ] **Grow times are 15 s for testing**: set the real `growTime` per plant in `Config_Planting.hpp` (were 600 / 900 / 900).
+- [ ] Plant height: rising out of the ground is off (`growDepth = 0`). If a model still sits too low / high, set its `heightOffset`.
+- [ ] Planting zones: `plant_anywhere = false` needs markers `plant_zone_1`, `plant_zone_2` (or your own names in `planting_zones[]`, `Config_Master.hpp`) placed in the mission.
+- [ ] First picks to adjust: grow / rot / harvest times, harvest amounts, seed prices ($1000 / $2000 / $1500 at the Drug Dealer), exclusion zones (civ spawns, police HQs, jail; now in `Config_Master.hpp`), spacing (2 m apart, 6 within 15 m), police reward share (25%).
+- [ ] Seed icons reuse the drug icons. Add seed icons.
+- [ ] Plants aren't saved: a restart clears them. Say if they should persist.

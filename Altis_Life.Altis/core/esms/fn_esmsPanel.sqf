@@ -3,11 +3,11 @@
     File: fn_esmsPanel.sqf
 
     Description:
-    The "Emergency State" panel, in the Police Menu, the admin menu and the
+    The "Emergency Status" panel, in the Police Menu, the admin menu and the
     Super Admin Menu (same panel, same rules):
         - The current state (its colour), who declared it, why, and how long ago
         - A dropdown of the states that can be declared, a justification, Declare
-        - End Emergency State: only shown once the state has lasted ESMS
+        - End Emergency Status: only shown once the state has lasted ESMS
           minDuration (15 minutes); until then a countdown shows when it will be
         - Declaring while one is active changes it (and restarts the 15 minutes)
     Done on the server (TON_fnc_esmsSet), which checks the rank / admin level

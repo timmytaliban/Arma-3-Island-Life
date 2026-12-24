@@ -12,9 +12,9 @@
 class Checkpoints {
     copLevel = 2;           //Lowest police rank (coplevel) that can use the builder
     maxObjects = 20;        //Most items one officer can have placed at once
-    placeRange = 20;        //Items can only be placed this far (metres) from the officer
-    cameraRange = 20;       //The builder camera can't go further than this from the officer (metres; keep it the same as placeRange)
-    cameraMaxHeight = 10;   //...or more than this above the officer (metres)
+    placeRange = 10;        //Items can only be placed this far (metres) from the officer
+    cameraRange = 10;       //The builder camera can't go further than this from the officer (metres; keep it the same as placeRange)
+    cameraMaxHeight = 5;    //...or more than this above the officer (metres)
 
     adminLevel = 1;         //Admin level for the admin command "Remove Checkpoints"
     adminRemoveRadius = 50; //"Remove Checkpoints": removes every item within this many metres of the map click

@@ -1,10 +1,10 @@
 /*
     File: Config_ESMS.hpp
 
-    Emergency State Management System (ESMS): the server-wide state of roleplay,
+    Emergency Status Management System (ESMS): the server-wide state of roleplay,
     shown to everyone at the bottom right of the HUD (hover it with Y open for details).
     Declared / ended from the Police Menu, the admin menu and the Super Admin Menu
-    ("Emergency State"), checked on the server (life_server fn_esmsSet.sqf).
+    ("Emergency Status"), checked on the server (life_server fn_esmsSet.sqf).
 
         minDuration  Seconds a declared state must last before it can be ended (900 = 15 minutes)
         copLevel     Police rank needed to declare / end one from the Police Menu

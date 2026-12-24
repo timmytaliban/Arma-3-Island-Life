@@ -135,6 +135,23 @@ class Life_Settings {
     patrol_early_share = 0.5; //Leaving the area before patrol_time is up pays this share of the reward (0.5 = half)
     patrol_recent_exclude = 2; //The next point can't be one of the last this many completed
 
+    /* Planting System (seeds, config\Config_Planting.hpp, core\planting). Zones: {marker name, radius in metres}; a marker that doesn't exist in the mission is ignored */
+    enable_planting = true; //true: seeds can be planted. false: seeds do nothing when used (plants already growing can still be harvested / burned)
+    plant_anywhere = true; //true: seeds can be planted anywhere (except the exclusion zones). false: only inside planting_zones
+    planting_zones[] = {
+        {"plant_zone_1", 500},
+        {"plant_zone_2", 500}
+    }; //Where seeds can be planted when plant_anywhere = false
+    planting_exclusionZones[] = {
+        {"civ_spawn_1", 300},
+        {"civ_spawn_2", 300},
+        {"civ_spawn_3", 300},
+        {"civ_spawn_4", 300},
+        {"police_hq_1", 300},
+        {"police_hq_2", 300},
+        {"jail_marker", 200}
+    }; //No planting inside these (even inside a planting zone)
+
     /* Search & Seizure System Configurations */
     seize_exempt[] = { "Binocular", "ItemWatch", "ItemCompass", "ItemGPS", "ItemMap", "NVGoggles", "FirstAidKit", "ToolKit", "Chemlight_red", "Chemlight_yellow", "Chemlight_green", "Chemlight_blue", "optic_ACO_grn_smg" }; //Arma items that will not get seized from player inventories
     seize_uniform[] = { "U_Rangemaster" }; //Any specific uniforms you want to be seized from players
@@ -192,6 +209,7 @@ class Life_Settings {
         {"STR_Crime_481","100","481"},
         {"STR_Crime_482","500","482"},
         {"STR_Crime_483","950","483"},
+        {"STR_Crime_484","1500","484"},
         {"STR_Crime_459","650","459"},
         {"STR_Crime_666","200","666"},
         {"STR_Crime_667","4500","667"},
@@ -236,6 +254,7 @@ class Life_Settings {
 #include "Config_Buffs.hpp"
 #include "Config_ESMS.hpp"
 #include "Config_Checkpoints.hpp"
+#include "Config_Planting.hpp"
 #include "Config_Weapons.hpp"
 #include "Config_Gather.hpp"
 #include "Config_SpawnPoints.hpp"

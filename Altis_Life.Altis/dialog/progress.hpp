@@ -68,11 +68,12 @@ class life_progress_heal {
 
         class ProgressText: Life_RscText {
             idc = 38212;
+            colorBackground[] = {0,0,0,0}; //See-through: it's wider than the bar
             style = 2; //centred
             text = "";
-            x = 0.414815 * safezoneW + safezoneX;
+            x = 0.3 * safezoneW + safezoneX; //Wider than the bar, so long messages (life_fnc_hudMessage) fit
             y = 0.928 * safezoneH + safezoneY;
-            w = 0.170371 * safezoneW;
+            w = 0.4 * safezoneW;
             h = 0.03 * safezoneH;
         };
     };
