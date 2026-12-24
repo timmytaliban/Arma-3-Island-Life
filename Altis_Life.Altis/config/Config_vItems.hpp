@@ -13,7 +13,7 @@ class VirtualShops {
         name = "STR_Shops_Market";
         side = "civ";
         conditions = "";
-        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "pickaxe", "toolkit", "fuelFull", "peach", "storagesmall", "storagebig", "rabbit_raw", "hen_raw", "rooster_raw", "sheep_raw", "goat_raw" };
+        items[] = { "waterBottle", "rabbit", "apple", "redgull", "tbacon", "pickaxe", "toolkit", "fuelFull", "peach", "storagesmall", "storagebig", "placeable_workbench", "rabbit_raw", "hen_raw", "rooster_raw", "sheep_raw", "goat_raw" };
     };
 
     class med_market {
@@ -1345,5 +1345,22 @@ class VirtualItems {
         itemType = "Drugs";
         itemTypeColour = "red";
         itemDescription = "STR_Item_Seed_Desc";
+    };
+
+    //House Placeables (Config_Placeables.hpp): Use it inside a house you own to place it
+    class placeable_workbench {
+        variable = "placeableWorkbench";
+        displayName = "STR_Item_PlaceWorkbench";
+        weight = 10;
+        buyPrice = 7500;
+        sellPrice = 3750;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "\a3\weapons_f\items\data\UI\gear_toolkit_ca.paa"; //Same as the toolkit for now
+        dropModel = "Land_Suitcase_F";
+        itemType = "Furniture";
+        itemTypeColour = "white";
+        itemDescription = "STR_Item_PlaceWorkbench_Desc";
     };
 };

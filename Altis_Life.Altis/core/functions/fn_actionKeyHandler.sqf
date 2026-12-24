@@ -28,6 +28,11 @@ if (LIFE_SETTINGS(getNumber,"global_ATM") isEqualTo 1) then{
     };
 };
 
+//House Placeables: looking at one (core\placeables\fn_placeableMenu.sqf). Before the house check: some are House_F objects
+if (!dialog && {isNull objectParent player} && {!((_curObject getVariable ["life_placeable",[]]) isEqualTo [])} && {(player distance _curObject) < 4}) exitWith {
+    ["open",_curObject] call life_fnc_placeableMenu;
+};
+
 //Planting System: a plant next to the player opens its menu (core\planting\fn_plantMenu.sqf)
 if (!dialog && {isNull objectParent player} && {!(player getVariable ["restrained",false])} && {!life_istazed} && {!life_isknocked}) then {
     private _range = getNumber (missionConfigFile >> "Planting" >> "useDistance");

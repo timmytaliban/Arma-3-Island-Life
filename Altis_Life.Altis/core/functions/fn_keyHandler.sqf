@@ -64,6 +64,9 @@ if (!(actionKeys "User10" isEqualTo []) && {(inputAction "User10" > 0)}) exitWit
     true;
 };
 
+//House Placeables: placing one uses Q / E / Space / Backspace; other keys (walking etc.) work as normal (fn_placeable.sqf)
+if (life_placeable_active && {["key",_code] call life_fnc_placeable}) exitWith {true};
+
 if (life_container_active) exitwith {
     //ignore movement actions
     private _allowedMoves = [
@@ -197,6 +200,17 @@ switch (_code) do {
             } else {
                 private "_list";
                 _list = ((ASLtoATL (getPosASL player)) nearEntities [["Box_IND_Grenades_F","B_supplyCrate_F"], 2.5]) select 0;
+                //House Placeables with storage (Config_Placeables.hpp): the one looked at, or one within 2.5 m
+                if (isNil "_list") then {
+                    private _fnc_hasStorage = {
+                        private _d = _this getVariable ["life_placeable",[]];
+                        !(_d isEqualTo []) && {getNumber (missionConfigFile >> "Placeables" >> "Objects" >> (_d select 1) >> "storage") > 0}
+                    };
+                    private _p = if ((player distance cursorObject) < 3 && {cursorObject call _fnc_hasStorage}) then {cursorObject} else {
+                        (nearestObjects [player,[],2.5]) param [(nearestObjects [player,[],2.5]) findIf {_x call _fnc_hasStorage},objNull]
+                    };
+                    if (!isNull _p) then {_list = _p;};
+                };
                 if (!(isNil "_list")) then {
                     _house = nearestObject [(ASLtoATL (getPosASL _list)), "House"];
                     if (_house getVariable ["locked", false]) then {

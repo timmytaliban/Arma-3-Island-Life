@@ -1061,7 +1061,7 @@
             <Original>Storage boxes:</Original>
         </Key>
         <Key ID="STR_SA_HouseNoBoxes">
-            <Original>No storage boxes.</Original>
+            <Original>No storage boxes or placeables.</Original>
         </Key>
         <Key ID="STR_SA_HouseBoxEmpty">
             <Original>(empty)</Original>
@@ -2325,6 +2325,90 @@
         </Key>
         <Key ID="STR_Plant_Disabled">
             <Original>Planting is disabled on this server.</Original>
+        </Key>
+        <Key ID="STR_Place_Workbench">
+            <Original>Workbench</Original>
+        </Key>
+        <Key ID="STR_Place_UseWorkbench">
+            <Original>Use Workbench</Original>
+        </Key>
+        <Key ID="STR_Place_PickUp">
+            <Original>Pick Up</Original>
+        </Key>
+        <Key ID="STR_Place_Help">
+            <Original>Placing: look where you want it.&lt;br/&gt;Q / E: rotate&lt;br/&gt;Space: place&lt;br/&gt;Backspace: cancel</Original>
+        </Key>
+        <Key ID="STR_Place_Cancelled">
+            <Original>Placing cancelled.</Original>
+        </Key>
+        <Key ID="STR_Place_NotOwner">
+            <Original>You can only place this inside a house you own.</Original>
+        </Key>
+        <Key ID="STR_Place_NotInside">
+            <Original>You need to be inside the house.</Original>
+        </Key>
+        <Key ID="STR_Place_BadSpot">
+            <Original>Can&apos;t place it there. Look at the floor inside the house.</Original>
+        </Key>
+        <Key ID="STR_Place_HouseFull">
+            <Original>This house can&apos;t hold any more placeables (%1).</Original>
+        </Key>
+        <Key ID="STR_Place_TypeFull">
+            <Original>This house already has a %1. Only one of each per house.</Original>
+        </Key>
+        <Key ID="STR_Place_Placed">
+            <Original>%1 placed.</Original>
+        </Key>
+        <Key ID="STR_Place_PickedUp">
+            <Original>%1 picked up.</Original>
+        </Key>
+        <Key ID="STR_Place_NotYours">
+            <Original>Only the owner can pick this up.</Original>
+        </Key>
+        <Key ID="STR_Place_NoSpace">
+            <Original>Not enough inventory space.</Original>
+        </Key>
+        <Key ID="STR_Place_InVehicle">
+            <Original>You can&apos;t place this from a vehicle.</Original>
+        </Key>
+        <Key ID="STR_Place_Gone">
+            <Original>It&apos;s not there any more.</Original>
+        </Key>
+        <Key ID="STR_Place_Failed">
+            <Original>Couldn&apos;t place it. Try again.</Original>
+        </Key>
+        <Key ID="STR_Place_WorkbenchSoon">
+            <Original>The workbench isn&apos;t connected to anything yet. Crafting is coming soon.</Original>
+        </Key>
+        <Key ID="STR_Item_PlaceWorkbench">
+            <Original>Workbench</Original>
+        </Key>
+        <Key ID="STR_Item_PlaceWorkbench_Desc">
+            <Original>A workbench for your house. Use it while inside a house you own to place it. Crafting is coming soon.</Original>
+        </Key>
+        <Key ID="STR_Place_Storage">
+            <Original>Storage</Original>
+        </Key>
+        <Key ID="STR_Place_Gear">
+            <Original>Gear</Original>
+        </Key>
+        <Key ID="STR_Place_NotEmpty">
+            <Original>Empty its storage first.</Original>
+        </Key>
+        <Key ID="STR_Place_NoGear">
+            <Original>This can't hold gear.</Original>
+        </Key>
+        <Key ID="STR_SA_HousePlaceables">
+            <Original>Placeables:</Original>
+        </Key>
+        <Key ID="STR_SA_HousePlaceable">
+            <Original>placeable</Original>
+        </Key>
+        <Key ID="STR_SA_HouseNoStorage">
+            <Original>no storage</Original>
+        </Key>
+        <Key ID="STR_SA_HouseNoGear">
+            <Original>(holds no gear)</Original>
         </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>

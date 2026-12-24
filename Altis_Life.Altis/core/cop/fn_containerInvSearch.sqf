@@ -36,7 +36,11 @@ if (_value > 0) then {
     BANK = BANK + _value;
     [1] call SOCK_fnc_updatePartial;
     _container setVariable ["Trunk",[[],0],true];
-    [_container] remoteExecCall ["TON_fnc_updateHouseTrunk",2];
+    if ((_container getVariable ["life_placeable",[]]) isEqualTo []) then {
+        [_container] remoteExecCall ["TON_fnc_updateHouseTrunk",2];
+    } else {
+        [_container] remoteExecCall ["TON_fnc_placeableSave",2]; //House Placeables (fn_placeableSave.sqf)
+    };
 } else {
     hint localize "STR_Cop_NoIllegalContainer";
 };

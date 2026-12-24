@@ -82,7 +82,8 @@ private _unit = allPlayers param [allPlayers findIf {getPlayerUID _x isEqualTo _
 //--- Houses (civilian): every house they own, the storage boxes in each, and what's in them.
 //Boxes belong to the house they stand in (same as when they're set up, fn_fetchPlayerHouses.sqf).
 //While the owner is online the boxes exist in the world: their contents are read live; otherwise from the database.
-//Replies ["houses", uid, side, [[house id, house class, position, garage, [[box id, box class, virtual items, gear], ...]], ...], true]
+//Replies ["houses", uid, side, [[house id, house class, position, garage, [[box id, box class, virtual items, gear], ...],
+//  [[placeable id, placeable type, virtual items, gear], ...]], ...], true]   (House Placeables: Config_Placeables.hpp)
 //  virtual items [[class, amount], ...]; gear [[classes],[counts]] x4: items, magazines, weapons, backpacks
 if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
     private _fnc_pos = {
@@ -135,6 +136,27 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
             };
         } forEach _boxRows;
 
+        //Its House Placeables: the virtual items stored in them count too (the placeables themselves are deleted, not paid)
+        private _plCount = 0;
+        private _plRows = [format ["SELECT id, pos, inventory FROM placeables WHERE pid='%1'",_uid],2,true] call DB_fnc_asyncCall;
+        if !(_plRows isEqualType []) then {_plRows = [];};
+        {
+            _x params ["_pId","_pPos","_inv"];
+            if (_pId isEqualType "") then {_pId = parseNumber _pId;};
+            _pPos = [_pPos] call _fnc_pos;
+            if (!(_pPos isEqualTo []) && {(nearestObject [_pPos,"House"]) isEqualTo _house}) then {
+                _plCount = _plCount + 1;
+                private _live = objNull;
+                {if (((_x getVariable ["life_placeable",[]]) param [0,-2]) isEqualTo _pId) exitWith {_live = _x;};} forEach (_house getVariable ["placeables",[]]);
+                private _items = if (isNull _live) then {([_inv] call _fnc_array) param [0,[]]} else {(_live getVariable ["Trunk",[[],0]]) param [0,[]]};
+                {
+                    if (_x isEqualType [] && {count _x >= 2} && {(_x select 1) isEqualType 0}) then {
+                        _itemsValue = _itemsValue + (((getNumber (missionConfigFile >> "VirtualItems" >> (_x select 0) >> "sellPrice")) max 0) * (_x select 1));
+                    };
+                } forEach _items;
+            };
+        } forEach _plRows;
+
         //Value: half the house (or garage building) price, like selling it
         private _cfg = [missionConfigFile >> "Garages" >> worldName >> _hClass,missionConfigFile >> "Housing" >> worldName >> _hClass] select {isClass _x};
         private _houseValue = if (_cfg isEqualTo []) then {0} else {round ((getNumber ((_cfg select 0) >> "price")) / 2)};
@@ -159,6 +181,7 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
 
         //The world: same as TON_fnc_sellHouse / TON_fnc_sellHouseContainer
         {deleteVehicle _x;} forEach (_house getVariable ["containers",[]]);
+        [_house,_uid] spawn TON_fnc_placeableHouseClear; //House Placeables in it (world and database)
         _house setVariable ["containers",[],true];
         _house setVariable ["house_id",nil,true];
         _house setVariable ["house_owner",nil,true];
@@ -170,17 +193,18 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
         };
 
         [_admin,["Super Admin: Manage Houses (Delete)","Super Admin: Manage Houses (Force Sale)"] select _pay,[_uid,_unit] select !(isNull _unit),
-            format ["%1 (id %2) at %3, %4 storage boxes%5",_hClass,_houseId,mapGridPosition _hPos,count _boxIds,
-                ["",format [". Paid $%1 (house $%2, garage $%3, items $%4)",[_total] call life_fnc_numberText,_houseValue,_garageValue,_itemsValue]] select _pay]] call TON_fnc_adminLogWrite;
+            format ["%1 (id %2) at %3, %4 storage boxes, %6 placeables%5",_hClass,_houseId,mapGridPosition _hPos,count _boxIds,
+                ["",format [". Paid $%1 (house $%2, garage $%3, items $%4)",[_total] call life_fnc_numberText,_houseValue,_garageValue,_itemsValue]] select _pay,_plCount]] call TON_fnc_adminLogWrite;
         [1,["STR_SA_HouseDeletedDone","STR_SA_HouseSoldDone"] select _pay,true,[[_total] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",owner _admin];
         uiSleep 0.5; //Let the database changes land before the house list is read again
     };
 
     //--- Remove items from storage boxes: args [[[box id, "v" (virtual) or 0-3 (gear: items, magazines, weapons, backpacks), class], ...], amount of each]
     if (_action isEqualTo "houseItemsRemove") then {
+        //Each: [id, kind, class, placeable? (optional, true = a House Placeable)]
         private _picks = ((_args param [0,[],[[]]]) select {
             _x isEqualType [] && {count _x >= 3} && {(_x select 0) isEqualType 0} && {(_x select 2) isEqualType ""}
-            && {(_x select 1) isEqualTo "v" || {(_x select 1) in [0,1,2,3]}}
+            && {(_x select 1) isEqualTo "v" || {(_x select 1) in [0,1,2,3]}} && {(_x param [3,false]) isEqualType false}
         }) select [0,200];
         private _amount = floor (_args param [1,0,[0]]);
         if (_picks isEqualTo [] || {_amount <= 0}) exitWith {};
@@ -205,23 +229,29 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
             _w
         };
 
-        private _boxIds = _picks apply {round (_x select 0)};
+        //[id, placeable?]: storage boxes (table containers) and House Placeables (table placeables) each have their own ids
+        private _boxIds = _picks apply {[round (_x select 0),_x param [3,false]]};
         _boxIds = _boxIds arrayIntersect _boxIds;
         private _log = [];
         {
-            private _boxId = _x;
-            private _mine = _picks select {round (_x select 0) isEqualTo _boxId};
+            _x params ["_boxId","_isPl"];
+            private _mine = _picks select {round (_x select 0) isEqualTo _boxId && {(_x param [3,false]) isEqualTo _isPl}};
             private _vClasses = (_mine select {(_x select 1) isEqualTo "v"}) apply {_x select 2};
             private _gClasses = [0,1,2,3] apply {private _k = _x; (_mine select {(_x select 1) isEqualTo _k}) apply {_x select 2}};
+            private _table = ["containers","placeables"] select _isPl;
 
-            //Only this player's box
-            private _row = [format ["SELECT pos, inventory, gear FROM containers WHERE id='%1' AND pid='%2' AND owned='1'",_boxId,_uid],2] call DB_fnc_asyncCall;
+            //Only this player's box / placeable
+            private _row = [format [["SELECT pos, inventory, gear FROM %1 WHERE id='%2' AND pid='%3' AND owned='1'","SELECT pos, inventory, gear FROM %1 WHERE id='%2' AND pid='%3'"] select _isPl,_table,_boxId,_uid],2] call DB_fnc_asyncCall;
             if (_row isEqualType [] && {count _row >= 3}) then {
                 _row params ["_pos","_inv","_gear"];
                 _pos = [_pos] call _fnc_pos;
                 private _live = objNull;
                 if !(_pos isEqualTo []) then {
-                    {if ((_x getVariable ["container_id",-1]) isEqualTo _boxId) exitWith {_live = _x;};} forEach ((nearestObject [_pos,"House"]) getVariable ["containers",[]]);
+                    if (_isPl) then {
+                        {if (((_x getVariable ["life_placeable",[]]) param [0,-2]) isEqualTo _boxId) exitWith {_live = _x;};} forEach ((nearestObject [_pos,"House"]) getVariable ["placeables",[]]);
+                    } else {
+                        {if ((_x getVariable ["container_id",-1]) isEqualTo _boxId) exitWith {_live = _x;};} forEach ((nearestObject [_pos,"House"]) getVariable ["containers",[]]);
+                    };
                 };
 
                 if (isNull _live) then {
@@ -231,8 +261,8 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
                     private _cargo = [_gear] call _fnc_array;
                     while {count _cargo < 4} do {_cargo pushBack [[],[]];};
                     _cargo = _cargo apply {[_x,_gClasses select _forEachIndex] call _fnc_takeCargo};
-                    [format ["UPDATE containers SET inventory='%1', gear='%2' WHERE id='%3' AND pid='%4'",
-                        [[_items,[_items] call _fnc_weight]] call DB_fnc_mresArray,[_cargo] call DB_fnc_mresArray,_boxId,_uid],1] call DB_fnc_asyncCall;
+                    [format ["UPDATE %5 SET inventory='%1', gear='%2' WHERE id='%3' AND pid='%4'",
+                        [[_items,[_items] call _fnc_weight]] call DB_fnc_mresArray,[_cargo] call DB_fnc_mresArray,_boxId,_uid,_table],1] call DB_fnc_asyncCall;
                 } else {
                     //Online: the box in the world (Arma can't take single gear items out of a box, so its gear is rebuilt)
                     private _items = ((_live getVariable ["Trunk",[[],0]]) param [0,[]]) select {_x isEqualType [] && {count _x >= 2}};
@@ -261,10 +291,14 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
                         } forEach _cargo;
                     };
                     //Save it the game's usual way
-                    [_live] call TON_fnc_updateHouseTrunk;
-                    [_live] call TON_fnc_updateHouseContainers;
+                    if (_isPl) then {
+                        [_live] call TON_fnc_placeableSave;
+                    } else {
+                        [_live] call TON_fnc_updateHouseTrunk;
+                        [_live] call TON_fnc_updateHouseContainers;
+                    };
                 };
-                _log pushBack format ["box %1: %2",_boxId,(_mine apply {_x select 2}) joinString ", "];
+                _log pushBack format ["%1 %2: %3",["box","placeable"] select _isPl,_boxId,(_mine apply {_x select 2}) joinString ", "];
             };
         } forEach _boxIds;
 
@@ -304,6 +338,33 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
         };
     } forEach _boxRows;
 
+    //House Placeables (Config_Placeables.hpp): [house object, [id, type, virtual items, gear]]. Live ones while the owner is online
+    private _plRows = [format ["SELECT id, type, pos, inventory, gear FROM placeables WHERE pid='%1' ORDER BY id",_uid],2,true] call DB_fnc_asyncCall;
+    if !(_plRows isEqualType []) then {_plRows = [];};
+    private _placeables = [];
+    {
+        _x params ["_id","_type","_pos","_inv","_gear"];
+        _pos = [_pos] call _fnc_pos;
+        if !(_pos isEqualTo []) then {
+            if (_id isEqualType "") then {_id = parseNumber _id;};
+            private _house = nearestObject [_pos,"House"];
+            private _live = objNull;
+            {if (((_x getVariable ["life_placeable",[]]) param [0,-2]) isEqualTo _id) exitWith {_live = _x;};} forEach (_house getVariable ["placeables",[]]);
+            private _hasGear = (getNumber (missionConfigFile >> "Placeables" >> "Objects" >> _type >> "gearStorage")) isEqualTo 1;
+            private _vItems = [];
+            private _gearOut = [];
+            if (isNull _live) then {
+                _vItems = ([_inv] call _fnc_array) param [0,[]];
+                if (_hasGear) then {_gearOut = [_gear] call _fnc_array;};
+            } else {
+                _vItems = (_live getVariable ["Trunk",[[],0]]) param [0,[]];
+                if (_hasGear) then {_gearOut = [getItemCargo _live,getMagazineCargo _live,getWeaponCargo _live,getBackpackCargo _live];};
+            };
+            _vItems = _vItems select {_x isEqualType [] && {count _x >= 2} && {((_x select 1) isEqualType 0) && {(_x select 1) > 0}}};
+            _placeables pushBack [_house,[_id,_type,_vItems,_gearOut]];
+        };
+    } forEach _plRows;
+
     private _out = [];
     {
         _x params ["_id","_pos","_garage"];
@@ -312,7 +373,8 @@ if (_action in ["houses","houseItemsRemove","houseSell"]) exitWith {
         if (_garage isEqualType "") then {_garage = parseNumber _garage;};
         private _house = if (_pos isEqualTo []) then {objNull} else {nearestObject [_pos,"House"]};
         private _inHouse = (_boxes select {(_x select 0) isEqualTo _house}) apply {_x select 1};
-        _out pushBack [_id,if (isNull _house) then {""} else {typeOf _house},_pos,_garage isEqualTo 1,_inHouse];
+        private _plInHouse = (_placeables select {(_x select 0) isEqualTo _house}) apply {_x select 1};
+        _out pushBack [_id,if (isNull _house) then {""} else {typeOf _house},_pos,_garage isEqualTo 1,_inHouse,_plInHouse];
     } forEach _houseRows;
 
     ["houses",_uid,_flag,_out,true] remoteExecCall ["life_fnc_adminPanelData",owner _admin];

@@ -9,17 +9,24 @@
 private ["_vehicle","_veh_data"];
 if (dialog) exitWith {};
 _vehicle = [_this,0,objNull,[objNull]] call BIS_fnc_param;
-if (isNull _vehicle || !(_vehicle isKindOf "Car" || _vehicle isKindOf "Air" || _vehicle isKindOf "Ship" || _vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F")) exitWith {}; //Either a null or invalid vehicle type.
+private _isPlaceable = !((_vehicle getVariable ["life_placeable",[]]) isEqualTo []); //House Placeables (Config_Placeables.hpp storage)
+if (isNull _vehicle || !(_isPlaceable || _vehicle isKindOf "Car" || _vehicle isKindOf "Air" || _vehicle isKindOf "Ship" || _vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F")) exitWith {}; //Either a null or invalid vehicle type.
 if ((_vehicle getVariable ["trunk_in_use",false])) exitWith {hint localize "STR_MISC_VehInvUse"};
 _vehicle setVariable ["trunk_in_use",true,true];
 _vehicle setVariable ["trunk_in_use_by",player,true];
 if (!createDialog "TrunkMenu") exitWith {hint localize "STR_MISC_DialogError";}; //Couldn't create the menu?
 disableSerialization;
 
-if (_vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F") then {
-    ctrlSetText[3501,format [(localize "STR_MISC_HouseStorage")+ " - %1",getText(configFile >> "CfgVehicles" >> (typeOf _vehicle) >> "displayName")]];
+if (_isPlaceable) then {
+    private _name = getText (missionConfigFile >> "Placeables" >> "Objects" >> ((_vehicle getVariable "life_placeable") select 1) >> "displayName");
+    if (isLocalized _name) then {_name = localize _name;};
+    ctrlSetText[3501,format [(localize "STR_MISC_HouseStorage")+ " - %1",_name]];
 } else {
-    ctrlSetText[3501,format [(localize "STR_MISC_VehStorage")+ " - %1",getText(configFile >> "CfgVehicles" >> (typeOf _vehicle) >> "displayName")]];
+    if (_vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F") then {
+        ctrlSetText[3501,format [(localize "STR_MISC_HouseStorage")+ " - %1",getText(configFile >> "CfgVehicles" >> (typeOf _vehicle) >> "displayName")]];
+    } else {
+        ctrlSetText[3501,format [(localize "STR_MISC_VehStorage")+ " - %1",getText(configFile >> "CfgVehicles" >> (typeOf _vehicle) >> "displayName")]];
+    };
 };
 
 _veh_data = [_vehicle] call life_fnc_vehicleWeight;
@@ -33,6 +40,10 @@ life_trunk_vehicle = _vehicle;
 _vehicle spawn {
     waitUntil {isNull (findDisplay 3500)};
     _this setVariable ["trunk_in_use",false,true];
+    //House Placeables: save their storage (fn_placeableSave.sqf)
+    if !((_this getVariable ["life_placeable",[]]) isEqualTo []) exitWith {
+        [_this] remoteExecCall ["TON_fnc_placeableSave",RSERV];
+    };
     if (_this isKindOf "Box_IND_Grenades_F" || _this isKindOf "B_supplyCrate_F") then {
 
         if (life_HC_isActive) then {

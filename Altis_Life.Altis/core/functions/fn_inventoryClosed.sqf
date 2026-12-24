@@ -14,6 +14,11 @@ params [
     ["_container", objNull, [objNull]]
 ];
 if (isNull _container) exitWith {};
+//House Placeables with gear storage: save it (fn_placeableSave.sqf)
+if !((_container getVariable ["life_placeable",[]]) isEqualTo []) exitWith {
+    [_container] remoteExecCall ["TON_fnc_placeableSave", RSERV];
+    [3] call SOCK_fnc_updatePartial;
+};
 
 if ((typeOf _container) in ["Box_IND_Grenades_F", "B_supplyCrate_F"]) exitWith {
     if (life_HC_isActive) then {

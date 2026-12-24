@@ -214,6 +214,31 @@ CREATE TABLE IF NOT EXISTS `containers` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `placeables` (House Placeables: objects placed inside houses, e.g. the workbench)
+-- inventory = virtual item storage, gear = gear storage (only for types with gearStorage = 1). Config_Placeables.hpp
+--
+
+CREATE TABLE IF NOT EXISTS `placeables` (
+    `id`          INT NOT NULL AUTO_INCREMENT,
+    `pid`         VARCHAR(17) NOT NULL,
+    `type`        VARCHAR(32) NOT NULL,
+    `pos`         VARCHAR(64) NOT NULL,
+    `dir`         VARCHAR(128) NOT NULL,
+    `data`        TEXT NOT NULL,
+    `inventory`   TEXT DEFAULT NULL,
+    `gear`        TEXT DEFAULT NULL,
+    `insert_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`id`),
+    INDEX `fkIdx_players_placeables` (`pid`),
+    CONSTRAINT `FK_players_placeables` FOREIGN KEY `fkIdx_players_placeables` (`pid`)
+      REFERENCES `players` (`pid`)
+      ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `wanted`
 -- Needed for extDB latest update on git
 --

@@ -119,6 +119,13 @@ class CfgFunctions {
             class updateHouseTrunk {};
             class houseCleanup {};
             class houseGarage {};
+            class placeableAdd {};
+            class placeableCleanup {};
+            class placeableFetch {};
+            class placeableHouseClear {};
+            class placeableHouseSold {};
+            class placeableRemove {};
+            class placeableSave {};
         };
 
         class Gangs {

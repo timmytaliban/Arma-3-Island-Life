@@ -36,6 +36,7 @@ if (_action) then {
     } else {
         [_house] remoteExecCall ["TON_fnc_sellHouse",RSERV];
     };
+    [_house] remoteExec ["TON_fnc_placeableHouseSold",RSERV]; //House Placeables in it: deleted, like the storage boxes
 
     _house setVariable ["locked",false,true];
     deleteMarkerLocal format ["house_%1",_house getVariable "uid"];

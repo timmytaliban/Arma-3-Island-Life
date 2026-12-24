@@ -134,6 +134,14 @@ class Life_Client_Core {
         class cpResult {};
     };
 
+    class Placeables {
+        file = "core\placeables";
+        class placeable {};
+        class placeableMenu {};
+        class placeableResult {};
+        class workbenchUse {};
+    };
+
     class Planting {
         file = "core\planting";
         class plantBurnFx {};

@@ -84,3 +84,6 @@ _return = [];
 } forEach _houses;
 
 missionNamespace setVariable [format ["houses_%1",_uid],_return];
+
+//House Placeables (fn_placeableFetch.sqf): their saved placeables, like the boxes above
+[_uid] call TON_fnc_placeableFetch;

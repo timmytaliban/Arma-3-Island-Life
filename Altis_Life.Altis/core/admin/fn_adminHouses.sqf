@@ -7,12 +7,13 @@
     the selected player (online or offline). Houses are civilian only, so the
     side dropdown doesn't change it. Two views:
 
-      Houses - every house they own (name, grid, garage, number of storage boxes), and a map
+      Houses - every house they own (name, grid, garage, number of storage boxes and placeables), and a map
                showing the selected one. Info: open it. Force Sale: sell it for them (house,
                garage and the virtual items in its storage are paid into their bank).
                Delete: the same, but nothing is paid. Both ask to confirm.
 
-      Info   - that house's storage boxes and what's in each. The button at the top
+      Info   - that house's storage boxes and House Placeables (Config_Placeables.hpp, after the
+               boxes) and what's in each. The button at the top
                switches between Virtual Items and Arma Gear (weapons, magazines,
                items, backpacks). Items have icons and tick boxes (double-click).
                Enter an amount and press Remove Items: up to that many of each
@@ -190,11 +191,13 @@ switch (_mode) do {
         private _amount = floor (parseNumber _text);
         if (_amount <= 0) exitWith {hint localize "STR_NOTF_notNumberFormat";};
 
-        //"boxId|kind|class" -> [box id, "v" or 0-3, class]
+        //"boxId|kind|class" -> [box id, "v" or 0-3, class, false]; House Placeables "p<id>|kind|class" -> [id, kind, class, true]
         private _picks = life_sa_houseChecked apply {
             private _parts = _x splitString "|";
             private _kind = _parts select 1;
-            [parseNumber (_parts select 0),[parseNumber _kind,"v"] select (_kind isEqualTo "v"),(_parts select [2]) joinString "|"]
+            private _store = _parts select 0;
+            private _isPl = (_store select [0,1]) isEqualTo "p";
+            [parseNumber ([_store,_store select [1]] select _isPl),[parseNumber _kind,"v"] select (_kind isEqualTo "v"),(_parts select [2]) joinString "|",_isPl]
         };
         [player,life_sa_selected,"civ","houseItemsRemove",[_picks,_amount]] remoteExec ["TON_fnc_adminPlayerEdit",RSERV];
     };
@@ -207,12 +210,13 @@ switch (_mode) do {
             [format ["- %1 (%2) -",localize "STR_SA_ManageHouses",count life_sa_houseData],BLUE] call _fnc_row;
             if (life_sa_houseData isEqualTo []) exitWith {[localize "STR_SA_HouseNone",GREY] call _fnc_row;};
             {
-                _x params ["_hId","_hClass","_pos","_garage","_boxes"];
+                _x params ["_hId","_hClass","_pos","_garage","_boxes",["_placeables",[]]];
                 private _hName = getText (configFile >> "CfgVehicles" >> _hClass >> "displayName");
                 if (_hName isEqualTo "") then {_hName = localize "STR_SA_House";};
                 private _grid = if (count _pos >= 2) then {mapGridPosition _pos} else {"?"};
-                private _index = [format ["%1  |  %2 %3  |  %4 %5  |  %6 %7",_hName,localize "STR_SA_Grid",_grid,
-                    localize "STR_SA_HouseGarage",localize (["STR_Global_No","STR_Global_Yes"] select _garage),localize "STR_SA_HouseBoxes",count _boxes],
+                private _index = [format ["%1  |  %2 %3  |  %4 %5  |  %6 %7  |  %8 %9",_hName,localize "STR_SA_Grid",_grid,
+                    localize "STR_SA_HouseGarage",localize (["STR_Global_No","STR_Global_Yes"] select _garage),localize "STR_SA_HouseBoxes",count _boxes,
+                    localize "STR_SA_HousePlaceables",count _placeables],
                     [1,0.8,0.3,1],format ["h:%1",_hId]] call _fnc_row;
                 if (_hId isEqualTo life_sa_houseId) then {_list lbSetCurSel _index;};
             } forEach life_sa_houseData;
@@ -228,21 +232,41 @@ switch (_mode) do {
         //--- Info view: the house picked
         private _house = life_sa_houseData param [life_sa_houseData findIf {(_x select 0) isEqualTo life_sa_houseId},[]];
         if (_house isEqualTo []) exitWith {[localize "STR_SA_HouseGone",GREY] call _fnc_row;}; //Sold meanwhile
-        _house params ["_hId","_hClass","_pos","_garage","_boxes"];
+        _house params ["_hId","_hClass","_pos","_garage","_boxes",["_placeables",[]]];
         private _hName = getText (configFile >> "CfgVehicles" >> _hClass >> "displayName");
         if (_hName isEqualTo "") then {_hName = localize "STR_SA_House";};
         [format ["%1  |  %2 %3",_hName,localize "STR_SA_Grid",if (count _pos >= 2) then {mapGridPosition _pos} else {"?"}],[1,0.8,0.3,1]] call _fnc_row;
-        if (_boxes isEqualTo []) exitWith {[format ["      %1",localize "STR_SA_HouseNoBoxes"],GREY] call _fnc_row;};
+        if (_boxes isEqualTo [] && {_placeables isEqualTo []}) exitWith {[format ["      %1",localize "STR_SA_HouseNoBoxes"],GREY] call _fnc_row;};
 
-        //Keep only ticks for items that are still there
-        private _present = [];
-        {
+        //Storage boxes, then House Placeables (Config_Placeables.hpp): [tick key prefix, name, icon, virtual items, gear, holds gear]
+        //Placeables' prefix starts with "p" (their ids are separate from the boxes')
+        private _stores = _boxes apply {
             _x params ["_bId","_bClass","_vItems",["_gear",[]]];
             //Storage box name: the virtual item it was placed from
             private _bItem = ["storagesmall","storagebig"] select (_bClass isEqualTo "B_supplyCrate_F");
             private _bName = M_CONFIG(getText,"VirtualItems",_bItem,"displayName");
             if (isLocalized _bName) then {_bName = localize _bName;};
-            [format ["      %1 (id %2)",_bName,_bId],BLUE,"",M_CONFIG(getText,"VirtualItems",_bItem,"icon")] call _fnc_row;
+            [str _bId,format ["%1 (id %2)",_bName,_bId],M_CONFIG(getText,"VirtualItems",_bItem,"icon"),_vItems,_gear,true]
+        };
+        {
+            _x params ["_pId","_pType","_vItems",["_gear",[]]];
+            private _pCfg = missionConfigFile >> "Placeables" >> "Objects" >> _pType;
+            private _pName = getText (_pCfg >> "displayName");
+            if (isLocalized _pName) then {_pName = localize _pName;};
+            if (_pName isEqualTo "") then {_pName = _pType;};
+            private _pItem = getText (_pCfg >> "item");
+            private _info = if (getNumber (_pCfg >> "storage") > 0) then {""} else {format [" - %1",localize "STR_SA_HouseNoStorage"]};
+            _stores pushBack ["p" + str _pId,format ["%1 (%2, id %3)%4",_pName,localize "STR_SA_HousePlaceable",_pId,_info],
+                M_CONFIG(getText,"VirtualItems",_pItem,"icon"),_vItems,_gear,(getNumber (_pCfg >> "gearStorage")) isEqualTo 1];
+        } forEach _placeables;
+
+        //Keep only ticks for items that are still there
+        private _present = [];
+        {
+            _x params ["_bId","_sName","_sIcon","_vItems","_gear","_holdsGear"];
+            [format ["      %1",_sName],BLUE,"",_sIcon] call _fnc_row;
+            //Placeables that hold no gear: say so in the Arma Gear view
+            private _noGear = !_holdsGear && {life_sa_houseShow isEqualTo "gear"};
 
             //[sort key, name, amount, icon, tick key]
             private _rows = [];
@@ -255,6 +279,7 @@ switch (_mode) do {
                     _rows pushBack [toLower _n,_n,_qty,M_CONFIG(getText,"VirtualItems",_class,"icon"),format ["%1|v|%2",_bId,_class]];
                 } forEach _vItems;
             } else {
+                if (_noGear) exitWith {};
                 //Gear: [[classes],[counts]] for items, magazines, weapons, backpacks
                 {
                     private _kind = _forEachIndex;
@@ -270,14 +295,14 @@ switch (_mode) do {
             };
             _rows sort true;
 
-            if (_rows isEqualTo []) then {[format ["            %1",localize "STR_SA_HouseBoxEmpty"],GREY] call _fnc_row;};
+            if (_rows isEqualTo []) then {[format ["            %1",localize (["STR_SA_HouseBoxEmpty","STR_SA_HouseNoGear"] select _noGear)],GREY] call _fnc_row;};
             {
                 _x params ["","_n","_qty","_icon","_key"];
                 _present pushBack _key;
                 private _index = [format ["            %1 [x%2]",_n,_qty],[0.85,0.85,0.85,1],"t:" + _key,_icon] call _fnc_row;
                 _list lbSetPictureRight [_index,[TICK_OFF,TICK_ON] select (_key in life_sa_houseChecked)];
             } forEach _rows;
-        } forEach _boxes;
+        } forEach _stores;
         life_sa_houseChecked = life_sa_houseChecked select {_x in _present};
     };
 };

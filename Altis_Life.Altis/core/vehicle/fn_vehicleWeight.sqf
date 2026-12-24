@@ -11,7 +11,13 @@ if (isNull _vehicle) exitWith {};
 
 _weight = -1;
 _used = (_vehicle getVariable "Trunk") select 1;
-_weight = [(typeOf _vehicle)] call life_fnc_vehicleWeightCfg;
+_weight = if ((_vehicle getVariable ["life_placeable",[]]) isEqualTo []) then {
+    [(typeOf _vehicle)] call life_fnc_vehicleWeightCfg
+} else {
+    //House Placeables: their own storage (Config_Placeables.hpp storage; 0 = none)
+    private _space = getNumber (missionConfigFile >> "Placeables" >> "Objects" >> ((_vehicle getVariable "life_placeable") select 1) >> "storage");
+    [_space,-1] select (_space <= 0)
+};
 
 if (isNil "_used") then {_used = 0};
 [_weight,_used];

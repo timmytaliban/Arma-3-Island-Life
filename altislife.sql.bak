@@ -214,6 +214,30 @@ CREATE TABLE IF NOT EXISTS `containers` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `placeables` (House Placeables: objects placed inside houses, e.g. the workbench)
+--
+
+CREATE TABLE IF NOT EXISTS `placeables` (
+    `id`          INT NOT NULL AUTO_INCREMENT,
+    `pid`         VARCHAR(17) NOT NULL,
+    `type`        VARCHAR(32) NOT NULL,
+    `pos`         VARCHAR(64) NOT NULL,
+    `dir`         VARCHAR(128) NOT NULL,
+    `data`        TEXT NOT NULL,
+    `inventory`   TEXT DEFAULT NULL,
+    `gear`        TEXT DEFAULT NULL,
+    `insert_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`id`),
+    INDEX `fkIdx_players_placeables` (`pid`),
+    CONSTRAINT `FK_players_placeables` FOREIGN KEY `fkIdx_players_placeables` (`pid`)
+      REFERENCES `players` (`pid`)
+      ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `wanted`
 -- Needed for extDB latest update on git
 --
@@ -228,6 +252,26 @@ CREATE TABLE IF NOT EXISTS `wanted` (
     
     PRIMARY KEY (`wantedID`),
     CONSTRAINT `FK_players_wanted` FOREIGN KEY `fkIdx_players_wanted` (`wantedID`)
+      REFERENCES `players` (`pid`)
+      ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin_jail`
+-- Admin menu Jail: who's in admin jail and until when (survives leaving and server restarts)
+--
+
+CREATE TABLE IF NOT EXISTS `admin_jail` (
+    `pid`          VARCHAR(17) NOT NULL,
+    `release_at`   DATETIME NOT NULL,
+    `reason`       VARCHAR(128) NOT NULL DEFAULT '',
+    `admin_name`   VARCHAR(32) NOT NULL DEFAULT '',
+    `insert_time`  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`pid`),
+    CONSTRAINT `FK_players_admin_jail` FOREIGN KEY `fkIdx_players_admin_jail` (`pid`)
       REFERENCES `players` (`pid`)
       ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

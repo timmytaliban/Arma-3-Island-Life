@@ -50,3 +50,4 @@ private _containers = nearestObjects[_unit,["WeaponHolderSimulated"],5];
 deleteVehicle _unit;
 
 [_uid] spawn TON_fnc_houseCleanup;
+[_uid] spawn TON_fnc_placeableCleanup; //House Placeables: out of the world until they join again

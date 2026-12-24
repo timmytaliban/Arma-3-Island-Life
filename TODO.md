@@ -28,3 +28,14 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] First picks to adjust: grow / rot / harvest times, harvest amounts, seed prices ($1000 / $2000 / $1500 at the Drug Dealer), exclusion zones (civ spawns, police HQs, jail; now in `Config_Master.hpp`), spacing (2 m apart, 6 within 15 m), police reward share (25%).
 - [ ] Seed icons reuse the drug icons. Add seed icons.
 - [ ] Plants aren't saved: a restart clears them. Say if they should persist.
+
+## House Placeables
+- [x] Database: the `placeables` table (with the storage columns) is in `altislife.sql`.
+- [ ] **Placeables - Testing**: place the workbench (preview follows your view, Q / E rotate, Space, Backspace), outside the house / someone else's house / limits refused (item kept), Use (placeholder message), Pick Up, relog (it comes back), leaving (it disappears), selling the house and admin Force Sale / Delete (it's deleted).
+- [ ] Workbench: $7,500 at the General Market (sell $3,750), weight 10, uses the toolkit icon. Adjust in `Config_vItems.hpp`.
+- [ ] Limits: no limit per house, but only one of each type (one workbench, ...).
+- [ ] Headless client: placeables are loaded by the server's `fn_fetchPlayerHouses.sqf` only. If the HC ever handles logins, hook `TON_fnc_placeableFetch` there too.
+- [ ] Crafting: the workbench's Use is a placeholder (`core/placeables/fn_workbenchUse.sqf`). Hook the crafting system in there (or change `onUse`).
+- [ ] **Placeable storage - Testing**: workbench (100 storage): Storage button and the T key open it, items stay after a relog, the house locked blocks people without keys, Pick Up refused until empty, police Search takes illegal items. Gear (`gearStorage = 1`): untested, uncomment the ammo crate example in `Config_Placeables.hpp` and add a `placeable_ammocrate` item to try it.
+- [ ] Placeable storage is separate from the house's storage box limit and is lost when the house is sold (like boxes).
+- [ ] **Admin Manage Houses - Testing (placeables)**: the house list shows the placeable count, Info lists each placeable after the boxes with its storage (Virtual Items / Arma Gear), Remove Items works on them (owner online and offline), Force Sale pays for the virtual items in them.

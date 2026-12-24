@@ -255,6 +255,7 @@ class Life_Settings {
 #include "Config_ESMS.hpp"
 #include "Config_Checkpoints.hpp"
 #include "Config_Planting.hpp"
+#include "Config_Placeables.hpp"
 #include "Config_Weapons.hpp"
 #include "Config_Gather.hpp"
 #include "Config_SpawnPoints.hpp"

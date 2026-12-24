@@ -51,3 +51,6 @@ if (count _data isEqualTo 0) then {_veh setVariable ["Trunk",[[],0],true]; _data
         };
     };
 } forEach _data;
+
+//Item Info panel (trunk.hpp): nothing selected after the lists are refilled
+[_tInv,-1] call life_fnc_itemInfo;

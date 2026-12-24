@@ -11,13 +11,14 @@
     and list boxes whose lbData is the VirtualItems class name. Used by:
         - Player menu (player_inv.hpp)  - item list 2005
         - Virtual shop (shop_items.hpp) - shop list 2401, player list 2402
+        - Trunk / storage menu (trunk.hpp) - storage list 3502, player list 3503
 
     PARAMETERS:
         0: CONTROL - The list box (as passed by onLBSelChanged)
         1: NUMBER  - Selected index (-1 resets the panel)
 
     Called by the lists' onLBSelChanged events, and with index -1 by
-    fn_p_updateMenu.sqf / fn_virt_update.sqf to reset the panel after the
+    fn_p_updateMenu.sqf / fn_virt_update.sqf / fn_vehInventory.sqf to reset the panel after the
     lists are refreshed.
 */
 disableSerialization;
