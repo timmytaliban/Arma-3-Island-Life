@@ -63,3 +63,4 @@ if (life_interrupted) exitWith {life_interrupted = false; titleText[localize "ST
 life_action_inUse = false;
 _house animateSource [format ["Door_%1_source", _door], 1];
 _house setVariable [format ["bis_disabled_Door_%1",_door],0,true]; //Unlock the door.
+[player,"door",_house] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs

@@ -96,6 +96,7 @@ if (life_boltcutter_uses >= 5) then {
 
 _building setVariable [format ["bis_disabled_Door_%1",_door],0,true]; //Unlock the door.
 _building setVariable ["locked",false,true];
+if (playerSide isEqualTo west) then {[player,"door",_building] remoteExecCall ["TON_fnc_policeLog",RSERV];}; //Police Logs
 
 if (life_HC_isActive) then {
     [getPlayerUID player,profileName,"459"] remoteExecCall ["HC_fnc_wantedAdd",HC_Life];

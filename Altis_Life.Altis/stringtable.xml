@@ -2584,6 +2584,72 @@
         <Key ID="STR_Evi_Vault">
             <Original>Evidence Vault</Original>
         </Key>
+        <Key ID="STR_Police_Cmd_Logs">
+            <Original>Police Logs</Original>
+        </Key>
+        <Key ID="STR_PLog_Search_Tip">
+            <Original>Search: officer, action, target, details, Steam ID or grid</Original>
+        </Key>
+        <Key ID="STR_PLog_Grid">
+            <Original>Grid:</Original>
+        </Key>
+        <Key ID="STR_PLog_Owner">
+            <Original>%1 (owner: %2)</Original>
+        </Key>
+        <Key ID="STR_PLog_Nothing">
+            <Original>Nothing illegal found</Original>
+        </Key>
+        <Key ID="STR_PLog_Ground">
+            <Original>Ground</Original>
+        </Key>
+        <Key ID="STR_PLog_ticket">
+            <Original>Issued a ticket</Original>
+        </Key>
+        <Key ID="STR_PLog_ticketPaid">
+            <Original>Ticket paid</Original>
+        </Key>
+        <Key ID="STR_PLog_ticketRefused">
+            <Original>Ticket refused</Original>
+        </Key>
+        <Key ID="STR_PLog_arrest">
+            <Original>Arrested</Original>
+        </Key>
+        <Key ID="STR_PLog_searchPerson">
+            <Original>Searched a person</Original>
+        </Key>
+        <Key ID="STR_PLog_searchVehicle">
+            <Original>Searched a vehicle</Original>
+        </Key>
+        <Key ID="STR_PLog_searchStorage">
+            <Original>Searched a storage</Original>
+        </Key>
+        <Key ID="STR_PLog_searchHouse">
+            <Original>Searched a house</Original>
+        </Key>
+        <Key ID="STR_PLog_door">
+            <Original>Broke down a door</Original>
+        </Key>
+        <Key ID="STR_PLog_taze">
+            <Original>Tazed</Original>
+        </Key>
+        <Key ID="STR_PLog_restrain">
+            <Original>Restrained</Original>
+        </Key>
+        <Key ID="STR_PLog_release">
+            <Original>Unrestrained</Original>
+        </Key>
+        <Key ID="STR_PLog_checkpoint">
+            <Original>Built a checkpoint</Original>
+        </Key>
+        <Key ID="STR_PLog_checkpointRemove">
+            <Original>Removed checkpoint items</Original>
+        </Key>
+        <Key ID="STR_PLog_evidence">
+            <Original>Booked evidence</Original>
+        </Key>
+        <Key ID="STR_PLog_burn">
+            <Original>Burned a drug plant</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

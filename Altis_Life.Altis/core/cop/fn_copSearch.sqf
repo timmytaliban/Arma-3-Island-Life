@@ -15,6 +15,7 @@ params [
 ];
 
 if (isNull _civ) exitWith {};
+[player,"searchPerson",_civ,_invs] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs
 
 _illegal = 0;
 _inv = "";

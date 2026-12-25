@@ -19,4 +19,5 @@ if (!isPlayer _unit) exitWith {};
 _unit setVariable ["playerSurrender",false,true];
 _unit setVariable ["restrained",true,true];
 [player] remoteExec ["life_fnc_restrain",_unit];
+[player,"restrain",_unit] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs
 [0,"STR_NOTF_Restrained",true,[_unit getVariable ["realname", name _unit], profileName]] remoteExecCall ["life_fnc_broadcast",west];

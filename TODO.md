@@ -50,6 +50,11 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] The queue isn't saved: a server restart empties it (nothing is lost, ingredients are only used when an item is made).
 - [ ] Old Tools / Ingredients columns were removed: a workbench that had items in them gets them back in its Inventory when its owner next joins (`fn_placeableFetch.sqf`). This can be removed once every workbench has loaded once.
 
+## Police Logs
+- [ ] **Police Logs - Testing**: do each action, then open Police Logs (admin menu, and Police Menu at rank 5+) and check the line: ticket (issued, paid, refused), arrest, search (person, vehicle, storage, house), break a door, taze, restrain / unrestrain, build and remove checkpoint items, book evidence (bag and interaction key), burn an illegal plant. Search box, Refresh, full details below. Rank 4 doesn't see the command.
+- [ ] Rank needed: `police_logs_rank` in `Config_Master.hpp` (5).
+- [ ] The last 500 lines are kept until the server restarts; the server RPT keeps them all (`[POLICE LOG]`). Not in the database.
+
 ## Evidence Vault
 - [ ] **Evidence Bag - Testing** (police, sold in the police item shop): use it looking at the ground, an unlocked and a locked vehicle, a storage box, a workbench. vItems: tick, change amounts, Seize; the rest stays. Gear: a weapon with attachments and a half-used magazine, a full backpack: all arrive in the vault as they were, and what wasn't ticked is still there. Vault: T key = virtual items, inventory key = gear (gear refused for police; the trunk too once `policeTrunk = 0`). A civilian can't use the bag. Two officers seizing the same thing: only one gets it.
 - [ ] **Evidence - Rewards, searches, bags**: Seize an illegal virtual item with an Evidence Bag: money in the bank. Seize one with the interaction key, and search a vehicle, a storage and a person: the items appear in the vault (if someone has it open: after they close it). Gear: a backpack / vest / uniform with things in it lists them indented under it; seize one thing out of it, then the whole backpack.

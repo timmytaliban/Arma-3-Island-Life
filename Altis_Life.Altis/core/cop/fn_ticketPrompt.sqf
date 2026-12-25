@@ -27,5 +27,6 @@ CONTROL(2600,2601) ctrlSetStructuredText parseText format ["<t align='center'><t
     if (isNull (findDisplay 2600) && !life_ticket_paid) then {
         [0,"STR_Cop_Ticket_Refuse",true,[profileName]] remoteExecCall ["life_fnc_broadcast",west];
         [1,"STR_Cop_Ticket_Refuse",true,[profileName]] remoteExecCall ["life_fnc_broadcast",life_ticket_cop];
+        [life_ticket_cop,"ticketRefused",player,format ["$%1",[life_ticket_val] call life_fnc_numberText]] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs
     };
 };

@@ -106,3 +106,4 @@ publicVariable "life_cp_objects";
 private _price = getNumber (_itemCfg >> "price") max 0;
 [true,_price,"STR_CP_Placed",_name] remoteExecCall ["life_fnc_cpResult",_owner];
 diag_log format ["[CHECKPOINT] %1 (%2) placed %3 (%4) at %5 for $%6",_ownerName,_uid,_name,_class,mapGridPosition _obj,_price];
+[_unit,"checkpoint","","",_name] call TON_fnc_policeLogWrite;

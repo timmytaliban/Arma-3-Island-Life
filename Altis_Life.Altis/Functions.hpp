@@ -180,6 +180,8 @@ class Life_Client_Core {
         class policeRevokeList {};
         class policeRevokeClient {};
         class policePatrol {};
+        class policeLogs {};
+        class policeLogList {};
     };
 
     class Civilian {

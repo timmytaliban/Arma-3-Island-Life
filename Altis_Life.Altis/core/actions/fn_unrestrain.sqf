@@ -16,5 +16,6 @@ _unit setVariable ["transporting",false,true];
 _unit setVariable ["ziptied",false,true];
 _unit setVariable ["restrainedDown",false,true];
 detach _unit;
+if (playerSide isEqualTo west) then {[player,"release",_unit] remoteExecCall ["TON_fnc_policeLog",RSERV];}; //Police Logs
 
 [0,"STR_NOTF_Unrestrain",true,[_unit getVariable ["realname",name _unit], profileName]] remoteExecCall ["life_fnc_broadcast",west];

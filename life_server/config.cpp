@@ -87,6 +87,9 @@ class CfgFunctions {
             class adminHeal {};
             class policeDatabase {};
             class policeRevoke {};
+            class policeLog {};
+            class policeLogRequest {};
+            class policeLogWrite {};
             class vehicleCreate {};
             class spawnVehicle {};
             class getVehicles {};

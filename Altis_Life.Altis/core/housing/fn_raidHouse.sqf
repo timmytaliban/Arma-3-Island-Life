@@ -54,18 +54,21 @@ life_action_inUse = false;
 _houseInvData = (_houseInv select 0);
 _houseInvVal = (_houseInv select 1);
 _value = 0;
+private _taken = []; //For the Police Logs
 {
     _var = _x select 0;
     _val = _x select 1;
 
     if (ITEM_ILLEGAL(_var) isEqualTo 1) then {
         if (!(ITEM_SELLPRICE(_var) isEqualTo -1)) then {
+            _taken pushBack [_var,_val];
             _houseInvData deleteAt _forEachIndex;
             _houseInvVal = _houseInvVal - (([_var] call life_fnc_itemWeight) * _val);
             _value = _value + (_val * ITEM_SELLPRICE(_var));
         };
     };
 } forEach (_houseInv select 0);
+[player,"searchHouse",_house,_taken] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs
 
 if (_value > 0) then {
     [0,"STR_House_Raid_Successful",true,[[_value] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",RCLIENT];

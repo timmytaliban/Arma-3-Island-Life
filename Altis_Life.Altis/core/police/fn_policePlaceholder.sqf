@@ -17,7 +17,7 @@ params [["_mode","overview",[""]],["_name","",[""]]];
 
 private _display = findDisplay 9950;
 if (isNull _display) exitWith {};
-if (life_police_dbMode || life_police_rvMode || life_police_patrolMode || life_police_esmsMode) then {["info"] call life_fnc_policeSetPanel;}; //Any other command closes the open panel (Database, Revoke License, Patrol Missions, Emergency Status)
+if (life_police_dbMode || life_police_rvMode || life_police_patrolMode || life_police_esmsMode || life_police_logsMode) then {["info"] call life_fnc_policeSetPanel;}; //Any other command closes the open panel (Database, Revoke License, Patrol Missions, Emergency Status, Police Logs)
 private _panel = _display displayCtrl 9953;
 private _header = _display displayCtrl 9952;
 

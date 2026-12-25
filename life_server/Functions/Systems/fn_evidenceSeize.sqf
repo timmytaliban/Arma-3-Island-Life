@@ -47,6 +47,8 @@ _picks = _picks select {
     _x isEqualType [] && {count _x isEqualTo 4} && {(_x select 3) isEqualType ""} && {(_x select 0) in _kinds} && {(_x select 1) isEqualType ""} && {(_x select 2) isEqualType 0} && {(_x select 2) >= 1}
 };
 private _count = 0;
+private _taken = []; //[[class, amount], ...] for the Police Logs
+private _from = if (_kind isEqualTo "ground") then {localize "STR_PLog_Ground"} else {_sources select 0};
 
 if (_tab isEqualTo "v") exitWith {
     //Someone has a virtual inventory open: that menu changes it on their side
@@ -87,6 +89,7 @@ if (_tab isEqualTo "v") exitWith {
         if (_got > 0) then {
             _vaultInv = [_vaultInv,_class,_got] call life_fnc_craftList;
             _count = _count + _got;
+            _taken = [_taken,_class,_got] call life_fnc_craftList;
             if ((getNumber (missionConfigFile >> "VirtualItems" >> _class >> "illegal")) isEqualTo 1) then {_illegal pushBack [_class,_got];};
         };
     } forEach _picks;
@@ -119,6 +122,7 @@ if (_tab isEqualTo "v") exitWith {
         if (isText (_cfg >> "processedItem")) then {_cfg = missionConfigFile >> "VirtualItems" >> (getText (_cfg >> "processedItem"));};
         _reward = _reward + (round (_got * ((getNumber (_cfg >> "sellPrice")) max 0) / 2));
     } forEach _illegal;
+    [_unit,"evidence",_from,_taken] call TON_fnc_policeLogWrite;
     [true,["STR_Evi_Seized","STR_Evi_SeizedReward"] select (_reward > 0),_count,_reward] call _fnc_answer;
 };
 
@@ -242,4 +246,8 @@ if (_count < 1) exitWith {[false,"STR_Evi_Gone"] call _fnc_answer;};
     };
 } forEach _changed;
 [_vault,_seized] call _fnc_put;
+{
+    {_taken = [_taken,_x select 0,1] call life_fnc_craftList;} forEach _x;
+} forEach _seized;
+[_unit,"evidence",_from,_taken] call TON_fnc_policeLogWrite;
 [true,"STR_Evi_Seized",_count] call _fnc_answer;

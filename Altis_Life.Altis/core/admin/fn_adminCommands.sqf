@@ -64,6 +64,7 @@
         ["STR_Admin_Debug",       3, "[] call life_fnc_adminDebugCon;", ""],
         ["STR_Admin_KillLogs",    1, "[""toggle""] call life_fnc_adminKillLogs;", "life_admin_killLogsMode"],
         ["STR_Admin_Licenses",    3, "[""toggle""] call life_fnc_adminLicenses;", PANEL_ON("licenses")],
+        ["STR_Police_Cmd_Logs",   1, "[""toggle"",true] call life_fnc_policeLogs;", "life_admin_policeLogsMode"],
         ["STR_Admin_PItems",      3, "[""toggle""] call life_fnc_adminPlayerItems;", PANEL_ON("items")],
         ["STR_Admin_VItems",      2, "[""toggle""] call life_fnc_adminSpawner;", PANEL_ON("spawner")],
         ["STR_Admin_Environment", 2, "[""toggle""] call life_fnc_adminEnvironment;", "life_admin_envMode"]

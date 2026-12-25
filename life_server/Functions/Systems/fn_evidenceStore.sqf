@@ -25,6 +25,7 @@ _items = _items select {
         && {isClass (missionConfigFile >> "VirtualItems" >> (_x select 0))}
 };
 if (_items isEqualTo []) exitWith {};
+[_unit,"evidence","",_items apply {[_x select 0,floor (_x select 1)]}] call TON_fnc_policeLogWrite;
 
 [_vault,_items] spawn {
     params ["_vault","_items"];

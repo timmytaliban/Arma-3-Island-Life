@@ -366,6 +366,52 @@ class KillsClose_Admin: AP_CloseBase {
     AP_CLOSE_POS
 };
 
+//--- Police Logs: search box, police actions (newest first), the selected line in full, Refresh (core\police\fn_policeLogs.sqf)
+class PoliceLogsSearch_Admin: AP_EditBase {
+    idc = 3042;
+    tooltip = "$STR_PLog_Search_Tip";
+    onKeyUp = "[""fill"",true] call life_fnc_policeLogs;";
+    AP_POS(0,0,1,0.03)
+};
+class PoliceLogsList_Admin: Life_RscListBox {
+    idc = 3043;
+    text = "";
+    sizeEx = 0.03;
+    onLBSelChanged = "[""select"",true] call life_fnc_policeLogs;";
+    AP_POS(0,0.035,1,0.33)
+};
+class PoliceLogsInfoBg_Admin: Life_RscText {
+    idc = 3044;
+    text = "";
+    colorBackground[] = {0,0,0,0.7};
+    AP_POS(0,0.37,1,0.128)
+};
+class PoliceLogsInfoGroup_Admin: Life_RscControlsGroup {
+    idc = 3045;
+    AP_POS(0,0.37,1,0.128)
+
+    class Controls {
+        class PoliceLogsInfo_Admin: Life_RscStructuredText {
+            idc = 3046;
+            text = "";
+            x = 0;
+            y = 0;
+            w = AP_W(0.925);
+            h = AP_H(0.125);
+        };
+    };
+};
+class PoliceLogsRefresh_Admin: AP_ButtonBase {
+    idc = 3047;
+    text = "$STR_Admin_LogsRefresh";
+    onButtonClick = "[""refresh"",true] call life_fnc_policeLogs;";
+    AP_POS(0,0.505,1,0.028)
+};
+class PoliceLogsClose_Admin: AP_CloseBase {
+    idc = 3048;
+    AP_CLOSE_POS
+};
+
 //--- Emergency Status: state, pick one, justification, Declare / End (core\esms\fn_esmsPanel.sqf)
 class EsmsInfo_Admin: AP_InfoBoxBase {
     idc = 3022;

@@ -88,3 +88,7 @@ if (!(_charge isEqualTo "") && {!(_uid isEqualTo "")}) then {
     };
 };
 diag_log format ["[PLANTING] Officer %1 (%2) burned %3's (%4) %5 at %6: reward $%7, charge %8",_who,getPlayerUID _unit,_name,_uid,_type,_grid,_reward,_charge];
+private _plantName = getText (_plantCfg >> "displayName");
+if (isLocalized _plantName) then {_plantName = localize _plantName;};
+if (_plantName isEqualTo "") then {_plantName = _type;};
+[_unit,"burn",format ["%1 (%2)",_name,_uid],format ["%1, $%2",_plantName,[_reward] call life_fnc_numberText]] call TON_fnc_policeLogWrite;

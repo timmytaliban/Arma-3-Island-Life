@@ -32,7 +32,8 @@ private _sections = [
         ["STR_Police_Cmd_Roster",    1, "[""roster""] call life_fnc_policePlaceholder;"],
         ["STR_Police_Cmd_Ticket",    1, "[""placeholder"",""STR_Police_Cmd_Ticket""] call life_fnc_policePlaceholder;"]
     ]],
-    ["STR_Police_Header_Command", [ //Empty for now (a section with no commands isn't shown)
+    ["STR_Police_Header_Command", [ //A section with no commands the cop can use isn't shown
+        ["STR_Police_Cmd_Logs",      LIFE_SETTINGS(getNumber,"police_logs_rank"), "[""toggle""] call life_fnc_policeLogs;"]
     ]]
 ];
 
@@ -54,7 +55,7 @@ lbClear _cmdList;
             if (isLocalized _name) then {_name = localize _name;};
             private _index = _cmdList lbAdd format ["   %1",_name];
             _cmdList lbSetData [_index,_code];
-            if ((life_police_dbMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Database"}) || {life_police_rvMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Revoke"}} || {life_police_patrolMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Patrol"}} || {life_police_esmsMode && {(_x select 0) isEqualTo "STR_ESMS_Command"}}) then {_cmdList lbSetColor [_index,[0,1,0,1]];}; //Green while open
+            if ((life_police_dbMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Database"}) || {life_police_rvMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Revoke"}} || {life_police_patrolMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Patrol"}} || {life_police_esmsMode && {(_x select 0) isEqualTo "STR_ESMS_Command"}} || {life_police_logsMode && {(_x select 0) isEqualTo "STR_Police_Cmd_Logs"}}) then {_cmdList lbSetColor [_index,[0,1,0,1]];}; //Green while open
         } forEach _available;
     };
 } forEach _sections;

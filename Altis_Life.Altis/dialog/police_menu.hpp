@@ -365,6 +365,65 @@ class life_police_menu {
             x = PM_X(0.5665);
         };
 
+        //---------- Police Logs (hidden until the Police Logs command is run): search box, list, the selected line in full, Refresh (fn_policeLogs.sqf) ----------
+        class LogsSearch: Life_RscEdit {
+            idc = 9991;
+            text = "";
+            tooltip = "$STR_PLog_Search_Tip";
+            onKeyUp = "[""fill"",false] call life_fnc_policeLogs;";
+            x = PM_X(0.3535);
+            y = PM_Y(0.245);
+            w = 0.418 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+        class LogsList: Life_RscListBox {
+            idc = 9992;
+            text = "";
+            sizeEx = 0.03;
+            onLBSelChanged = "[""select"",false] call life_fnc_policeLogs;";
+            x = PM_X(0.3535);
+            y = PM_Y(0.28);
+            w = 0.418 * safezoneW;
+            h = 0.3 * safezoneH;
+        };
+        class LogsInfoBg: Life_RscText {
+            idc = 9993;
+            text = "";
+            colorBackground[] = {0,0,0,0.4};
+            x = PM_X(0.3535);
+            y = PM_Y(0.585);
+            w = 0.418 * safezoneW;
+            h = 0.143 * safezoneH;
+        };
+        class LogsInfoGroup: Life_RscControlsGroup {
+            idc = 9994;
+            x = PM_X(0.3535);
+            y = PM_Y(0.585);
+            w = 0.418 * safezoneW;
+            h = 0.143 * safezoneH;
+
+            class Controls {
+                class LogsInfo: Life_RscStructuredText {
+                    idc = 9995;
+                    text = "";
+                    x = 0;
+                    y = 0;
+                    w = 0.4 * safezoneW;
+                    h = 0.14 * safezoneH;
+                };
+            };
+        };
+        class LogsRefresh: Life_RscButtonMenu {
+            idc = 9996;
+            text = "$STR_Admin_LogsRefresh";
+            colorBackground[] = PM_THEME_BG;
+            onButtonClick = "[""refresh"",false] call life_fnc_policeLogs;";
+            x = PM_X(0.3535);
+            y = PM_Y(0.735);
+            w = 0.418 * safezoneW;
+            h = 0.03 * safezoneH;
+        };
+
         //Shown only while one of those is open (fn_policeSetPanel.sqf)
         class PanelClose: Life_RscButtonMenu {
             idc = 9977;

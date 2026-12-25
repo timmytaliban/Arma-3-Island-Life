@@ -60,6 +60,7 @@ switch (_mode) do {
         [[_target]] call _fnc_delete;
         [true,0,"STR_CP_Removed",_name] remoteExecCall ["life_fnc_cpResult",owner _unit];
         diag_log format ["[CHECKPOINT] %1 (%2) removed %3 placed by %4",_unit getVariable ["realname",name _unit],getPlayerUID _unit,_name,_by];
+        [_unit,"checkpointRemove","","",_name] call TON_fnc_policeLogWrite;
     };
 
     case "area": {

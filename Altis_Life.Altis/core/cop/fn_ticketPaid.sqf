@@ -14,5 +14,6 @@ params [
 if (isNull _unit || {!(_unit isEqualTo life_ticket_unit)}) exitWith {}; //NO
 if (isNull _cop || {!(_cop isEqualTo player)}) exitWith {}; //Double NO
 
+[player,"ticketPaid",_unit,format ["$%1",[_value] call life_fnc_numberText]] remoteExecCall ["TON_fnc_policeLog",RSERV]; //Police Logs
 BANK = BANK + _value;
 [1] call SOCK_fnc_updatePartial;

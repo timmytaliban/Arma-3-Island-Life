@@ -16,6 +16,7 @@
                     "esp"      ESP (fn_adminEsp.sqf)
                     "logs"     Admin Logs (fn_adminLogs.sqf)
                     "kills"    Killfeed Logs (fn_adminKillLogs.sqf)
+                    "policelogs" Police Logs (core/police/fn_policeLogs.sqf)
                     "esms"     Emergency Status (core/esms/fn_esmsPanel.sqf)
                     "jail"     Jail the selected player (fn_adminJail.sqf)
                     "msg"      Admin Message (fn_adminMessage.sqf)
@@ -34,6 +35,7 @@ private _panels = [
     ["esp",      "STR_Admin_Esp",         [2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2995]],
     ["logs",     "STR_Admin_Logs",        [2996,2998,2999,3000,3001,3002]],
     ["kills",    "STR_Admin_KillLogs",    [3015,3016,3017,3018,3020,3021]],
+    ["policelogs","STR_Police_Cmd_Logs",  [3042,3043,3044,3045,3047,3048]],
     ["esms",     "STR_ESMS_Command",      [3022,3023,3024,3025,3026,3027,3028,3029,3030]],
     ["msg",      "STR_Admin_MsgCommand",  [3031,3032,3033,3034,3035,3036,3037,3038]],
     ["jail",     "STR_Admin_Jail",        [3005,3006,3007,3008,3009,3010,3011,3012,3013,3014]]
@@ -52,6 +54,7 @@ life_admin_envMode = _panel isEqualTo "env";
 life_admin_espMode = _panel isEqualTo "esp";
 life_admin_logsMode = _panel isEqualTo "logs";
 life_admin_killLogsMode = _panel isEqualTo "kills";
+life_admin_policeLogsMode = _panel isEqualTo "policelogs";
 life_admin_esmsMode = _panel isEqualTo "esms";
 if (!life_admin_esmsMode && {!life_police_esmsMode}) then {life_esms_panelOpen = false;};
 life_admin_jailMode = _panel isEqualTo "jail";

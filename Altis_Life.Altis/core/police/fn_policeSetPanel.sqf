@@ -12,6 +12,7 @@
                     "revoke"   Revoke License (fn_policeRevoke.sqf)
                     "patrol"   Patrol Missions (fn_policePatrol.sqf)
                     "esms"     Emergency Status (core/esms/fn_esmsPanel.sqf)
+                    "logs"     Police Logs (fn_policeLogs.sqf)
 */
 disableSerialization;
 params [["_panel","info",[""]]];
@@ -25,7 +26,8 @@ private _panels = [
     ["database", "STR_Police_Cmd_Database", 0.293, [9962,9963,9955,9956,9957,9958,9959,9960,9961,9977]],
     ["revoke",   "STR_Police_Cmd_Revoke",   0.293, [9970,9971,9972,9973,9974,9976,9977]],
     ["patrol",   "STR_Police_Cmd_Patrol",   0.418, [9980,9981,9982,9983,9984,9977]],
-    ["esms",     "STR_ESMS_Command",        0.418, [9985,9986,9987,9988,9989,9990,9977]]
+    ["esms",     "STR_ESMS_Command",        0.418, [9985,9986,9987,9988,9989,9990,9977]],
+    ["logs",     "STR_Police_Cmd_Logs",     0.418, [9991,9992,9993,9994,9996,9977]]
 ];
 private _index = _panels findIf {(_x select 0) isEqualTo _panel};
 if (_index < 0) then {_panel = "info"; _index = 0;};
@@ -49,6 +51,7 @@ life_police_dbMode = _panel isEqualTo "database";
 life_police_rvMode = _panel isEqualTo "revoke";
 life_police_patrolMode = _panel isEqualTo "patrol";
 life_police_esmsMode = _panel isEqualTo "esms";
+life_police_logsMode = _panel isEqualTo "logs";
 if !(life_police_esmsMode) then {life_esms_panelOpen = false;};
 
 [] call life_fnc_policeCommandList;
