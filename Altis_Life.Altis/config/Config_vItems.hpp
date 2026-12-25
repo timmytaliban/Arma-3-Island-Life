@@ -125,7 +125,7 @@ class VirtualShops {
         name = "STR_Shops_Cop";
         side = "cop";
         conditions = "";
-        items[] = { "donuts", "coffee", "spikeStrip", "waterBottle", "rabbit", "apple", "redgull", "toolkit", "fuelFull", "defusekit", "defibrillator" };
+        items[] = { "donuts", "coffee", "spikeStrip", "waterBottle", "rabbit", "apple", "redgull", "toolkit", "fuelFull", "defusekit", "defibrillator", "evidencebag" };
     };
 };
 
@@ -145,8 +145,8 @@ class VirtualShops {
 *        itemType = Item Type text shown in the player menu Item Info panel (plain text or a STR_ key)
 *        itemTypeColour = Colour of the Item Type text: "white" (normal), "orange" (barely legal), "red" (illegal), or a hex code like "#FF0000"
 *        itemDescription = Item Description shown in the player menu Item Info panel (plain text or a STR_ key)
-*        craftingTool = 1: a crafting tool. At a workbench it goes in the Tools column (needed by recipes, never used up)
-*                       instead of Ingredients (Config_Crafting.hpp). Not the same as the "Tools" itemType. Leave out = 0
+*        craftingTool = 1: a crafting tool. Listed under Tools at a workbench: needed by recipes, never used up (Config_Crafting.hpp).
+*                       Not the same as the "Tools" itemType. Leave out = 0
 */
 class VirtualItems {
 //Virtual Items
@@ -326,6 +326,23 @@ class VirtualItems {
         itemType = "Police Gear";
         itemTypeColour = "white";
         itemDescription = "Item Description";
+    };
+
+    //Police only: opens the seize menu (Config_Evidence.hpp)
+    class evidencebag {
+        variable = "evidenceBag";
+        displayName = "STR_Item_EvidenceBag";
+        weight = 1;
+        buyPrice = 100;
+        sellPrice = 50;
+        illegal = false;
+        edible = -1;
+        drinkable = -1;
+        icon = "icons\ico_storageSmall.paa"; //Same as the small storage box for now
+        dropModel = "Land_Suitcase_F";
+        itemType = "Police Gear";
+        itemTypeColour = "white";
+        itemDescription = "Seizes items from the ground, a vehicle or a storage and sends them to the Evidence Vault. Police only.";
     };
 
     class storagesmall {

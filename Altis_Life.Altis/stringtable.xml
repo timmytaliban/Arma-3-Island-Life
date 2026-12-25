@@ -2521,6 +2521,69 @@
         <Key ID="STR_Craft_WaitBusy">
             <Original>A storage in this house is open: %1 (%2 of %3) is waiting for it to close.</Original>
         </Key>
+        <Key ID="STR_Item_EvidenceBag">
+            <Original>Evidence Bag</Original>
+        </Key>
+        <Key ID="STR_Evi_vItems">
+            <Original>vItems</Original>
+        </Key>
+        <Key ID="STR_Evi_Gear">
+            <Original>Gear</Original>
+        </Key>
+        <Key ID="STR_Evi_Seize">
+            <Original>Seize</Original>
+        </Key>
+        <Key ID="STR_Evi_From">
+            <Original>From: %1</Original>
+        </Key>
+        <Key ID="STR_Evi_Ground">
+            <Original>Ground (within %1 m)</Original>
+        </Key>
+        <Key ID="STR_Evi_Nothing">
+            <Original>There is nothing to seize here.</Original>
+        </Key>
+        <Key ID="STR_Evi_Amount_Tip">
+            <Original>How many to seize</Original>
+        </Key>
+        <Key ID="STR_Evi_PoliceOnly">
+            <Original>Only the police can use an Evidence Bag.</Original>
+        </Key>
+        <Key ID="STR_Evi_OnFoot">
+            <Original>You must get out of the vehicle first.</Original>
+        </Key>
+        <Key ID="STR_Evi_NoBag">
+            <Original>You have no Evidence Bag left.</Original>
+        </Key>
+        <Key ID="STR_Evi_Locked">
+            <Original>This vehicle is locked.</Original>
+        </Key>
+        <Key ID="STR_Evi_NoStorage">
+            <Original>This object does not hold virtual items.</Original>
+        </Key>
+        <Key ID="STR_Evi_Gone">
+            <Original>Nothing was seized: it is too far away or no longer there.</Original>
+        </Key>
+        <Key ID="STR_Evi_Busy">
+            <Original>Someone has this storage or the Evidence Vault open. Try again in a moment.</Original>
+        </Key>
+        <Key ID="STR_Evi_VaultFull">
+            <Original>The Evidence Vault does not have enough room for that.</Original>
+        </Key>
+        <Key ID="STR_Evi_NoVault">
+            <Original>There is no Evidence Vault on this server.</Original>
+        </Key>
+        <Key ID="STR_Evi_Seized">
+            <Original>Seized %1 item(s). They are now in the Evidence Vault.</Original>
+        </Key>
+        <Key ID="STR_Evi_VaultPolice">
+            <Original>Police cannot open the Evidence Vault.</Original>
+        </Key>
+        <Key ID="STR_Evi_SeizedReward">
+            <Original>Seized %1 item(s). They are now in the Evidence Vault. You received $%2 for the illegal items.</Original>
+        </Key>
+        <Key ID="STR_Evi_Vault">
+            <Original>Evidence Vault</Original>
+        </Key>
         <Key ID="STR_Police_Cmd_Patrol">
             <Original>Patrol Missions</Original>
         </Key>

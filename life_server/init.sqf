@@ -154,6 +154,9 @@ life_radio_indep = radioChannelCreate [[0, 0.95, 1, 0.8], "Side Channel", "%UNIT
 life_radio_admin = radioChannelCreate [[0.9, 0.1, 0.1, 1], "ADMIN", "SERVER", [], true];
 publicVariable "life_radio_admin";
 
+/* Evidence Vault (Config_Evidence.hpp): starts empty. Filled by TON_fnc_evidenceSeize */
+if (!isNil "evidencebox") then {evidencebox setVariable ["Trunk",[[],0],true];};
+
 /* Set the amount of gold in the federal reserve at mission start */
 fed_bank setVariable ["safe",count playableUnits,true];
 [] spawn TON_fnc_federalUpdate;

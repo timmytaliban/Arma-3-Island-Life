@@ -10,14 +10,17 @@ private ["_vehicle","_veh_data"];
 if (dialog) exitWith {};
 _vehicle = [_this,0,objNull,[objNull]] call BIS_fnc_param;
 private _isPlaceable = !((_vehicle getVariable ["life_placeable",[]]) isEqualTo []); //House Placeables (Config_Placeables.hpp storage)
-if (isNull _vehicle || !(_isPlaceable || _vehicle isKindOf "Car" || _vehicle isKindOf "Air" || _vehicle isKindOf "Ship" || _vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F")) exitWith {}; //Either a null or invalid vehicle type.
+private _isVault = !isNil "evidencebox" && {_vehicle isEqualTo evidencebox}; //Evidence Vault (Config_Evidence.hpp)
+//Police put things in with Evidence Bags, but can't open its trunk (unless policeTrunk = 1)
+if (_isVault && {playerSide isEqualTo west} && {!((getNumber (missionConfigFile >> "Evidence" >> "policeTrunk")) isEqualTo 1)}) exitWith {hint localize "STR_Evi_VaultPolice";};
+if (isNull _vehicle || !(_isPlaceable || _isVault || _vehicle isKindOf "Car" || _vehicle isKindOf "Air" || _vehicle isKindOf "Ship" || _vehicle isKindOf "Box_IND_Grenades_F" || _vehicle isKindOf "B_supplyCrate_F")) exitWith {}; //Either a null or invalid vehicle type.
 if ((_vehicle getVariable ["trunk_in_use",false])) exitWith {hint localize "STR_MISC_VehInvUse"};
 _vehicle setVariable ["trunk_in_use",true,true];
 _vehicle setVariable ["trunk_in_use_by",player,true];
 if (!createDialog "TrunkMenu") exitWith {hint localize "STR_MISC_DialogError";}; //Couldn't create the menu?
 disableSerialization;
 
-if (_isPlaceable) then {
+if (_isVault) then {ctrlSetText[3501,localize "STR_Evi_Vault"];} else {if (_isPlaceable) then {
     private _name = getText (missionConfigFile >> "Placeables" >> "Objects" >> ((_vehicle getVariable "life_placeable") select 1) >> "displayName");
     if (isLocalized _name) then {_name = localize _name;};
     ctrlSetText[3501,format [(localize "STR_MISC_HouseStorage")+ " - %1",_name]];
@@ -27,7 +30,7 @@ if (_isPlaceable) then {
     } else {
         ctrlSetText[3501,format [(localize "STR_MISC_VehStorage")+ " - %1",getText(configFile >> "CfgVehicles" >> (typeOf _vehicle) >> "displayName")]];
     };
-};
+};};
 
 _veh_data = [_vehicle] call life_fnc_vehicleWeight;
 

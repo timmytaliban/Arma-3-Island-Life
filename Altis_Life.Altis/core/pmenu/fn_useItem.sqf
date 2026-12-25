@@ -67,6 +67,15 @@ switch (_item) do {
         closeDialog 0;
     };
 
+    //Police: seize items into the Evidence Vault (fn_evidenceMenu.sqf)
+    case "evidencebag": {
+        if !(playerSide isEqualTo west) exitWith {hint localize "STR_Evi_PoliceOnly";};
+        if !(isNull objectParent player) exitWith {hint localize "STR_Evi_OnFoot";};
+        private _target = cursorObject;
+        closeDialog 0;
+        ["open",_target] spawn life_fnc_evidenceMenu;
+    };
+
     case "storagesmall": {
         [false] call life_fnc_storageBox;
     };

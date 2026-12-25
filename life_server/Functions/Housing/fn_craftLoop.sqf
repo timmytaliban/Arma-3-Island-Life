@@ -45,12 +45,6 @@ private _fnc_busy = {
         }
     }) > -1
 };
-private _fnc_name = {
-    params ["_recipe"];
-    private _n = getText (_recipes >> _recipe >> "displayName");
-    if (isLocalized _n) then {_n = localize _n;};
-    [_n,_recipe] select (_n isEqualTo "")
-};
 //Remove a queue entry (by id)
 private _fnc_drop = {
     params ["_id"];
@@ -130,7 +124,7 @@ private _fnc_complete = {
 
 while {!isNull _bench && {!((call _fnc_first) isEqualTo [])}} do {
     (call _fnc_first) params ["_id","_recipe","_total","_made","_name","_uid"];
-    private _rName = [_recipe] call _fnc_name;
+    private _rName = [_recipe] call life_fnc_craftName;
     private _stock = [[_bench] call life_fnc_craftSources] call life_fnc_craftStock;
 
     if (!isClass (_recipes >> _recipe) || {([_stock,_recipe] call life_fnc_craftMax) < 1}) then {

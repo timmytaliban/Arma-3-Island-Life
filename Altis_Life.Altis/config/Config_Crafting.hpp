@@ -2,11 +2,8 @@
     Crafting (House Placeables with crafting = 1 in Config_Placeables.hpp, e.g. the workbench).
 
     The workbench menu (dialog\workbench.hpp, core\placeables\fn_craftMenu.sqf):
-        Inventory     The workbench's storage (the same storage as its Storage button / T key)
-        > and <       Move the amount in the box between Inventory and Tools / Ingredients.
-                      Crafting tools (craftingTool = 1 in Config_vItems.hpp) go to Tools, anything else to Ingredients
-        Tools         Needed by a recipe, never used up
-        Ingredients   Used up by crafting
+        Inventory     Everything in the workbench and the other storages of its house (fn_craftSources.sqf)
+        Tools         The crafting tools in there (craftingTool = 1 in Config_vItems.hpp). Needed by a recipe, never used up
         Recipe Book   Every recipe, by category (both alphabetical)
         Description   The selected recipe: what it needs, what it makes, how long it takes. Craft adds it to the queue
         Queue         What's being crafted (progress bar) and what's waiting. Cancel removes the selected entry
@@ -14,20 +11,19 @@
     How crafting works (server: life_server\Functions\Housing\fn_craft.sqf / fn_craftLoop.sqf):
         1. Craft: the server checks the tools and ingredients are there for the whole amount, and adds it to the queue.
         2. Each item takes the recipe's time. Nothing is used up while it's being made.
-        3. When the time is up, the server checks the tools and ingredients are still there and the result fits in
-           the storage. If so, it takes the ingredients, puts the result in the Inventory and saves the workbench.
-           If not, that queue entry stops (and the player is told why).
+        3. When the time is up, the server checks they are still there. If so, it takes the ingredients (workbench
+           first, then the other storages), puts the result in the workbench and saves what changed. Missing items:
+           that queue entry stops. Workbench full: it waits for space (shown in the queue).
         So a server crash or restart during crafting loses nothing: the ingredients are only taken when an item is made.
-        Tools, ingredients and the Inventory all count towards the workbench's storage space.
 
     Recipes:
-        displayName   Name (plain text or a stringtable key)
+        (the name isn't set here: a recipe is always called what the item it makes is called)
         description   Description (plain text or a stringtable key)
         category      Recipe Book header it's listed under
         time          Seconds to make one
         tools[]       {{"virtual item", amount}, ...} Needed, not used up. Must be crafting tools (craftingTool = 1)
         ingredients[] {{"virtual item", amount}, ...} Used up, per item made
-        result[]      {"virtual item", amount} What one craft makes (goes into the workbench's Inventory)
+        result[]      {"virtual item", amount} What one craft makes (goes into the workbench)
 
     Virtual items only for now. Times are short for testing.
 */
@@ -38,7 +34,6 @@ class Crafting {
     class Recipes {
         //--- Building
         class cement {
-            displayName = "Cement Bag";
             description = "Crush rock and mix it with sand into a bag of cement.";
             category = "Building";
             time = 15;
@@ -48,7 +43,6 @@ class Crafting {
         };
 
         class glass {
-            displayName = "Glass";
             description = "Melt sand down into a sheet of glass.";
             category = "Building";
             time = 10;
@@ -59,7 +53,6 @@ class Crafting {
 
         //--- Food
         class turtle_soup {
-            displayName = "Turtle Soup";
             description = "A hearty soup. Not exactly legal to make.";
             category = "Food";
             time = 8;
@@ -69,7 +62,6 @@ class Crafting {
         };
 
         class salt {
-            displayName = "Refined Salt";
             description = "Clean raw salt up for selling or cooking.";
             category = "Food";
             time = 6;
@@ -80,7 +72,6 @@ class Crafting {
 
         //--- Jewellery
         class diamond_cut {
-            displayName = "Cut Diamond";
             description = "Cut a rough diamond into a polished stone.";
             category = "Jewellery";
             time = 12;
@@ -91,7 +82,6 @@ class Crafting {
 
         //--- Tools
         class boltcutter {
-            displayName = "Bolt Cutter";
             description = "Heavy cutters for locks and fences.";
             category = "Tools";
             time = 20;
@@ -101,7 +91,6 @@ class Crafting {
         };
 
         class lockpick {
-            displayName = "Lockpick";
             description = "A small bent piece of iron. Opens more than it should.";
             category = "Tools";
             time = 10;
@@ -111,7 +100,6 @@ class Crafting {
         };
 
         class ziptie {
-            displayName = "Zip Ties";
             description = "Plastic ties made from processed oil.";
             category = "Tools";
             time = 5;

@@ -200,6 +200,8 @@ switch (_code) do {
             } else {
                 private "_list";
                 _list = ((ASLtoATL (getPosASL player)) nearEntities [["Box_IND_Grenades_F","B_supplyCrate_F"], 2.5]) select 0;
+                //The Evidence Vault (Config_Evidence.hpp)
+                if (isNil "_list" && {!isNil "evidencebox"} && {(player distance evidencebox) < 3}) then {_list = evidencebox;};
                 //House Placeables with storage (Config_Placeables.hpp): the one looked at, or one within 2.5 m
                 if (isNil "_list") then {
                     private _fnc_hasStorage = {

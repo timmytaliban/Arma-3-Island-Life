@@ -49,3 +49,11 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] Not done yet: recipe conditions (licences, levels), gear (Arma items) as ingredients or results, crafting XP / skill.
 - [ ] The queue isn't saved: a server restart empties it (nothing is lost, ingredients are only used when an item is made).
 - [ ] Old Tools / Ingredients columns were removed: a workbench that had items in them gets them back in its Inventory when its owner next joins (`fn_placeableFetch.sqf`). This can be removed once every workbench has loaded once.
+
+## Evidence Vault
+- [ ] **Evidence Bag - Testing** (police, sold in the police item shop): use it looking at the ground, an unlocked and a locked vehicle, a storage box, a workbench. vItems: tick, change amounts, Seize; the rest stays. Gear: a weapon with attachments and a half-used magazine, a full backpack: all arrive in the vault as they were, and what wasn't ticked is still there. Vault: T key = virtual items, inventory key = gear (gear refused for police; the trunk too once `policeTrunk = 0`). A civilian can't use the bag. Two officers seizing the same thing: only one gets it.
+- [ ] **Evidence - Rewards, searches, bags**: Seize an illegal virtual item with an Evidence Bag: money in the bank. Seize one with the interaction key, and search a vehicle, a storage and a person: the items appear in the vault (if someone has it open: after they close it). Gear: a backpack / vest / uniform with things in it lists them indented under it; seize one thing out of it, then the whole backpack.
+- [ ] **Before going live:** set `policeTrunk = 0` in `Config_Evidence.hpp` (police can open the vault's trunk for testing).
+- [ ] The vault has no lock yet: anyone who can reach it can open it. Needs the break-in event.
+- [ ] Cash on the ground / in a vehicle can't be seized (it isn't a virtual item).
+- [ ] Evidence Bag has a placeholder icon (small storage box).

@@ -46,12 +46,6 @@ private _fnc_itemIcon = {
     params ["_item"];
     getText (missionConfigFile >> "VirtualItems" >> _item >> "icon")
 };
-private _fnc_recipeName = {
-    params ["_recipe"];
-    private _n = getText (_recipes >> _recipe >> "displayName");
-    if (isLocalized _n) then {_n = localize _n;};
-    [_n,_recipe] select (_n isEqualTo "")
-};
 //Seconds -> "m:ss" (or "12s")
 private _fnc_time = {
     params ["_s"];
@@ -102,7 +96,7 @@ switch (_mode) do {
             private _cat = getText (_x >> "category");
             if (isLocalized _cat) then {_cat = localize _cat;};
             if (_cat isEqualTo "") then {_cat = localize "STR_Craft_Other";};
-            [toLower _cat,_cat,toLower ([configName _x] call _fnc_recipeName),configName _x]
+            [toLower _cat,_cat,toLower ([configName _x] call life_fnc_craftName),configName _x]
         };
         _all sort true;
         private _lastCat = "";
@@ -114,7 +108,7 @@ switch (_mode) do {
                 _list lbSetColor [_h,[0.3843,0.7019,0.8862,1]];
                 _list lbSetData [_h,""];
             };
-            private _i = _list lbAdd ("  " + ([_class] call _fnc_recipeName));
+            private _i = _list lbAdd ("  " + ([_class] call life_fnc_craftName));
             _list lbSetData [_i,_class];
             (getArray (_recipes >> _class >> "result")) params [["_rItem",""]];
             private _icon = [_rItem] call _fnc_itemIcon;
@@ -144,8 +138,7 @@ switch (_mode) do {
                 if (!(_cur isEqualTo []) && {!(_first isEqualTo [])} && {(_cur select 0) isEqualTo (_first select 0)}) then {
                     _cur params ["","_recipe","_start","_end",["_status",""]];
                     _first params ["","","_total","_made"];
-                    private _name = getText (missionConfigFile >> "Crafting" >> "Recipes" >> _recipe >> "displayName");
-                    if (isLocalized _name) then {_name = localize _name;};
+                    private _name = [_recipe] call life_fnc_craftName;
                     private _left = ceil ((_end - serverTime) max 0);
                     private _leftText = if (_left < 60) then {format ["%1s",_left]} else {format ["%1:%2%3",floor (_left / 60),["","0"] select ((_left mod 60) < 10),_left mod 60]};
                     if (_status isEqualTo "") then {
@@ -215,7 +208,7 @@ switch (_mode) do {
         private _queue = _bench getVariable ["life_craft_queue",[]];
         {
             _x params ["_id","_recipe","_total","_made","_by"];
-            private _i = _q lbAdd format [localize "STR_Craft_QueueEntry",_made,_total,[_recipe] call _fnc_recipeName,_by];
+            private _i = _q lbAdd format [localize "STR_Craft_QueueEntry",_made,_total,[_recipe] call life_fnc_craftName,_by];
             _q lbSetValue [_i,_id];
             (getArray (_recipes >> _recipe >> "result")) params [["_rItem",""]];
             private _icon = [_rItem] call _fnc_itemIcon;
@@ -268,7 +261,7 @@ switch (_mode) do {
             private _can = ([_inv,_recipe] call life_fnc_craftMax) min (getNumber (missionConfigFile >> "Crafting" >> "maxAmount"));
 
             format ["<t size='1.1' font='RobotoCondensedBold'>%1</t> <t color='%2'>(%3)</t><br/><t color='#E0E0E0' size='0.9'>%4</t><br/><br/>",
-                [[_recipe] call _fnc_recipeName] call _fnc_plain,LABEL,[_cat] call _fnc_plain,[_desc] call _fnc_plain]
+                [[_recipe] call life_fnc_craftName] call _fnc_plain,LABEL,[_cat] call _fnc_plain,[_desc] call _fnc_plain]
             + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_ToolsNeeded"] + ([getArray (_rCfg >> "tools"),_inv] call _fnc_lines)
             + format ["<t color='%1'>%2</t><br/>",LABEL,localize "STR_Craft_IngredientsNeeded"] + ([getArray (_rCfg >> "ingredients"),_inv] call _fnc_lines)
             + format ["<t color='%1'>%2</t><br/>  <img image='%3'/> %4x %5<br/>",LABEL,localize "STR_Craft_Makes",[_rItem] call _fnc_itemIcon,_rQty,[[_rItem] call _fnc_itemName] call _fnc_plain]

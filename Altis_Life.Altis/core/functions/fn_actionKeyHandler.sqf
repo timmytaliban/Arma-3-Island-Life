@@ -79,6 +79,9 @@ if (isNull _curObject) exitWith {
     };
 };
 
+//The Evidence Vault is a crate too, but not a storage box: no container menu (its search / remove). T key opens it
+if (!isNil "evidencebox" && {_curObject isEqualTo evidencebox}) exitWith {};
+
 if ((_curObject isKindOf "B_supplyCrate_F" || _curObject isKindOf "Box_IND_Grenades_F") && {player distance _curObject < 3} ) exitWith {
     if (alive _curObject) then {
         [_curObject] call life_fnc_containerMenu;

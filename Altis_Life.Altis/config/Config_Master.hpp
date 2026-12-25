@@ -257,6 +257,7 @@ class Life_Settings {
 #include "Config_Planting.hpp"
 #include "Config_Placeables.hpp"
 #include "Config_Crafting.hpp"
+#include "Config_Evidence.hpp"
 #include "Config_Weapons.hpp"
 #include "Config_Gather.hpp"
 #include "Config_SpawnPoints.hpp"

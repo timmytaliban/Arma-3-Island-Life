@@ -31,5 +31,6 @@
 #include "checkpoint_builder.hpp"
 #include "plant_menu.hpp"
 #include "workbench.hpp"
+#include "evidence.hpp"
 #include "FuelStat.hpp"
 #include "newsStation.hpp"

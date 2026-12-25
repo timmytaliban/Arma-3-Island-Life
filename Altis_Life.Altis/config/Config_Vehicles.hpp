@@ -432,6 +432,14 @@ class LifeCfgVehicles {
         textures[] = {};
     };
 
+    //The Evidence Vault ("evidencebox", Config_Evidence.hpp)
+    class I_supplyCrate_F {
+        vItemSpace = 10000;
+        conditions = "";
+        price = -1;
+        textures[] = {};
+    };
+
     class B_supplyCrate_F {
         vItemSpace = 700;
         conditions = "";

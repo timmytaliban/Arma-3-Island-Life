@@ -19,6 +19,7 @@ if (isNull _civ) exitWith {};
 _illegal = 0;
 _inv = "";
 if (count _invs > 0) then {
+    [player,_invs] remoteExecCall ["TON_fnc_evidenceStore",RSERV]; //Into the Evidence Vault
     {
         _displayName = M_CONFIG(getText,"VirtualItems",(_x select 0),"displayName");
         _inv = _inv + format ["%1 %2<br/>",(_x select 1),(localize _displayName)];

@@ -15,6 +15,12 @@ params [
 scopeName "main";
 private _list = ["LandVehicle", "Ship", "Air"];
 
+//Evidence Vault (Config_Evidence.hpp): police put things in with Evidence Bags, but can't take anything out
+if (playerSide isEqualTo west && {!isNil "evidencebox"} && {evidencebox in [_container, _secContainer]}) exitWith {
+    hint localize "STR_Evi_VaultPolice";
+    true
+};
+
 {
     if (isNull _x) then {false breakOut "main"};
 

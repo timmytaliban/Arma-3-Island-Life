@@ -102,6 +102,8 @@ class CfgFunctions {
             class keyManagement {};
             class vehicleUpdate {};
             class recupkeyforHC {};
+            class evidenceSeize {};
+            class evidenceStore {};
             class handleBlastingCharge {};
             class terrainSort {};
         };

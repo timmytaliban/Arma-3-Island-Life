@@ -35,6 +35,7 @@ if (_value > 0) then {
     [0,"STR_NOTF_ContainerContraband",true,[[_value] call life_fnc_numberText]] remoteExecCall ["life_fnc_broadcast",RCLIENT];
     BANK = BANK + _value;
     [1] call SOCK_fnc_updatePartial;
+    [player,_containerInfo select 0] remoteExecCall ["TON_fnc_evidenceStore",RSERV]; //All of it into the Evidence Vault
     _container setVariable ["Trunk",[[],0],true];
     if ((_container getVariable ["life_placeable",[]]) isEqualTo []) then {
         [_container] remoteExecCall ["TON_fnc_updateHouseTrunk",2];

@@ -139,6 +139,7 @@ class Life_Client_Core {
         class craftList {};
         class craftMax {};
         class craftMenu {};
+        class craftName {};
         class craftSources {};
         class craftStock {};
         class craftWeight {};
@@ -212,6 +213,9 @@ class Life_Client_Core {
         class bountyReceive {};
         class containerInvSearch {};
         class copInteractionMenu {};
+        class evidenceMenu {};
+        class evidenceResult {};
+        class evidenceSources {};
         class copLights {};
         class copMarkers {};
         class copSearch {};
