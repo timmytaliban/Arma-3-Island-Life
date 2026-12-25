@@ -13,6 +13,7 @@
         Gear           Weapons keep their attachments and loaded magazines, magazines their
                        rounds, and uniforms / vests / backpacks what's in them.
                        Things inside those can also be seized on their own.
+    Cash on the ground (class "money") is only deleted: it doesn't go to the vault and pays nothing.
     Illegal virtual items pay the officer a reward: half the sell price of every one seized
     (like searching a vehicle, fn_vehInvSearch.sqf).
 
@@ -30,8 +31,8 @@ if (isRemoteExecuted && {!(remoteExecutedOwner isEqualTo (owner _unit))}) exitWi
 if (!((side (group _unit)) isEqualTo west) || {!(_tab in ["v","g"])}) exitWith {};
 private _owner = owner _unit;
 private _fnc_answer = {
-    params ["_ok","_key",["_n",0],["_reward",0]];
-    [_ok,_key,_n,_reward] remoteExecCall ["life_fnc_evidenceResult",_owner];
+    params ["_ok","_key",["_n",0],["_reward",0],["_cash",0]];
+    [_ok,_key,_n,_reward,_cash] remoteExecCall ["life_fnc_evidenceResult",_owner];
 };
 
 private _vault = missionNamespace getVariable ["evidencebox",objNull];
@@ -58,8 +59,9 @@ if (_tab isEqualTo "v") exitWith {
             !isNull _by && {alive _by} && {(_by distance _x) < 10}
         }
     };
-    if (_busy > -1) exitWith {[false,"STR_Evi_Busy"] call _fnc_answer;};
+    if (_busy > -1 && {(_picks findIf {!((_x select 1) isEqualTo "money")}) > -1}) exitWith {[false,"STR_Evi_Busy"] call _fnc_answer;};
 
+    private _cash = 0;
     private _illegal = []; //Illegal items seized: [class, amount]
     private _vaultInv = (_vault getVariable ["Trunk",[[],0]]) param [0,[]];
     private _inv = if (_kind isEqualTo "target") then {((_sources select 0) getVariable ["Trunk",[[],0]]) param [0,[]]} else {[]};
@@ -68,7 +70,8 @@ if (_tab isEqualTo "v") exitWith {
         _x params ["","_class","_want"];
         _want = floor _want;
         private _got = 0;
-        if (isClass (missionConfigFile >> "VirtualItems" >> _class)) then {
+        private _isCash = _class isEqualTo "money" && {_kind isEqualTo "ground"};
+        if (_isCash || {isClass (missionConfigFile >> "VirtualItems" >> _class)}) then {
             if (_kind isEqualTo "target") then {
                 private _i = _inv findIf {(_x param [0,""]) isEqualTo _class};
                 if (_i > -1) then {
@@ -86,19 +89,20 @@ if (_tab isEqualTo "v") exitWith {
                 } forEach _ground;
             };
         };
-        if (_got > 0) then {
+        if (_isCash) then {_cash = _cash + _got;};
+        if (_got > 0 && {!_isCash}) then {
             _vaultInv = [_vaultInv,_class,_got] call life_fnc_craftList;
             _count = _count + _got;
             _taken = [_taken,_class,_got] call life_fnc_craftList;
             if ((getNumber (missionConfigFile >> "VirtualItems" >> _class >> "illegal")) isEqualTo 1) then {_illegal pushBack [_class,_got];};
         };
     } forEach _picks;
-    if (_count < 1) exitWith {[false,"STR_Evi_Gone"] call _fnc_answer;};
+    if (_count < 1 && {_cash < 1}) exitWith {[false,"STR_Evi_Gone"] call _fnc_answer;};
 
     private _weight = [_vaultInv] call life_fnc_craftWeight;
-    if (_weight > ([typeOf _vault] call life_fnc_vehicleWeightCfg)) exitWith {[false,"STR_Evi_VaultFull"] call _fnc_answer;};
+    if (_count > 0 && {_weight > ([typeOf _vault] call life_fnc_vehicleWeightCfg)}) exitWith {[false,"STR_Evi_VaultFull"] call _fnc_answer;};
 
-    _vault setVariable ["Trunk",[_vaultInv,_weight],true];
+    if (_count > 0) then {_vault setVariable ["Trunk",[_vaultInv,_weight],true];}; //Only cash: the vault doesn't change
     {
         _x params ["_obj","_class","_left","_changed"];
         if (_changed) then {
@@ -122,8 +126,9 @@ if (_tab isEqualTo "v") exitWith {
         if (isText (_cfg >> "processedItem")) then {_cfg = missionConfigFile >> "VirtualItems" >> (getText (_cfg >> "processedItem"));};
         _reward = _reward + (round (_got * ((getNumber (_cfg >> "sellPrice")) max 0) / 2));
     } forEach _illegal;
+    if (_cash > 0) then {_taken pushBack ["money",_cash];};
     [_unit,"evidence",_from,_taken] call TON_fnc_policeLogWrite;
-    [true,["STR_Evi_Seized","STR_Evi_SeizedReward"] select (_reward > 0),_count,_reward] call _fnc_answer;
+    [true,["STR_Evi_Seized","STR_Evi_SeizedReward"] select (_reward > 0),_count,_reward,_cash] call _fnc_answer;
 };
 
 //--- Gear. Contents = [weapons, magazines, items, containers]:

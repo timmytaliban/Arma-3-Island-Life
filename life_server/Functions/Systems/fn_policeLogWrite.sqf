@@ -66,6 +66,7 @@ if (_details isEqualType []) then {
     _details = if (_details isEqualTo []) then {localize "STR_PLog_Nothing"} else {
         (_details apply {
             _x params ["_class","_n"];
+            if (_class isEqualTo "money") exitWith {format ["$%1 %2",[_n] call life_fnc_numberText,localize "STR_Admin_EspCash"]};
             private _cfgs = [missionConfigFile >> "VirtualItems" >> _class,configFile >> "CfgWeapons" >> _class,configFile >> "CfgMagazines" >> _class,configFile >> "CfgVehicles" >> _class,configFile >> "CfgGlasses" >> _class];
             private _i = _cfgs findIf {isClass _x};
             private _label = if (_i < 0) then {_class} else {getText ((_cfgs select _i) >> "displayName")};

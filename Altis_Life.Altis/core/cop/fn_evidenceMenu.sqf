@@ -9,7 +9,8 @@
     is listed under it, indented, and can be seized on its own; seizing the uniform,
     vest or backpack takes everything in it too. Seize sends the ticked rows to the server
     (TON_fnc_evidenceSeize), which moves them to the Evidence Vault and answers with
-    fn_evidenceResult.sqf.
+    fn_evidenceResult.sqf. Cash on the ground is listed with the virtual items (class
+    "money"); seizing it removes it, it doesn't go to the vault.
 
     PARAMETERS:
         0: STRING - "open"  (1: OBJECT what the player is looking at; must be spawned)
@@ -89,11 +90,13 @@ switch (_mode) do {
                 private _c = configFile >> (["CfgWeapons","CfgMagazines","CfgWeapons","CfgVehicles"] select _k) >> _class;
                 if (isClass _c) then {_c} else {configFile >> "CfgGlasses" >> _class}
             };
-            private _label = getText (_cfg >> "displayName");
+            private _isCash = _k isEqualTo "v" && {_class isEqualTo "money"}; //Not a virtual item: no config
+            private _label = if (_isCash) then {"STR_Admin_EspCash"} else {getText (_cfg >> "displayName")};
             if (isLocalized _label) then {_label = localize _label;};
             if (_label isEqualTo "") then {_label = _class;};
             private _key = format ["%1%2|%3|",_inKey,toLower _label,toLower _class];
-            _items pushBack [_key,_label,_n,getText (_cfg >> (["picture","icon"] select (_k isEqualTo "v"))),_k,_class,_in];
+            private _icon = if (_isCash) then {"icons\ico_money.paa"} else {getText (_cfg >> (["picture","icon"] select (_k isEqualTo "v")))};
+            _items pushBack [_key,_label,_n,_icon,_k,_class,_in];
             _key
         };
         //Everything in a container, and in the uniforms / vests / backpacks in it
@@ -117,7 +120,7 @@ switch (_mode) do {
                     private _list = if (_kind isEqualTo "ground") then {[_source getVariable ["item",[]]]} else {(_source getVariable ["Trunk",[[],0]]) param [0,[]]};
                     {
                         _x params [["_class",""],["_qty",0]];
-                        if (_qty > 0 && {isClass (missionConfigFile >> "VirtualItems" >> _class)}) then {["v",_class,_qty] call _fnc_add;};
+                        if (_qty > 0 && {(_kind isEqualTo "ground" && {_class isEqualTo "money"}) || {isClass (missionConfigFile >> "VirtualItems" >> _class)}}) then {["v",_class,_qty] call _fnc_add;};
                     } forEach _list;
                 } else {
                     [_source] call _fnc_addGear;
@@ -148,7 +151,7 @@ switch (_mode) do {
             _pic ctrlSetText _icon;
             private _isV = _k isEqualTo "v";
             private _text = ["Life_EvidenceText",[0.08 + _x0,_y,([0.33,0.25] select _isV) - _x0,0.04]] call _fnc_ctrl;
-            _text ctrlSetText format ["%1x %2",_qty,_label];
+            _text ctrlSetText (if (_isV && {_class isEqualTo "money"}) then {format ["$%1 %2",[_qty] call life_fnc_numberText,_label]} else {format ["%1x %2",_qty,_label]});
             _text ctrlSetTooltip _label;
             private _edit = controlNull;
             if (_isV) then {

@@ -12,6 +12,7 @@
     (server: life_server\Functions\Systems\fn_evidenceSeize.sqf).
         Looking at an unlocked vehicle, storage box or placeable: what's in it
         Anything else: what's on the ground around you
+    Cash on the ground is listed with the virtual items. Seized cash is deleted: it doesn't go to the vault and pays no reward.
     Illegal virtual items pay a reward: half the sell price of every one seized (like searching a vehicle).
 
     Virtual items the police seize with the interaction key go to the vault too: illegal items on the ground, and

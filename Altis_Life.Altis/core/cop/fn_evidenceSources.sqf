@@ -5,8 +5,8 @@
     Evidence Bag (Config_Evidence.hpp): where things can be seized from. Used by the
     menu (fn_evidenceMenu.sqf) and checked again by the server (fn_evidenceSeize.sqf).
         The target is a vehicle, storage box or placeable close enough: that
-        Anything else: the ground around the player. Virtual items: dropped items
-        (not cash, and not ones being picked up right now). Gear: weapon holders.
+        Anything else: the ground around the player. Virtual items: dropped items and
+        cash (not ones being picked up right now). Gear: weapon holders.
 
     PARAMETERS:
         0: OBJECT - The police officer
@@ -50,7 +50,7 @@ private _found = if (_tab isEqualTo "v") then {
     (nearestObjects [_unit,[],_radius]) select {
         private _item = _x getVariable ["item",[]];
         _item isEqualType [] && {count _item isEqualTo 2} && {(_item select 0) isEqualType ""} && {(_item select 1) isEqualType 0}
-            && {isClass (missionConfigFile >> "VirtualItems" >> (_item select 0))} && {!(_x getVariable ["inUse",false])}
+            && {(_item select 0) isEqualTo "money" || {isClass (missionConfigFile >> "VirtualItems" >> (_item select 0))}} && {!(_x getVariable ["inUse",false])}
     }
 } else {
     nearestObjects [_unit,["WeaponHolder","WeaponHolderSimulated"],_radius]

@@ -51,7 +51,7 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] Old Tools / Ingredients columns were removed: a workbench that had items in them gets them back in its Inventory when its owner next joins (`fn_placeableFetch.sqf`). This can be removed once every workbench has loaded once.
 
 ## Police Logs
-- [ ] **Police Logs - Testing**: do each action, then open Police Logs (admin menu, and Police Menu at rank 5+) and check the line: ticket (issued, paid, refused), arrest, search (person, vehicle, storage, house), break a door, taze, restrain / unrestrain, build and remove checkpoint items, book evidence (bag and interaction key), burn an illegal plant. Search box, Refresh, full details below. Rank 4 doesn't see the command.
+- [ ] **Police Logs - Testing**: do each action, then open Police Logs (admin menu, and Police Menu at rank 5+) and check the line: ticket (issued, paid, refused), arrest, search (person, vehicle, storage, house), break a door, taze, restrain / unrestrain, build and remove checkpoint items, book evidence (bag and interaction key), burn an illegal plant, pick up cash with the interaction key. Search box, Refresh, full details below. Rank 4 doesn't see the command.
 - [ ] Rank needed: `police_logs_rank` in `Config_Master.hpp` (5).
 - [ ] The last 500 lines are kept until the server restarts; the server RPT keeps them all (`[POLICE LOG]`). Not in the database.
 
@@ -60,5 +60,5 @@ Re-write the code so that they work on empty markers instead of objects, as the 
 - [ ] **Evidence - Rewards, searches, bags**: Seize an illegal virtual item with an Evidence Bag: money in the bank. Seize one with the interaction key, and search a vehicle, a storage and a person: the items appear in the vault (if someone has it open: after they close it). Gear: a backpack / vest / uniform with things in it lists them indented under it; seize one thing out of it, then the whole backpack.
 - [ ] **Before going live:** set `policeTrunk = 0` in `Config_Evidence.hpp` (police can open the vault's trunk for testing).
 - [ ] The vault has no lock yet: anyone who can reach it can open it. Needs the break-in event.
-- [ ] Cash on the ground / in a vehicle can't be seized (it isn't a virtual item).
+- [ ] **Evidence Bag - Cash - Testing**: drop cash, use the bag on the ground: vItems lists "$500 Cash". Seize part of it (the rest stays on the ground), then all of it. It's deleted: not in the vault, no reward. Shown in the Police Logs. Try it together with an item, and two piles at once.
 - [ ] Evidence Bag has a placeholder icon (small storage box).

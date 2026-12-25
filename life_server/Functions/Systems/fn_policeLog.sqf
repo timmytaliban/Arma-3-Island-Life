@@ -12,7 +12,7 @@
         2: OBJECT - (Optional) Who / what it was done to
         3: STRING or ARRAY - (Optional) Details, or items [[virtual item, amount], ...]
 */
-#define FROM_OFFICER ["ticket","ticketPaid","arrest","searchPerson","searchVehicle","searchStorage","searchHouse","door","restrain","release"]
+#define FROM_OFFICER ["ticket","ticketPaid","arrest","searchPerson","searchVehicle","searchStorage","searchHouse","door","restrain","release","cash"]
 #define FROM_TARGET ["taze","ticketRefused"]
 #define MAX_LENGTH 200
 #define MAX_ITEMS 50

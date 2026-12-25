@@ -2578,6 +2578,9 @@
         <Key ID="STR_Evi_VaultPolice">
             <Original>Police cannot open the Evidence Vault.</Original>
         </Key>
+        <Key ID="STR_Evi_SeizedCash">
+            <Original>Seized $%1 in cash.</Original>
+        </Key>
         <Key ID="STR_Evi_SeizedReward">
             <Original>Seized %1 item(s). They are now in the Evidence Vault. You received $%2 for the illegal items.</Original>
         </Key>
@@ -2646,6 +2649,9 @@
         </Key>
         <Key ID="STR_PLog_evidence">
             <Original>Booked evidence</Original>
+        </Key>
+        <Key ID="STR_PLog_cash">
+            <Original>Picked up cash</Original>
         </Key>
         <Key ID="STR_PLog_burn">
             <Original>Burned a drug plant</Original>

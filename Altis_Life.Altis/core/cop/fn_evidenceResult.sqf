@@ -13,11 +13,15 @@
         1: STRING - Stringtable key to show
         2: NUMBER - How many items were seized
         3: NUMBER - Reward
+        4: NUMBER - Cash seized
 */
-params [["_ok",false,[false]],["_key","",[""]],["_count",0,[0]],["_reward",0,[0]]];
+params [["_ok",false,[false]],["_key","",[""]],["_count",0,[0]],["_reward",0,[0]],["_cash",0,[0]]];
 if (isRemoteExecuted && {!(remoteExecutedOwner isEqualTo 2)}) exitWith {}; //Only from the server
 life_evi_pending = -10;
-hint format [localize _key,_count,[_reward] call life_fnc_numberText];
+private _lines = [];
+if (!_ok || {_count > 0}) then {_lines pushBack (format [localize _key,_count,[_reward] call life_fnc_numberText]);};
+if (_cash > 0) then {_lines pushBack (format [localize "STR_Evi_SeizedCash",[_cash] call life_fnc_numberText]);};
+hint (_lines joinString (toString [10]));
 if (_ok && {_reward > 0}) then {
     BANK = BANK + _reward;
     [1] call SOCK_fnc_updatePartial;
